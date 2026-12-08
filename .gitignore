@@ -1,0 +1,6 @@
+node_modules/
+# búsquedas de fotos (caché local de fuente/buscar.sh)
+fotos/
+.taste-skill/
+.env
+datos/

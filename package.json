@@ -1,0 +1,14 @@
+{
+  "name": "oficios-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Webs de ejemplo de ImpactWere, una por oficio (peluquería, estética, fisioterapia, veterinaria, clínica, academia, óptica, taller y escuela infantil), con su bot de citas funcionando en el navegador",
+  "scripts": {
+    "generar": "node fuente/generar.mjs",
+    "ver": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

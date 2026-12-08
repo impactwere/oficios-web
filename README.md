@@ -1,0 +1,37 @@
+# Webs de ejemplo por oficio (ImpactWere)
+
+Nueve webs de demostración, una por plantilla de bot de citas. Cada una lleva dentro el **bot de citas de verdad**
+funcionando en el navegador (chat de la web) y su **panel** en `/<oficio>/panel/`. Los negocios, personas y precios
+son inventados (los del `negocio.json` de cada bot).
+
+Publicadas en https://impactwere.github.io/oficios-web/ :
+
+| Oficio | Carpeta | Bot del que sale |
+|---|---|---|
+| Peluquería | `peluqueria/` | `Plantillas/Peluquería/BOT_peluqueria-bot` |
+| Estética | `estetica/` | `Plantillas/Estética/BOT_estetica-bot` |
+| Fisioterapia | `fisioterapia/` | `Plantillas/Fisioterapia/BOT_fisioterapia-bot` |
+| Veterinaria | `veterinaria/` | `Plantillas/Veterinaria/BOT_veterinaria-bot` |
+| Clínica | `clinica/` | `Plantillas/Clínica/BOT_clinica-bot` |
+| Academia | `academia/` | `Plantillas/Academia/BOT_academia-bot` |
+| Óptica | `optica/` | `Plantillas/Óptica/BOT_optica-bot` |
+| Taller | `taller/` | `Plantillas/Taller/BOT_taller-bot` |
+| Escuela infantil | `escuela-infantil/` | `Plantillas/Escuela_infantil/BOT_escuela-infantil-bot` |
+
+## Cómo se generan
+
+```
+npm install
+npm run generar                 # las 9 y la portada
+node fuente/generar.mjs taller  # solo una
+npm run ver                     # http://localhost:8080
+```
+
+- Los textos de cada web están en `fuente/contenido/<oficio>.mjs`. Servicios, precios, equipo, horario y respuestas
+  de las preguntas frecuentes salen del `negocio.json` del bot (las preguntas se citan con `'@id'`).
+- `<oficio>/index.html`, `legal.html`, `bot.js`, `panel/` e `icono.svg` son **generados**: no se editan a mano.
+  Si cambia un bot de citas (`python oficios.py` en la base), se vuelve a generar y se sube.
+- Cada web guarda sus datos en el navegador con su propio prefijo (`<clave>-fs:` y `<clave>-web-tel`).
+- Fotos: Wikimedia Commons con licencia libre, en `<oficio>/assets/img/` con su `credits.json`; los créditos salen
+  en una línea al pie. Son fotos provisionales, no del negocio.
+- Direcciones sin número y sin teléfono real (regla de las webs de ejemplo).
