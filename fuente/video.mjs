@@ -32,7 +32,7 @@ const P = C.nombreOficio.toLowerCase();
 const V = {
   portada: [C.nombreOficio, 'Web y asistente de citas por WhatsApp'],
   frase: C.hero.charla[0][1],
-  nombre: 'Lucía Martín',
+  nombre: 'Rocío Blanco',
   cierre: ['Tu web y tu asistente,', 'listos para dar citas'],
   puntos: ['Una web con tus servicios, precios y equipo', 'Citas por WhatsApp a cualquier hora', 'Todo llega a tu panel, sin apuntar nada'],
   ...(C.video || {}),
@@ -172,10 +172,22 @@ await p.evaluate(() => { localStorage.clear(); });
 await p.reload({ waitUntil: 'networkidle0' });
 await capa();
 const ICO = await icono();
-const crudo = path.join(tmp, 'crudo.mp4');
+const crudo = path.join(tmp, 'crudo.txt');
 const tarjetaPortada = `<div class="caja"><div class="ico">${ICO}</div><div><small>Plantilla de ImpactWere</small><h1><span>${V.portada[0]}</span><span>con cita por WhatsApp</span></h1><p>${N.nombre} · una web de ejemplo con el asistente de verdad funcionando</p></div></div>`;
 await v('tarjeta', tarjetaPortada);
-const grab = await p.screencast({ path: crudo, format: 'mp4', fps: 30, quality: 16 });
+// Captura propia: cada fotograma que manda el navegador se guarda con su hora real. Así el vídeo dura lo mismo que la
+// grabación aunque haya tramos quietos o el equipo vaya cargado (la captura de Puppeteer pierde ese tiempo y el sonido se descuadra).
+const dirF = path.join(tmp, 'f'); fs.mkdirSync(dirF);
+const fotos = []; const escrituras = [];
+const cdp = await p.createCDPSession();
+cdp.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
+  const f = path.join(dirF, `${String(fotos.length).padStart(6, '0')}.jpg`);
+  fotos.push({ t: metadata.timestamp * 1000, f });
+  escrituras.push(fs.promises.writeFile(f, Buffer.from(data, 'base64')));
+  cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+});
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+const RELOJ0 = Date.now();
 T0 = performance.now(); suena('escena', 200);
 await espera(3000);
 
@@ -194,9 +206,10 @@ await v('baja', '#equipo', 1000); await espera(1200);
 await v('baja', 0, 1100); await espera(300);
 
 // ---- 2 · La cita en el chat (unos 25 s)
-await cap(['El asistente', 'Pide cita en una frase', 'El bot de WhatsApp, el mismo de verdad, dentro de la web.']);
 await clic('.hero [data-chat]', { pausa: 400 });
-await p.evaluate(() => document.body.classList.add('v-chat')); await espera(500);
+await p.evaluate(() => document.body.classList.add('v-chat'));
+await cap(['El asistente', 'Pide cita en una frase', 'El bot de WhatsApp, el mismo de verdad, dentro de la web.']);
+await espera(500);
 let r = await escribe(V.frase, 1200);
 await cap(['Mira la agenda', 'Solo ofrece huecos libres', 'Sabe quién hace cada servicio y cuánto dura.']);
 for (let paso = 0; paso < 12 && !/✅/.test(r); paso++) {
@@ -220,7 +233,7 @@ await espera(2300);
 // ---- 3 · El panel (unos 13 s)
 const estilo = await p.evaluate(() => {
   const cs = getComputedStyle(document.documentElement);
-  const vars = ['--marca', '--marca2', '--marca3', '--celeste', '--f-tit', '--f-txt'].map((k) => `${k}:${cs.getPropertyValue(k)}`).join(';');
+  const vars = ['--marca', '--marca2', '--marca3', '--celeste', '--f-tit', '--f-txt'].filter((k) => cs.getPropertyValue(k).trim()).map((k) => `${k}:${cs.getPropertyValue(k)}`).join(';');
   let caras = '';
   for (const h of document.styleSheets) { let reglas; try { reglas = h.cssRules; } catch { continue; } for (const r of reglas) if (r instanceof CSSFontFaceRule) caras += r.cssText.replace(/url\("?([^")]+)"?\)/g, (m, u) => `url("${new URL(u, h.href || location.href).href}")`) + '\n'; }
   return `:root{${vars}}\n${caras}`;
@@ -243,6 +256,16 @@ await cap(['El día de un vistazo', 'Citas, caja prevista y ocupación', 'De cad
 await espera(2600);
 await pest('agenda', 400);
 await pest('clientes', 500);
+// la busca por su nombre, como haría recepción
+if (await p.$('#buscar')) {
+  await clic('#buscar', { pausa: 200 });
+  const n1 = V.nombre;
+  for (let i = 1; i <= n1.length; i++) {
+    await p.evaluate((t) => { const e = document.querySelector('#buscar'); e.focus(); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }, n1.slice(0, i));
+    suena('tecla'); await espera(55 + Math.random() * 35);
+  }
+  await espera(500);
+}
 await v('resalta', V.nombre); suena('dato');
 await cap(['Tus clientes', `Aquí está ${V.nombre.split(' ')[0]}, con su cita`, 'Sin apuntar nada: la ha puesto el asistente.'], 'der');
 await espera(3200);
@@ -260,8 +283,21 @@ await v('tarjeta', `<div class="caja"><div class="ico">${ICO}</div><div><h1><spa
 await p.evaluate(() => { document.documentElement.style.cssText = ''; });
 suena('escena', 100);
 await espera(4600);
-await grab.stop();
 const total = ahora();
+await cdp.send('Page.stopScreencast').catch(() => {});
+await Promise.all(escrituras);
+// lista para ffmpeg: cada fotograma dura hasta que llega el siguiente (el último, hasta el final)
+{ const lineas = []; const fin = RELOJ0 + total;
+  const utiles = fotos.filter((x) => x.t <= fin);
+  for (let i = 0; i < utiles.length; i++) {
+    const desde = i === 0 ? RELOJ0 : utiles[i].t; const hasta = i + 1 < utiles.length ? utiles[i + 1].t : fin;
+    const d = Math.max(0.001, (hasta - desde) / 1000);
+    lineas.push(`file '${utiles[i].f.split(path.sep).join('/')}'`, `duration ${d.toFixed(4)}`);
+  }
+  lineas.push(`file '${utiles.at(-1).f.split(path.sep).join('/')}'`);
+  fs.writeFileSync(crudo, lineas.join(String.fromCharCode(10)));
+  console.log(`Fotogramas: ${utiles.length} (${(utiles.length / (total / 1000)).toFixed(1)} por segundo de media)`);
+}
 await nav.close(); srv.close();
 sonidos.sort((a, b) => a.t - b.t);
 fs.writeFileSync(path.join(tmp, 'sonidos.json'), JSON.stringify({ duracion: total, sonidos }));
@@ -275,10 +311,7 @@ const salida = arg('--salida') || path.join(RAIZ, 'video', `${O}.mp4`);
 fs.mkdirSync(path.dirname(salida), { recursive: true });
 // Si la grabación pasa de ~1 min, se acelera un poco al montarla (imagen y sonido a la vez, sin cambiar el tono).
 const F = Math.min(1.3, Math.max(1, total / 62000));
-// Con el equipo cargado la captura pierde fotogramas y el sonido deja de cuadrar: se comprueba y se pide repetir.
-const durCrudo = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', crudo]).toString()) * 1000;
-if (Math.abs(durCrudo - total) > 900) { console.error(`Desincronizado: grabación ${(total / 1000).toFixed(1)} s, vídeo ${(durCrudo / 1000).toFixed(1)} s. Repite con el equipo libre.`); fs.rmSync(tmp, { recursive: true, force: true }); process.exit(3); }
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', crudo, '-i', banda,
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', crudo, '-i', banda,
   '-vf', `setpts=PTS/${F.toFixed(4)},scale=1920:1080:flags=lanczos,fps=30`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
   '-filter:a', `atempo=${F.toFixed(4)},loudnorm=I=-21:TP=-3:LRA=9`, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', salida], { stdio: 'inherit' });
 if (!process.argv.includes('--conservar')) fs.rmSync(tmp, { recursive: true, force: true }); else console.log('Temporales en', tmp);

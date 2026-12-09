@@ -418,6 +418,10 @@ async function bot(o, c, BOT) {
   h = h.replaceAll('url(/fuentes/', 'url(../../assets/fuentes/');
   const guarda = "<script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(c.panelDe)} · ${esc(c.marcaCorta)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../../css/acceso.css">\n${guarda}`);
+  // los colores del negocio van ya en la página: si los pone el panel al arrancar, se ve un instante con los de la plantilla
+  const mk = JSON.parse(fs.readFileSync(path.join(BOT, 'negocio.json'), 'utf8')).marca || {};
+  const col = [['--azul', mk.color], ['--azul2', mk.color2], ['--amarillo', mk.acento]].filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v || '')).map(([k, v]) => `${k}:${v}`).join(';');
+  if (col) cambia('</head>', `<style>:root{${col}}</style>\n</head>`, 'el final de la cabecera');
   cambia('<header class="barra">', `<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>`, 'la cabecera');
   cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
   cambia('</main>\n\n<script>', '</main>\n\n<script src="../bot.js"></script>\n<script src="../../js/acceso.js"></script>\n<script>', 'el código del panel');
