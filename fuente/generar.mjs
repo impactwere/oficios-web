@@ -86,17 +86,17 @@ const charlaHtml = (lineas) => lineas.map(([q, t]) => (q === 'botones' ? `<div c
 function pagina(o, c, n) {
   const T = tema(c.tema);
   const icono = `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icono || n.marca?.icono || ''}</svg>`;
-  const calle = sinNumero(n.direccion);
+  const calle = sinNumero(n.direccion).replace(new RegExp(`,\\s*${n.ciudad}$`), '');
   // servicios con precio: los del negocio.json (oficios de citas) o los que saque el contenido de su ficha (carta, cuotas…)
   const serv = c.servicios ? c.servicios(n) : (c.tarifa.servicios || n.servicios.map((s) => s.id)).map((id) => n.servicios.find((s) => s.id === id)).filter(Boolean);
   const precio = (s) => (s.precioTexto ? s.precioTexto : s.precio === 0 ? 'Gratis' : `${s.desde ? 'desde ' : ''}${euros(s.precio)}`);
   const dura = (s) => (!s.duracion ? '' : s.duracion >= 60 && s.duracion % 60 === 0 ? `${s.duracion / 60} h` : `${s.duracion} min`);
   const quien = c.equipo ? (c.equipo.lista ? c.equipo.lista(n) : (n.profesionales || []).map((p) => ({ ...p, ...(c.equipo.personas?.[p.id] || {}) }))) : [];
-  const textoFaq = (id) => { const f = (n.faqs || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
+  const textoFaq = (id) => { const f = (n.faqs || n.faq || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
   const apertura = c.visita.apertura || n.apertura || [];
   for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
   const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
-  const ld = { '@context': 'https://schema.org', '@type': c.schema, name: n.nombre, address: { '@type': 'PostalAddress', streetAddress: calle, addressLocality: n.ciudad, addressCountry: 'ES' }, openingHoursSpecification: horarioSchema(n.horario || n.horarioAtencion), priceRange: '€€', paymentAccepted: 'Tarjeta, efectivo, Bizum' };
+  const ld = { '@context': 'https://schema.org', '@type': c.schema, name: n.nombre, address: { '@type': 'PostalAddress', streetAddress: calle, addressLocality: n.ciudad, addressCountry: 'ES' }, openingHoursSpecification: horarioSchema(n.horario || n.horarioAtencion || n.aperturaHoras), priceRange: '€€', paymentAccepted: 'Tarjeta, efectivo, Bizum' };
   const fuentes = `https://fonts.googleapis.com/css2?${c.fuentes.google}&display=swap`;
   const raiz = `:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}`;
   const h = c.hero;
@@ -360,7 +360,7 @@ ${quien.length ? `<!-- 6 · Equipo -->
 }
 
 function legal(o, c, n) {
-  const calle = sinNumero(n.direccion);
+  const calle = sinNumero(n.direccion).replace(new RegExp(`,\\s*${n.ciudad}$`), '');
   return `<!DOCTYPE html>
 <html lang="es" data-oficio="${c.clave}">
 <head>
@@ -392,21 +392,36 @@ function legal(o, c, n) {
 }
 
 // ---------- el bot y el panel de cada oficio ----------
-const nodo = { 'node:fs': 'fs.js', 'node:path': 'path.js', 'node:async_hooks': 'async_hooks.js', 'node:crypto': 'crypto.js', 'node:url': 'url.js' };
+const nodo = { 'node:fs': 'fs.js', 'node:path': 'path.js', 'node:async_hooks': 'async_hooks.js', 'node:crypto': 'crypto.js', 'node:url': 'url.js', 'node:os': 'os.js' };
 const reexporta = {
   'path.js': "import { path } from './varios.js'; export default path; export const { join, resolve, dirname, basename, extname, sep } = path;",
   'async_hooks.js': "export { AsyncLocalStorage } from './varios.js';",
   'crypto.js': "import { crypto } from './varios.js'; export default crypto;",
   'url.js': "export { fileURLToPath } from './varios.js';",
+  'os.js': "export default { tmpdir: () => '/tmp' };",
 };
-for (const [f, c] of Object.entries(reexporta)) fs.writeFileSync(path.join(ADAPT, f), `// generado por generar.mjs\n${c}\n`);
+// cada «motor» (el de citas y restaurante, el de gimnasio…) tiene su entrada, su configuración y sus adaptadores
+const MOTORES = { citas: AQUI, gimnasio: path.join(AQUI, 'gimnasio') };
+for (const dir of Object.values(MOTORES)) for (const [f, c] of Object.entries(reexporta)) fs.writeFileSync(path.join(dir, 'adaptadores', f), `// generado por generar.mjs\n${c}\n`);
 
 async function bot(o, c, BOT) {
+  const usados = new Set(); // los cambios de c.codigo que se han aplicado: si uno ya no encuentra su texto, se avisa
+  const MOTOR = MOTORES[c.motor || 'citas'];
+  const ADAPT = path.join(MOTOR, 'adaptadores');
   const plugin = {
     name: 'bot-en-el-navegador',
     setup(bb) {
       bb.onResolve({ filter: /^node:/ }, (a) => (nodo[a.path] ? { path: path.join(ADAPT, nodo[a.path]) } : { errors: [{ text: `Módulo de Node sin sustituto: ${a.path}` }] }));
-      const CONFIG = path.join(AQUI, 'config-navegador.js');
+      // el Excel (bot de gimnasio): la versión de navegador de ExcelJS, que lee y escribe por el «disco» de localStorage
+      bb.onResolve({ filter: /^exceljs$/ }, () => ({ path: path.join(ADAPT, 'exceljs.js') }));
+      bb.onResolve({ filter: /^exceljs\/dist\// }, (a) => ({ path: path.join(BOT, 'node_modules', a.path) }));
+      // lo que el código del bot dice con el nombre de su cliente (p. ej. el prefijo de los códigos de pago) se cambia al vuelo
+      if (c.codigo) bb.onLoad({ filter: /[\\/]src[\\/].*\.js$/ }, (a) => {
+        let s = fs.readFileSync(a.path, 'utf8');
+        for (const [de, aa] of c.codigo) if (s.includes(de)) { s = s.split(de).join(aa); usados.add(de); }
+        return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
+      });
+      const CONFIG = path.join(MOTOR, 'config-navegador.js');
       bb.onResolve({ filter: /(^|\/)config\.js$/ }, (a) => (a.path.startsWith('bot/') || a.path.startsWith('.') ? { path: CONFIG } : undefined));
       bb.onResolve({ filter: /^bot\// }, (a) => ({ path: path.join(BOT, 'src', a.path.slice(4)) }));
       bb.onResolve({ filter: /^bot-ficha$/ }, () => ({ path: rutaFicha(c, BOT) }));
@@ -415,26 +430,35 @@ async function bot(o, c, BOT) {
     },
   };
   await build({
-    entryPoints: [path.join(AQUI, 'entrada.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8',
+    entryPoints: [path.join(MOTOR, 'entrada.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8',
     outfile: path.join(RAIZ, o, 'bot.js'),
-    banner: { js: `/* Asistente de ImpactWere: ${c.nombreOficio} (demo en el navegador). Datos de demostración inventados. */\nvar process={env:{},pid:1};var Buffer={from:(s)=>String(s)};var PREFIJO_DATOS=${JSON.stringify(`${c.clave}-fs:`)};` },
+    banner: { js: `/* Asistente de ImpactWere: ${c.nombreOficio} (demo en el navegador). Datos de demostración inventados. */\nvar process={env:{},pid:1};${c.motor === 'gimnasio' ? 'var Buffer={from:(s)=>(typeof s==="string"?s:s instanceof ArrayBuffer?new Uint8Array(s):s)};var global=globalThis;' : 'var Buffer={from:(s)=>String(s)};'}var PREFIJO_DATOS=${JSON.stringify(`${c.clave}-fs:`)};` },
     plugins: [plugin], logLevel: 'error',
   });
+  for (const [de] of c.codigo || []) if (!usados.has(de)) throw new Error(`${o}: el código del bot ha cambiado, no encuentro «${de.slice(0, 60)}»`);
   let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8');
   const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`${o}: el panel ha cambiado, no encuentro ${que}`); h = h.replace(de, a); };
   h = h.replaceAll('url(/fuentes/', 'url(../../assets/fuentes/');
   const guarda = "<script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
-  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(c.panelDe)} · ${esc(c.marcaCorta)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../../css/acceso.css">\n${guarda}`);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(c.panelDe)} · ${esc(c.marcaCorta)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../../css/acceso.css">\n<style>/* con la flecha de volver y el aviso de demostración, la barra no cabía en una tableta */@media (max-width:1000px){.barra{flex-wrap:wrap;row-gap:8px}}</style>\n${guarda}`);
   // los colores del negocio van ya en la página: si los pone el panel al arrancar, se ve un instante con los de la plantilla
   const mk0 = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8')).marca;
   const mk = mk0 && typeof mk0 === 'object' ? mk0 : {};
   const col = [['--azul', mk.color], ['--azul2', mk.color2], ['--amarillo', mk.acento]].filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v || '')).map(([k, v]) => `${k}:${v}`).join(';');
   if (col) cambia('</head>', `<style>:root{${col}}</style>\n</head>`, 'el final de la cabecera');
+  // textos del panel con el nombre del cliente del que sale el bot (solo bots de cliente con ficha inventada)
+  for (const [de, aa] of c.panel || []) { if (!h.includes(de)) throw new Error(`${o}: el panel ha cambiado, no encuentro «${de}»`); h = h.split(de).join(aa); }
   cambia('<header class="barra">', `<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>`, 'la cabecera');
   cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
   cambia('</main>\n\n<script>', '</main>\n\n<script src="../bot.js"></script>\n<script src="../../js/acceso.js"></script>\n<script>', 'el código del panel');
   fs.mkdirSync(path.join(RAIZ, o, 'panel'), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, o, 'panel', 'index.html'), `<!-- generado por fuente/generar.mjs a partir de public/index.html del bot: no editar aquí -->\n${h}`);
+  // la página de pago de demostración (bot de gimnasio: el enlace de pago del alta)
+  if (fs.existsSync(path.join(MOTOR, 'pago.html'))) {
+    fs.mkdirSync(path.join(RAIZ, o, 'pago'), { recursive: true });
+    const n = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8'));
+    fs.writeFileSync(path.join(RAIZ, o, 'pago', 'index.html'), fs.readFileSync(path.join(MOTOR, 'pago.html'), 'utf8').replaceAll('{{NOMBRE}}', esc(n.nombre)).replaceAll('{{PREFIJO}}', `${c.clave}:`));
+  }
   fs.mkdirSync(path.join(RAIZ, 'assets', 'fuentes'), { recursive: true });
   for (const f of fs.readdirSync(path.join(BOT, 'public', 'fuentes'))) fs.copyFileSync(path.join(BOT, 'public', 'fuentes', f), path.join(RAIZ, 'assets', 'fuentes', f));
 }

@@ -1,0 +1,725 @@
+{
+  "nombre": "Atalaya Fitness",
+  "marca": "Atalaya Fitness",
+  "telefonoRecepcion": "969 000 222",
+  "whatsappPersonal": "34969000222",
+  "pagos": {
+    "_nota": "El bot NO cobra. En el centro la cuota se carga el día 1 a la tarjeta dada en el alta. En la demo, el alta se paga con el enlace de pago (pasarela de demostración) o en recepción; recepción lo confirma desde el panel.",
+    "tarjeta": true
+  },
+  "direccion": "Calle del Olmo, Cuenca",
+  "ciudad": "Cuenca",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Calle%20del%20Olmo%20Cuenca",
+  "web": "https://impactwere.github.io/oficios-web/gimnasio/",
+  "apertura": [
+    "Lunes a viernes: 07:30–22:00",
+    "Sábados: 09:00–14:00",
+    "Domingos y festivos: 09:00–13:00"
+  ],
+  "aperturaHoras": {
+    "0": [
+      [
+        "09:00",
+        "13:00"
+      ]
+    ],
+    "1": [
+      [
+        "07:30",
+        "22:00"
+      ]
+    ],
+    "2": [
+      [
+        "07:30",
+        "22:00"
+      ]
+    ],
+    "3": [
+      [
+        "07:30",
+        "22:00"
+      ]
+    ],
+    "4": [
+      [
+        "07:30",
+        "22:00"
+      ]
+    ],
+    "5": [
+      [
+        "07:30",
+        "22:00"
+      ]
+    ],
+    "6": [
+      [
+        "09:00",
+        "14:00"
+      ]
+    ]
+  },
+  "_notaFaq": "Respuestas a preguntas frecuentes. 'claves' es una expresión regular sobre el texto sin acentos. Lo que no esté confirmado por el gimnasio remite a recepción.",
+  "faq": [
+    {
+      "id": "taquillas",
+      "claves": "taquilla|candado|vestuario|ducha|duchas|duchar(me|se)?|cambiarme de ropa",
+      "respuesta": "Hay *vestuarios* y *taquillas*: gratuitas (trae tu candado) o de alquiler, la pequeña a 2 €/mes y la grande a 4 €/mes (fianza de 5 €). Cualquier otro detalle de los vestuarios te lo confirma recepción."
+    },
+    {
+      "id": "otros_socios",
+      "claves": "esta apuntad[oa]|(es|son) soci[oa]s? (de|del|aqui)|datos de (otro|otra|otros|otras|un) soci|telefono (del|de un|de otro) soci|socio (numero |n )?[0-9]{2,}|quien (esta|va) (apuntad|a la clase)|lista de (socios|apuntados)",
+      "respuesta": "Por privacidad no puedo dar datos de otros socios (ni si están apuntados, ni su teléfono). Cada persona consulta lo suyo desde su propio WhatsApp. Si es algo del centro, recepción te ayuda.",
+      "humano": true
+    },
+    {
+      "id": "espacios",
+      "claves": "sala exterior|al aire libre|\\bexterior\\b|\\bjaula\\b|zona de impacto|salas? de (clases|tratamiento)|que salas (hay|teneis|tiene)|como es el gimnasio|que tiene el gimnasio",
+      "respuesta": "Atalaya Fitness tiene *800 m²* en el centro de la ciudad: sala de musculación con maquinaria guiada y peso libre, zona de cardio, sala de clases colectivas, *sala Small-Group* y una *sala exclusiva de entrenamiento personal*, además de vestuarios y taquillas."
+    },
+    {
+      "id": "matricula",
+      "claves": "matricula se paga|pagar (la )?matricula|matricula (otra vez|de nuevo|cada|todos)|volver a pagar (la )?matricula|cuanto (es|cuesta|vale) la matricula|que es la matricula|hay que pagar matricula",
+      "respuesta": "La matrícula son *15 €* y se paga una sola vez, con la primera cuota mensual. *Es gratis* si te apuntas con el pago trimestral, anual o anual fraccionado."
+    },
+    {
+      "id": "volver",
+      "claves": "(me di|me dieron|me he dado) de baja.*(volver|apuntar|alta)|puedo volver|quiero volver( a apuntarme)?|volver a (apuntarme|darme de alta|ser socio)|ya fui socio|antes era socio|estuve apuntad[oa]|vuelvo al gimnasio",
+      "respuesta": "¡Claro, puedes volver cuando quieras! 💪 Te das de alta otra vez desde aquí (escríbeme «quiero apuntarme») o en recepción. Si conservas la matrícula (por ejemplo, porque estabas de excedencia), recepción te lo confirma."
+    },
+    {
+      "id": "cambio_telefono",
+      "claves": "(cambiar|cambio|actualizar) (de |mi |el )?(numero|telefono|movil)|(he cambiado|cambie|tengo otro|tengo nuevo|nuevo) (de )?(numero|movil|telefono)|otro numero de telefono|(me he )?equivocado de (telefono|numero)|el mio es otro|no es mi (numero|telefono|movil)|numero equivocado|telefono equivocado",
+      "respuesta": "Te reconozco por tu número de WhatsApp. Si has cambiado de número, díselo a *recepción* y lo actualizan en tu ficha (por seguridad lo cambia una persona); desde ese momento te reconoceré en el número nuevo."
+    },
+    {
+      "id": "afluencia",
+      "claves": "(menos|mas|mucha|poca) gente|esta (muy )?lleno|hora punta|horas? (tranquila|con menos gente)|cuanta gente (hay|suele haber)|cuando (hay|va) menos gente",
+      "respuesta": "En la app ves el *aforo en tiempo real*, así sabes si la sala está tranquila antes de venir. Las clases tienen plazas limitadas: por eso se reservan."
+    },
+    {
+      "id": "transporte",
+      "claves": "autobus|\\bbus\\b|transporte publico|\\btren\\b|cercanias|como (se )?llega (en|andando)|parada",
+      "respuesta": "Estamos en la *Calle del Olmo*, en pleno centro de Cuenca. Aquí tienes el mapa: https://www.google.com/maps/search/?api=1&query=Atalaya%20Gym%20Calle%20San%20Roque%2017%20Cuenca"
+    },
+    {
+      "id": "idioma",
+      "claves": "habla[rs]? (en )?(ingles|frances|aleman|rumano|arabe|chino|italiano|portugues)|en ingles|\\benglish\\b|\\bspeak\\b|do you|can you|parlez|sprechen|otro idioma|\\bi (want|would like|need)\\b|how much|\\bjoin (the )?gym\\b|\\bhello\\b.*\\b(gym|price|join|want)\\b|\\bforeigner\\b|\\bmy spanish\\b",
+      "respuesta": "Hi! 👋 I'm Atalaya Fitness's automated assistant and I work in Spanish, but here are the basics:\n• Gym only (Plan Básico): 29.90 €/month\n• Gym + unlimited group classes (Plan Medio): 36.90 €/month\n• Sign-up fee: 15 € (free with 3-month or yearly plans)\nTo join, type *alta*. For help in English, ask at reception."
+    },
+    {
+      "id": "dias_semana",
+      "claves": "ir todos los dias|cuantos dias (puedo|se puede|podre) ir|cuantas veces (puedo|se puede) ir|ir cuando quiera|acceso (libre|ilimitado)|sin limite de dias|todos los dias que quiera",
+      "respuesta": "Sí: con cualquier plan puedes venir a la *sala fitness todos los días*, sin límite, dentro del horario del centro. Con el *Plan Medio*, además, las *clases colectivas son ilimitadas*: reservas las que quieras."
+    },
+    {
+      "id": "no_voy",
+      "claves": "(si )?no voy (un|unos|algun|este) (mes|meses|tiempo)|(que pasa|y) si no voy|no puedo ir (un|este) mes|me lesiono|estoy lesionad|me voy a ir fuera",
+      "respuesta": "La cuota se paga aunque un mes no vengas. Si vas a estar una temporada sin venir, pide una *excedencia*: mantienes tus condiciones y tu matrícula, es gratis y puede durar hasta 3 meses seguidos (se pide por email a hola@atalaya.example antes del día 1)."
+    },
+    {
+      "id": "codigo_pago",
+      "claves": "codigo hec|el codigo (no|que)|hec[- ]?[0-9a-f]{3,6}|que pongo en el concepto|concepto del bizum|para que (es|sirve) el codigo|codigo de descuento|codigo promocional",
+      "respuesta": "El código *ATL-…* no es un código de descuento: solo sirve para que recepción sepa de quién es el pago. Si pagas en recepción, díselo. Si ya has pagado, escríbeme «ya he pagado» y lo revisan."
+    },
+    {
+      "id": "privacidad",
+      "claves": "proteccion de datos|privacidad|rgpd|lopd|politica de datos|(que|para que) (haceis|hacen|hace|usais|usan|guardais|teneis) (con )?(mis|los) datos|(borr|elimin|suprim|quit|destru)\\w* (todos )?(mis|los) datos|derecho (de|al) (acceso|olvido|supresion|rectificacion)|(ceder|cedeis|vendeis|vender|compartis) (mis )?datos|mis datos (estan|son) seguros",
+      "respuesta": "Tus datos (nombre, fecha de nacimiento y teléfono) los trata Atalaya Fitness (negocio de demostración) solo para gestionar tu alta, tus cuotas y tus reservas, y no se ceden a terceros salvo obligación legal.\n\nPuedes ver lo que tenemos escribiendo *mis datos*. Para ejercer tus derechos (acceso, rectificación, supresión…) escribe a *hola@atalaya.example* o pídelo en recepción."
+    },
+    {
+      "id": "renovacion",
+      "claves": "se renueva|renovacion|renovar (la|mi) cuota|(se )?cobra(n)? (sol[oa]s?|automatic)|(cobro|pago|cargo) automatic|automaticamente|permanencia minima|compromiso de permanencia|tengo que estar (un|minimo)|cuanto tiempo minimo",
+      "respuesta": "La cuota se renueva sola y se carga el *día 1 de cada mes* en la tarjeta que diste en el alta (si ese día no se cobra, se reintenta los días siguientes). Si quieres darte de baja, comunícalo *antes del día 1* del mes en que quieres que sea efectiva."
+    },
+    {
+      "id": "nombres_tarifas",
+      "claves": "plan (basico|medio)|que planes|planes (hay|teneis|tienes)|diferencia entre (el )?(plan )?basico y (el )?(plan )?medio|basico (o|y) (el )?medio",
+      "respuesta": "En Atalaya hay dos planes:\n• *Plan Básico*: solo sala fitness, 29,90 €/mes.\n• *Plan Medio*: sala fitness + clases colectivas ilimitadas, 36,90 €/mes (o 29 €/mes con el anual fraccionado).\n\nSi quieres, te doy de alta desde aquí."
+    },
+    {
+      "id": "contacto",
+      "claves": "\\bemail\\b|e-mail|\\bmail\\b|correo( electronico)?|\\bemail de\\b|direccion de correo|como (os|les) contacto|contactar con (vosotros|el gimnasio|recepcion)",
+      "respuesta": "Puedes contactar con el centro:\n💬 WhatsApp 969 000 222\n✉️ hola@atalaya.example\n📍 Calle del Olmo, Cuenca"
+    },
+    {
+      "id": "confirmar_pago",
+      "claves": "(cuando|cuanto tarda|cuanto tardais|cuanto tardan) (me )?(lo |la )?(confirmais|confirman|confirmas|confirmar|confirmado|en confirmar|en confirmarlo)|cuando (me )?(llega|llegara) la confirmacion|no me han confirmado|todavia no (me )?(lo )?(han )?confirmad",
+      "respuesta": "Recepción revisa los pagos en su horario de atención (normalmente el mismo día). En cuanto lo confirmen te llega un mensaje por aquí ✅ Si tienes prisa, escribe al personal: *+34 969 000 222* (wa.me/34969000222)."
+    },
+    {
+      "id": "matricula_unica",
+      "claves": "matricula.*(cada mes|todos los meses|una vez|unica|solo (la )?primera|se paga siempre|mensual|vuelve a pagar)|(cada mes|todos los meses).*matricula",
+      "respuesta": "La matrícula (15 €) se paga *una sola vez*, al apuntarte, y solo con el pago mensual: con el trimestral o el anual es gratis."
+    },
+    {
+      "id": "baja_ayuda",
+      "claves": "(me lo|me la|lo|la) (puedes|podeis|puede|pueden) (hacer|tramitar|gestionar)( tu| vosotros)?|(kien|quien) me (la|lo) tramita|pueden llamarme|me podeis llamar|me puedes llamar|la web no (me )?(va|funciona|carga)|no puedo (hacerlo|hacer la baja) (en|desde) la web",
+      "respuesta": "Desde aquí no puedo tramitar bajas ni otros cambios de tu ficha, pero el personal sí: escribe al *hola@atalaya.example*, por WhatsApp al *969 000 222* o pásate por recepción. Si quieres, aviso ya a recepción para que te contacten.",
+      "humano": true
+    },
+    {
+      "id": "excedencia",
+      "claves": "excedencia|congelar|pausar|parar (la |mi |un |unos )?(cuota|mes|meses)|me voy (fuera|de vacaciones)|por vacaciones|temporada fuera|cambiar (de |mi )?(tarifa|plan|cuota)|cambiar (mis )?clases|domiciliar|domiciliacion|baja temporal|de baja temporalmente|baja (unos|un par de|por unos) (dias|meses|semanas)|baja por (lesion|embarazo|vacaciones|trabajo)|justificante medico|parte medico|informe medico|baja medica|baja medico|me he lesionado|estoy lesionad|cuando vuelvo de la excedencia|termina mi excedencia",
+      "respuesta": "La *excedencia* mantiene tus condiciones de socio y tu matrícula. Es *gratis*, dura como máximo *3 meses seguidos* y se pide por email a *hola@atalaya.example* antes del día 1 del mes en que quieres empezarla. Con el plan anual tienes hasta 2 meses de excedencia.",
+      "humano": true
+    },
+    {
+      "id": "baja",
+      "claves": "darme de baja|dar(me|se)? de baja|\\bbaja\\b|\\bbaxa\\b|\\bvaja\\b|de vaja|borrarme|dejar el gimnasio|desapuntarme del gimnasio|cancelar (la|mi) (suscripcion|cuota|matricula|inscripcion)|dejar de pagar|borrar(me)? del gimnasio|me quiero borrar|quiero borrarme|dejar de ir",
+      "respuesta": "La baja se pide por email a *hola@atalaya.example* o firmando el documento de baja en recepción, y siempre *antes del día 1* del mes en que quieres que sea efectiva. Por ejemplo, para no pagar abril, tramítala antes de que acabe marzo.\n\nSi tienes cualquier duda con el trámite, recepción te ayuda.",
+      "humano": true
+    },
+    {
+      "id": "prueba",
+      "claves": "prueba gratis|clase de prueba|dia de prueba|probar (antes|el gimnasio|una clase)|clase gratis|gratuita|puedo probar|probar (un dia|un día|gratis|sin pagar)|ir a probar|dia gratis|primera clase gratis",
+      "respuesta": "¡Sí! Puedes *probar gratis* nuestras instalaciones y servicios antes de apuntarte: reserva tu visita aquí mismo. Y si quieres entrenar unos días sin cuota mensual, tienes la *entrada de un día* por 8 € o el *bono de 1 semana* por 22 € (7 días seguidos)."
+    },
+    {
+      "id": "pago",
+      "claves": "como (se )?paga|formas? de pago|metodos? de pago|bizum|efectivo|tarjeta|domicili|transferencia|como pago",
+      "respuesta": "Por WhatsApp no se piden datos de tarjeta. Al darte de alta te mando un *enlace de pago seguro* y un código (ATL-…); también puedes pagar en *recepción*. Después, la cuota se carga sola el día 1 de cada mes en tu tarjeta."
+    },
+    {
+      "id": "no_hay",
+      "claves": "piscina|sauna|\\bspa\\b|jacuzzi|banera de hidromasaje",
+      "respuesta": "Lo que sí tenemos: sala de musculación con maquinaria guiada y peso libre, cardio, clases colectivas, sala Small-Group, sala de entrenamiento personal, vestuarios y taquillas. Piscina y spa no hay. Cualquier otro detalle te lo confirma recepción."
+    },
+    {
+      "id": "instalaciones",
+      "claves": "parking|aparca|vestuario|toalla|candado|wifi|accesib|silla de ruedas",
+      "respuesta": "Ese detalle de las instalaciones no lo tengo confirmado. Recepción te lo resuelve en un momento.",
+      "humano": true
+    },
+    {
+      "id": "otras_actividades",
+      "claves": "yoga|zumba|hipopresiv\\w*|ciclo virtual|\\bciclo\\b|\\bpound\\b|bici(cleta)? (indoor|estatica)|spinning|ciclo indoor|crossfit|natacion|aquagym|body ?pump|kickboxing|artes marciales|karate|\\bboxeo\\b|boxear",
+      "respuesta": "Esa actividad no está ahora en nuestro horario. Las clases colectivas de Atalaya son Fitness, Step, Pilates, Combo, Gap, Abdomen y Sala Small-Group, además de entrenamiento personal.\n\nSi la has visto anunciada, recepción te confirma si se va a dar."
+    },
+    {
+      "id": "factura",
+      "claves": "factura|justificante(?! medico)|certificado(?! medico)",
+      "respuesta": "Las facturas y justificantes de pago te los prepara recepción.",
+      "humano": true
+    },
+    {
+      "id": "tarde",
+      "claves": "llego tarde|llegar tarde|voy tarde|me retraso|llegare tarde",
+      "respuesta": "Si vas a llegar tarde a una clase, avisa a recepción para que te guarden la plaza si es posible.",
+      "humano": true
+    },
+    {
+      "id": "llevar",
+      "claves": "que (tengo que|hay que|necesito) llevar|que me llevo|primer dia|que traigo|ropa",
+      "respuesta": "Ropa y calzado deportivo, una toalla y algo de agua. Si quieres taquilla, las hay gratuitas (trae tu candado) o de alquiler desde 2 €/mes. En la app tienes tu plan de entrenamiento personalizado gratis."
+    },
+    {
+      "id": "invitado",
+      "claves": "invitad|traer a (un|una|mi)|llevar a (un|una|mi) (amig|novi|pareja)|acompanante|ir con (un|una) amig",
+      "respuesta": "Si quieres venir con alguien que no es socio, consúltalo antes en recepción.",
+      "humano": true
+    },
+    {
+      "id": "hay_que_reservar",
+      "claves": "hay que reservar|es necesario reservar|tengo que reservar|es obligatorio reservar|sin reservar|como (se )?reserva|como reservo|se puede ir sin reserva",
+      "respuesta": "Sí: las clases colectivas y la Sala Small-Group son *con reserva previa*. La reserva se abre *72 horas antes* de cada clase y la puedes hacer por aquí mismo o en la app *Atalaya Fitness*. Si no vas a poder ir, cancélala con tiempo para que otra persona aproveche la plaza. Para la sala fitness no hace falta reservar.",
+      "boton": "reservar"
+    },
+    {
+      "id": "cualquier_clase",
+      "claves": "cualquier clase|a todas las clases|las clases que quiera|siempre (a )?la misma|cambiar de actividad|elegir (las )?clases|puedo variar|clases distintas|distintas clases",
+      "respuesta": "Sí: con el *Plan Medio* las clases colectivas son *ilimitadas* y valen para cualquier actividad (Fitness, Step, Pilates, Combo, Gap, Abdomen y Small-Group). Solo hay que reservar plaza en cada una.",
+      "boton": "reservar"
+    },
+    {
+      "id": "duracion",
+      "claves": "cuanto dura|duracion|cuanto tiempo es|de cuanto es la clase|una hora",
+      "respuesta": "La mayoría de clases duran *una hora*. Fitness de la tarde dura 45 minutos y Abdomen, media hora.",
+      "boton": "reservar"
+    },
+    {
+      "id": "aforo",
+      "claves": "cuanta gente|cuantas personas|aforo|grupos reducidos|cuantos sois|cuantos somos|maximo de (gente|personas)|mucha gente",
+      "respuesta": "Las clases tienen *plazas limitadas* y por eso se reservan (la reserva se abre 72 horas antes). La Sala Small-Group es en grupo reducido.",
+      "boton": "reservar"
+    },
+    {
+      "id": "monitor",
+      "claves": "quien (da|imparte|lleva)|que (monitor|monitora|profe|profesor|profesora) (da|hay|imparte|lleva|esta)|nombre del (monitor|profesor)|con que (monitor|profe)",
+      "respuesta": "No tengo aquí qué monitor da cada clase; recepción te lo dice.",
+      "humano": true
+    },
+    {
+      "id": "lista_espera",
+      "claves": "lista de espera|si alguien cancela|si queda (libre|hueco)|avisame si",
+      "respuesta": "Si una clase está completa, te apunto a la *lista de espera*: si alguien cancela, te aviso por aquí y tienes unos minutos para quedarte la plaza.",
+      "boton": "reservar"
+    },
+    {
+      "id": "mitad_de_mes",
+      "claves": "mitad de mes|a mediados|mes entero|parte proporcional|prorrate|si entro el dia|empiezo el dia",
+      "respuesta": "Si empiezas con el mes avanzado, recepción te dice cómo se aplica la primera cuota en tu caso. Si solo quieres unos días, tienes el *bono de 1 semana* (22 €) o la *entrada de un día* (8 €).",
+      "humano": true
+    },
+    {
+      "id": "plataformas",
+      "claves": "gympass|wellhub|urban sports|andjoy|class ?pass",
+      "respuesta": "Si vienes con una plataforma de empresa o un pase corporativo, recepción te confirma si es válido aquí.",
+      "humano": true
+    },
+    {
+      "id": "perdido",
+      "claves": "me he dejado|me deje (el|la|un|una|mi)|objetos perdidos|he perdido (el|la|un|una|mi|las|los)|se me olvido (el|la|un|una|mi)|me olvide (el|la|un|una|mi)",
+      "respuesta": "Si te has dejado o has perdido algo en el centro, pregunta en recepción: allí guardan lo que aparece.",
+      "humano": true
+    },
+    {
+      "id": "plan_entreno",
+      "claves": "rutina|plan de entrenamiento|plan personalizado|tabla de ejercicios|me (hacen|haceis|preparais|preparan|dais|dan) (un|una) (plan|rutina|tabla)|monitor(es)? en (la )?sala|hay monitor|alguien que me (ayude|explique|corrija)|me (ensenan|explican) (las|a usar las) maquinas",
+      "respuesta": "Con tu alta tienes *plan de entrenamiento personalizado gratis* en la app Atalaya Fitness. Si quieres un entrenador solo para ti, está el *entrenamiento personal*: bono de 5 sesiones 140 € o de 10 sesiones 260 €.",
+      "humano": true
+    },
+    {
+      "id": "salud",
+      "claves": "embarazad|operad|operacion|tension alta|diabet|corazon|certificado medico|seguro (medico|de accidentes)|teneis seguro|con \\d+ anos (puedo|es para)|tengo \\d+ anos (puedo|es para|y)|es para mi|edad maxima|mayor(es)? de \\d+|tercera edad|mi (madre|padre|abuel[oa]) (tiene|de)",
+      "respuesta": "Puede venir gente de cualquier edad y forma física: las clases de intensidad media (Pilates, Fitness, Gap, Abdomen) son un buen comienzo y en la app tienes un plan adaptado a ti. Si tienes una lesión, un embarazo o algún problema de salud, consúltalo antes con tu médico y coméntalo en recepción.",
+      "humano": true
+    },
+    {
+      "id": "dieta",
+      "claves": "\\bdieta\\b|plan de alimentacion|que (como|debo comer|tengo que comer)|nutricionista|nutricion|adelgazar comiendo",
+      "respuesta": "Por aquí no damos dietas ni planes de alimentación: para eso lo mejor es un nutricionista. Lo que sí tienes es tu plan de *entrenamiento* personalizado gratis en la app.",
+      "humano": true
+    },
+    {
+      "id": "suplementos",
+      "claves": "proteina|proteinas|suplemento|batido|creatina|vendeis (algo|bebidas|agua)|maquina de (bebidas|agua|vending)|vending",
+      "respuesta": "No tengo confirmado si en el centro se venden proteínas, suplementos o bebidas. Pregúntalo en recepción y te dicen.",
+      "humano": true
+    },
+    {
+      "id": "instalaciones2",
+      "claves": "nutricion|dieta|proteina|suplemento|maquina de agua|fuente de agua|agua fria|wifi|musica|cascos|auriculares|perro|mascota|aire acondicionado|calefaccion|climatiz|cinta de correr|cintas|bicis|bicicleta|eliptica|remo|pesas libres|mancuerna|barra|maquinas tiene|cuantas maquinas|metros|torno|como se entra|como entro|acceso|tarjeta de socio|pulsera|huella|lleno|mucha gente|menos gente|hora punta|afluencia|aparcamiento|autobus|transporte|andando|llegar andando|en coche|bus",
+      "respuesta": "Ese detalle no lo tengo confirmado por aquí. El centro tiene 800 m² con sala de musculación, cardio, clases y sala de entrenamiento personal; lo demás te lo cuenta recepción en un momento.",
+      "humano": true
+    },
+    {
+      "id": "pago_dudas",
+      "claves": "es seguro (pagar|el pago)|pago seguro|pagar luego|pagar despues|pagar mas tarde|pagar otro dia|que pasa si no pago|si no pago|me cobrais (todos los meses|cada mes)|cobro automatico|se cobra solo|domicili|no tengo tarjeta|sin tarjeta|pagar en efectivo|pagar en metalico|cuando se cobra|cuando cobrais|que dia se cobra|que dia cobrais",
+      "respuesta": "Por WhatsApp no se piden ni se guardan datos de tarjeta: pagas en el *enlace de pago seguro* que te mando o en *recepción*. Nada queda activado hasta que recepción confirma el pago. Después la cuota se carga sola el día 1 de cada mes."
+    },
+    {
+      "id": "objetivos",
+      "claves": "soy nuev[oa]|que me recomendais|que me recomiendas para|recomendais|perder peso|adelgazar|bajar peso|ganar musculo|ganar masa|definir|tonificar|ponerme en forma|coger fondo|resistencia|fuerza|principiante|nunca he hecho|nunca he ido|no he hecho deporte|hace mucho que no|estoy en baja forma|empezar desde cero|que me recomiendas para",
+      "respuesta": "Para empezar no hace falta experiencia. Para ganar fuerza o músculo, la sala con tu plan y la Sala Small-Group; para perder peso o coger fondo, Step, Combo y Fitness; para empezar suave, Pilates y Abdomen. Con el *Plan Medio* (36,90 €/mes) tienes la sala y *todas las clases que quieras*.",
+      "boton": "reservar"
+    }
+  ],
+  "app": {
+    "nombre": "Atalaya Fitness",
+    "ios": "(en la demostración no hay app real)",
+    "android": "(en la demostración no hay app real)"
+  },
+  "matricula": 15,
+  "tarifas": [
+    {
+      "id": "basico",
+      "nombre": "Plan Básico",
+      "precio": 29.9,
+      "trimestral": 84,
+      "clasesSemana": 0,
+      "descripcion": "Sala fitness: musculación, maquinaria guiada, peso libre y cardio."
+    },
+    {
+      "id": "medio",
+      "nombre": "Plan Medio",
+      "precio": 36.9,
+      "trimestral": 99,
+      "anual": 330,
+      "anualFraccionado": 29,
+      "clasesSemana": 99,
+      "ilimitadas": true,
+      "descripcion": "Sala fitness + clases colectivas ilimitadas: Fitness, Step, Pilates, Combo, Gap, Abdomen y Sala Small-Group."
+    }
+  ],
+  "edadMinimaAltaOnline": 18,
+  "servicios": [
+    "800 m² en el centro de Cuenca",
+    "Sala de musculación: maquinaria guiada, peso libre y zona de cardio",
+    "Clases colectivas: Fitness, Step, Pilates, Combo, Gap, Abdomen y Sala Small-Group (fuerza en grupo reducido)",
+    "Sala exclusiva de entrenamiento personal: bono de 5 sesiones 140 € y de 10 sesiones 260 €",
+    "Plan de entrenamiento personalizado gratis en la app",
+    "Vestuarios y taquillas (gratuitas con candado, o de alquiler desde 2 €/mes)",
+    "App Atalaya Fitness: acceso con código QR, reservas y aforo en tiempo real"
+  ],
+  "clases": {
+    "aforo": 25,
+    "_notaAforo": "La app del centro enseña 25 plazas en Fitness, Pilates y Abdomen. SUPUESTO: Small-Group con 12 plazas (grupo reducido) no se distingue aquí: el bot usa un aforo único.",
+    "actividades": [
+      "Fitness",
+      "Step",
+      "Pilates",
+      "Combo",
+      "Gap",
+      "Abdomen",
+      "Small-Group"
+    ],
+    "horario": {
+      "1": [
+        {
+          "hora": "10:00",
+          "fin": "11:00",
+          "actividades": [
+            "Fitness"
+          ]
+        },
+        {
+          "hora": "11:00",
+          "fin": "12:00",
+          "actividades": [
+            "Pilates"
+          ]
+        },
+        {
+          "hora": "12:00",
+          "fin": "13:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "17:00",
+          "fin": "18:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "18:00",
+          "fin": "18:45",
+          "actividades": [
+            "Fitness"
+          ]
+        },
+        {
+          "hora": "18:45",
+          "fin": "19:15",
+          "actividades": [
+            "Abdomen"
+          ]
+        },
+        {
+          "hora": "19:15",
+          "fin": "20:15",
+          "actividades": [
+            "Pilates"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "hora": "09:00",
+          "fin": "10:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "10:00",
+          "fin": "11:00",
+          "actividades": [
+            "Step"
+          ]
+        },
+        {
+          "hora": "11:00",
+          "fin": "12:00",
+          "actividades": [
+            "Pilates"
+          ]
+        },
+        {
+          "hora": "17:00",
+          "fin": "18:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "18:00",
+          "fin": "19:00",
+          "actividades": [
+            "Combo"
+          ]
+        },
+        {
+          "hora": "19:00",
+          "fin": "20:00",
+          "actividades": [
+            "Gap"
+          ]
+        },
+        {
+          "hora": "20:00",
+          "fin": "21:00",
+          "actividades": [
+            "Pilates"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "hora": "10:00",
+          "fin": "11:00",
+          "actividades": [
+            "Combo"
+          ]
+        },
+        {
+          "hora": "11:00",
+          "fin": "12:00",
+          "actividades": [
+            "Fitness"
+          ]
+        },
+        {
+          "hora": "12:00",
+          "fin": "13:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "17:00",
+          "fin": "18:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "18:00",
+          "fin": "18:45",
+          "actividades": [
+            "Fitness"
+          ]
+        },
+        {
+          "hora": "18:45",
+          "fin": "19:15",
+          "actividades": [
+            "Abdomen"
+          ]
+        },
+        {
+          "hora": "19:15",
+          "fin": "20:15",
+          "actividades": [
+            "Pilates"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "hora": "09:00",
+          "fin": "10:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "10:00",
+          "fin": "11:00",
+          "actividades": [
+            "Step"
+          ]
+        },
+        {
+          "hora": "11:00",
+          "fin": "12:00",
+          "actividades": [
+            "Pilates"
+          ]
+        },
+        {
+          "hora": "17:00",
+          "fin": "18:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "18:00",
+          "fin": "19:00",
+          "actividades": [
+            "Combo"
+          ]
+        },
+        {
+          "hora": "19:00",
+          "fin": "20:00",
+          "actividades": [
+            "Gap"
+          ]
+        },
+        {
+          "hora": "20:00",
+          "fin": "21:00",
+          "actividades": [
+            "Pilates"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "hora": "09:00",
+          "fin": "10:00",
+          "actividades": [
+            "Small-Group"
+          ]
+        },
+        {
+          "hora": "10:00",
+          "fin": "11:00",
+          "actividades": [
+            "Combo"
+          ]
+        },
+        {
+          "hora": "11:00",
+          "fin": "12:00",
+          "actividades": [
+            "Pilates"
+          ]
+        }
+      ]
+    },
+    "_notaDescripciones": "Resumen de las descripciones de atalaya.example/actividades-y-horarios.",
+    "descripciones": {
+      "Fitness": "Mantenimiento general por estaciones o puestos que marca el monitor. Intensidad media.",
+      "Step": "Coreografía subiendo y bajando del step al ritmo de la música: tren inferior y quema de calorías. Intensidad alta.",
+      "Pilates": "Control postural: fortalece la musculatura y el abdomen, mejora la flexibilidad y la técnica de respiración. Intensidad media.",
+      "Combo": "Baile y ejercicio aeróbico con ritmos latinos y música motivadora: cardio divertido. Intensidad alta.",
+      "Gap": "Glúteos, abdomen y piernas: tren inferior y core por estaciones o en equipo. Intensidad media.",
+      "Abdomen": "Media hora de trabajo del abdomen y la zona media. Intensidad media.",
+      "Small-Group": "Entrenamiento de fuerza en grupo reducido por la sala fitness, con un monitor que lo adapta a cada persona. Intensidad media. Con reserva previa."
+    }
+  },
+  "plantillas": {
+    "recordatorio_pago": {
+      "nombreMeta": "recordatorio_cuota",
+      "texto": "Hola, {{1}}. Te escribimos de Atalaya Fitness: nos figura pendiente tu cuota de {{2}} ({{3}}). Puedes pagarla en recepción o responder a este mensaje y te mandamos el enlace de pago. Si ya la has abonado, dínoslo y lo revisamos. ¡Gracias!"
+    }
+  },
+  "_notaTarifas": "Gimnasio INVENTADO para la web de ejemplo de ImpactWere: nombre, dirección, teléfono, horarios y precios de demostración. Plan Medio = clases colectivas ilimitadas + sala (clasesSemana 99 = sin límite). Trimestral, anual y anual fraccionado: matrícula gratis.",
+  "otrasTarifas": {
+    "paseDia": 8,
+    "bonoSemana": 22,
+    "bono10Clases": 42,
+    "carnet": 5,
+    "_nota": "Bono 10 sesiones del Plan Medio: 42 € (caduca a los 3 meses). Bono 1 semana: 22 € (7 días seguidos). Entrada de un día: 8 €. Carnet de acceso opcional: 5 €."
+  },
+  "entrenamientoPersonal": {
+    "descripcion": "Sesiones uno a uno con un entrenador en la sala exclusiva de entrenamiento personal.",
+    "bono5": 140,
+    "caduca5": "1 mes",
+    "bono10": 260,
+    "caduca10": "3 meses"
+  },
+  "descuentoFamiliar": null,
+  "bajas": "Por email a hola@atalaya.example o firmando la baja en recepción, antes del día 1 del mes en que quieres que sea efectiva.",
+  "festivos": {
+    "_nota": "Festivos nacionales y de Castilla-La Mancha (demostración): esos días se abre de 09:00 a 13:00 y solo hay las clases que caben.",
+    "cerrado": [],
+    "fechas": [
+      "2026-12-06",
+      "2026-12-08",
+      "2026-12-25",
+      "2027-01-01",
+      "2027-01-06",
+      "2027-03-25",
+      "2027-03-26",
+      "2027-05-01",
+      "2027-05-27",
+      "2027-05-31",
+      "2027-10-12",
+      "2027-11-01",
+      "2027-12-06",
+      "2027-12-08",
+      "2027-12-25"
+    ]
+  },
+  "email": "hola@atalaya.example",
+  "privacidad": {
+    "_nota": "Negocio inventado: en un gimnasio real va su razón social.",
+    "responsable": "Atalaya Fitness (negocio de demostración)",
+    "email": "hola@atalaya.example"
+  },
+  "_notaFunciones": "Interruptores de las funciones añadidas por el cuaderno de mejoras (H60): «false» apaga la función sin tocar nada más. Ninguna cambia cómo funciona el gimnasio: tarifas, cuotas, aforos y cobros siguen igual.",
+  "funciones": {
+    "menuSegunRelacion": true,
+    "listaEspera": true,
+    "visitas": true,
+    "cuentasFamiliares": true,
+    "citasEntrenamiento": true,
+    "cambioTelefono": true,
+    "respuestasAprendidas": true,
+    "retomarAlta": true
+  },
+  "listaEspera": {
+    "_nota": "Al liberarse una plaza se ofrece al primero de la lista durante estos minutos; si no contesta, pasa al siguiente.",
+    "minutosOferta": 30
+  },
+  "visitas": {
+    "_nota": "Visita de prueba gratis de las instalaciones (demostración).",
+    "franjas": {
+      "1": [
+        "10:00",
+        "12:00",
+        "17:00",
+        "19:00"
+      ],
+      "2": [
+        "10:00",
+        "12:00",
+        "17:00",
+        "19:00"
+      ],
+      "3": [
+        "10:00",
+        "12:00",
+        "17:00",
+        "19:00"
+      ],
+      "4": [
+        "10:00",
+        "12:00",
+        "17:00",
+        "19:00"
+      ],
+      "5": [
+        "10:00",
+        "12:00",
+        "17:00",
+        "19:00"
+      ]
+    },
+    "aforo": 3,
+    "duracion": 20,
+    "anfitrion": "recepción",
+    "diasVista": 7
+  },
+  "identidad": {
+    "_nota": "Colores del panel: verde bosque y ámbar.",
+    "colorFondo": "#101614",
+    "colorPrincipal": "#18784a",
+    "colorAcento": "#f2b33d",
+    "logo": "/logo.png"
+  },
+  "taquillas": {
+    "pequena": 2,
+    "grande": 4,
+    "fianza": 5,
+    "texto": "También hay taquillas gratuitas (con tu candado)."
+  }
+}

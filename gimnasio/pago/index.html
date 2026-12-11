@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago de demostración · Atalaya Fitness</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101614">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<!-- generado por fuente/generar.mjs a partir de fuente/gimnasio/pago.html: no editar aquí -->
+<style>
+@font-face{font-family:"Fira Sans";font-weight:400;src:url(../../assets/fuentes/fira-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;src:url(../../assets/fuentes/fira-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-style:italic;font-weight:800;src:url(../../assets/fuentes/fira-800-italic.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#f1f4f2;font:400 16.5px/1.5 "Fira Sans",system-ui,sans-serif;color:#131816}
+.caja{width:min(440px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgb(0 0 0 / .35)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;background:#101614;color:#fff}
+.cab b{font-size:18px}
+.cab span{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#cfd6d2}
+.cab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+.aviso{margin:0;padding:10px 24px;background:#fff6d8;color:#5a4500;font-size:14px}
+.cuerpo{padding:26px 24px 24px}
+.concepto{margin:0;color:#525a56;font-size:15px}
+.importe{margin:4px 0 2px;font:800 italic 60px/1 "Fira Sans",sans-serif}
+.ref{margin:0 0 22px;font-size:14px;color:#525a56}
+.ref b{color:#131816}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:14.5px}
+input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;border:1.5px solid #d3dad6;border-radius:10px;font:inherit;font-size:16.5px;background:#f6f8f7;color:#525a56}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;min-height:54px;margin-top:6px;border:0;border-radius:999px;background:#18784a;color:#fff;font:600 17px/1 "Fira Sans",sans-serif;cursor:pointer}
+button:hover{background:#13653d}
+button:disabled{opacity:.6;cursor:default}
+.nota{margin:16px 0 0;font-size:13px;color:#646d68;text-align:center}
+.estado{text-align:center;padding:10px 0 4px}
+.estado .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#e5f6ec}
+.estado.mal .ico{background:#fdeceb}
+.estado h1{margin:0 0 6px;font:800 italic 32px/1.1 "Fira Sans",sans-serif}
+.estado p{margin:0 0 18px;color:#525a56}
+a.volver{display:inline-flex;align-items:center;min-height:44px;color:#17683f;font-weight:600}
+</style>
+</head>
+<body>
+<main class="caja">
+  <div class="cab"><b>Atalaya Fitness</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago de prueba</span></div>
+  <p class="aviso">Demostración de ImpactWere: aquí no se cobra nada ni se piden datos de verdad.</p>
+  <div class="cuerpo" id="cuerpo"><p class="concepto">Cargando el pago…</p></div>
+</main>
+<script src="../bot.js"></script>
+<script>
+/* Pasarela de DEMOSTRACIÓN: no se cobra nada, no se escribe ningún dato y nada sale de este navegador.
+   En un gimnasio de verdad este enlace lleva a la pasarela del banco (Redsys, Stripe…) y el bot recibe la confirmación. */
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const euros = (n) => `${Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  const id = (location.hash.match(/pago\/([a-z0-9]+)/) || [])[1];
+  const fin = (ok, tit, txt) => { $('cuerpo').innerHTML = `<div class="estado${ok ? '' : ' mal'}"><div class="ico" aria-hidden="true">${ok ? '✅' : '⚠️'}</div><h1>${esc(tit)}</h1><p>${esc(txt)}</p><a class="volver" href="../">← Volver a la web</a></div>`; };
+  if (!id) return fin(false, 'Enlace no válido', 'Este enlace de pago no está completo. Pídele uno nuevo al asistente.');
+  await window.BOT.listo;
+  const p = await (await fetch(`../api/pago/${id}`)).json();
+  if (!p || p.error) return fin(false, 'Pago no encontrado', 'Puede que el enlace haya caducado. Escribe al asistente y te manda otro.');
+  if (p.estado === 'pagado' || p.estado === 'rectificado') return fin(true, 'Ya está pagado', `El pago ${p.ref} ya figura como pagado. No tienes que hacer nada más.`);
+  if (p.estado !== 'pendiente') return fin(false, 'Este enlace ya no vale', p.motivo || 'El pago se anuló. Escribe al asistente si necesitas otro.');
+  // sin campos de tarjeta: la demostración no pide ni guarda datos de pago, solo simula que el banco lo confirma
+  $('cuerpo').innerHTML = `<p class="concepto">${esc(p.concepto)}</p><p class="importe">${euros(p.importe)}</p><p class="ref">Referencia <b>${esc(p.ref)}</b></p>
+    <button id="pagar">Simular el pago</button>
+    <p class="nota">En un gimnasio de verdad aquí estaría la pasarela del banco.</p>`;
+  $('pagar').onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = 'Procesando…';
+    await new Promise((r) => setTimeout(r, 900));
+    const r = await (await fetch(`../api/pago/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ metodo: 'Tarjeta (enlace)', quien: 'Pasarela' }) })).json();
+    if (r.error) return fin(false, 'No se ha podido completar', r.error);
+    fin(true, 'Pago completado', `Te hemos confirmado el pago ${p.ref} por el chat. Vuelve a la web para verlo.`);
+  };
+})();
+</script>
+</body>
+</html>
