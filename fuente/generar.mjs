@@ -354,7 +354,7 @@ ${quien.length ? `<!-- 6 · Equipo -->
 </div>
 <button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de ${esc(c.elNegocio)}">${WA}</button>
 
-<script src="bot.js" defer></script>
+<link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
 <script src="../js/sitio.js" defer></script>
 </body>
 </html>

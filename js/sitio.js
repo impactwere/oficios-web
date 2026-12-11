@@ -80,13 +80,22 @@
   $('chatSug').onclick = (e) => { const b = e.target.closest('button'); if (b) enviar({ texto: b.textContent }, b.textContent); };
   $('chatForm').onsubmit = (e) => { e.preventDefault(); const t = $('chatTexto').value.trim(); if (!t) return; $('chatTexto').value = ''; enviar({ texto: t }, t); };
 
+  // el bot (bot.js, hasta 1 MB en el gimnasio) no se carga con la página: se pide al ir a usar el chat
+  let cargaBot = null;
+  function cargarBot() {
+    if (window.BOT) return Promise.resolve();
+    if (!cargaBot) cargaBot = new Promise((listo) => { const s = document.createElement('script'); s.src = 'bot.js'; s.onload = listo; s.onerror = listo; document.head.appendChild(s); });
+    return cargaBot;
+  }
+  for (const ev of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(ev, (e) => { if (e.target.closest?.('[data-chat]')) cargarBot(); }, { passive: true });
+
   let foco = null;
   async function abrir(texto) {
     foco = document.activeElement;
     $('chat').hidden = false; document.body.classList.add('chat-abierto');
     document.querySelector('.hoja')?.remove();
     huella = ''; pintar();
-    await window.BOT?.listo; await cargar();
+    await cargarBot(); await window.BOT?.listo; await cargar();
     clearInterval(sondeo); sondeo = setInterval(() => { if (!ocupado) cargar(); }, 2000); // lo que conteste recepción desde el panel
     if (texto) enviar({ texto }, texto); else $('chatTexto').focus();
   }
