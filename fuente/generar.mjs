@@ -131,7 +131,7 @@ ${JSON.stringify(ld)}
 <!-- Plantilla «${esc(c.nombreOficio)}» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/${o}.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp. <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
@@ -468,9 +468,9 @@ async function bot(o, c, BOT) {
 // ---------- la portada con todas las webs ----------
 // webs de ejemplo que viven en otros repositorios (también con asistente y panel), para que la portada tenga todos los sectores
 const OTRAS = [
-  ['https://impactwere.github.io/dental-web/', 'https://impactwere.github.io/dental-web/assets/img/photo-f196715621-500.webp', 'Clínica dental', 'Clínica dental · web, asistente y panel'],
-  ['https://impactwere.github.io/autoescuela-web/', 'https://impactwere.github.io/autoescuela-web/assets/img/photo-f147385625-500.webp', 'Autoescuela', 'Autoescuela · web, asistente y panel'],
-  ['https://impactwere.github.io/tiendas/', 'https://impactwere.github.io/tiendas/capturas/moda.jpg', 'Tiendas online', 'Cuatro tiendas de ejemplo con su panel'],
+  ['/dental-web/', '/dental-web/assets/img/photo-f196715621-500.webp', 'Clínica dental', 'Clínica dental · web, asistente y panel'],
+  ['/autoescuela-web/', '/autoescuela-web/assets/img/photo-f147385625-500.webp', 'Autoescuela', 'Autoescuela · web, asistente y panel'],
+  ['/tiendas/', '/tiendas/capturas/moda.jpg', 'Tiendas online', 'Cuatro tiendas de ejemplo con su panel'],
 ];
 function portada(lista) {
   return `<!DOCTYPE html>
@@ -480,7 +480,7 @@ function portada(lista) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webs de ejemplo por oficio · ImpactWere</title>
 <meta name="description" content="Webs de ejemplo de ImpactWere para peluquerías, estética, fisioterapia, veterinarias, clínicas, academias, ópticas, talleres, escuelas infantiles, restaurantes y gimnasios, con el asistente de WhatsApp y su panel funcionando.">
-<link rel="icon" href="https://impactwere.github.io/marca/icono-512.png">
+<link rel="icon" href="/marca/icono-512.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/sitio.css">
 <style>:root{--marca:#1f2a37;--marca2:#111827;--marca3:#0b1220;--celeste:#9fb4c8;--fondo:#f7f5f1}.port{padding:64px 0 48px}.pie-port{padding:0 0 72px;color:var(--gris)}.pie-port p{margin:0 0 8px;max-width:44em}.pie-port a{color:var(--tinta);text-underline-offset:3px}.port h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);max-width:16em}.port>.wrap>p{max-width:40em;margin:16px 0 36px;color:var(--gris)}.port ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}@media (max-width:900px){.port ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.port ul{grid-template-columns:minmax(0,1fr)}}.port a{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}.port a:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px #0006}.port img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}.port a:hover img{transform:scale(1.03)}.port b{display:block;font:600 1.25rem/1.2 var(--f-tit);padding:14px 16px 2px}.port small{display:block;padding:0 16px 16px;color:var(--gris)}</style>
@@ -495,8 +495,8 @@ ${OTRAS.map(([url, img, nombre, que]) => `<li><a href="${url}"><img src="${img}"
 </ul>
 </div></main>
 <footer class="pie-port"><div class="wrap">
-<p>Son plantillas de <a href="https://impactwere.github.io/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo.</p>
-<p><a href="https://impactwere.github.io/plantillas.html">Ver cada una en vídeo</a> · <a href="https://impactwere.github.io/contratar.html">Quiero una para mi negocio</a></p>
+<p>Son plantillas de <a href="/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo.</p>
+<p><a href="/plantillas.html">Ver cada una en vídeo</a> · <a href="/contratar.html">Quiero una para mi negocio</a></p>
 </div></footer>
 </body>
 </html>

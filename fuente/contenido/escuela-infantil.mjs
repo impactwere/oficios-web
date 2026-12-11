@@ -5,7 +5,7 @@ export default {
   titulo: 'Escuela Infantil Pequeñines · Escuela infantil de 0 a 3 años en Guadalajara',
   descripcion: 'Escuela infantil en Guadalajara para peques de 16 semanas a 3 años: cocina propia, inglés cada día y cheque guardería. Pide tu visita por WhatsApp.',
   demoNota: 'la escuela, el equipo, los precios y los datos',
-  tema: { marca: '#8f7414', marca2: '#725c10', acento: '#FFD84D' },
+  tema: { marca: '#806812', marca2: '#66530e', acento: '#FFD84D' },
   fuentes: { google: 'family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700', tit: '"Baloo 2",system-ui,sans-serif', txt: 'Nunito,system-ui,sans-serif' },
   menu: { servicios: 'Visitas y cuotas' },
   cta: { corto: 'Pedir visita', largo: 'Pedir visita por WhatsApp' },

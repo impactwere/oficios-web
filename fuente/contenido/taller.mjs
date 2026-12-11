@@ -18,7 +18,7 @@ export default {
     h1: 'Taller mecánico multimarca en Guadalajara, con cita por WhatsApp',
     entrada: 'Revisión, frenos, neumáticos o pre-ITV. Escribe qué le pasa a tu coche y qué día te viene bien, y te damos las horas libres al momento.',
     secundario: 'Ver servicios',
-    hechos: [['25 €', 'pre-ITV'], ['Por escrito', 'presupuesto cerrado'], ['8:00', 'abrimos de L a V']],
+    hechos: [['25 €', 'pre-ITV'], ['Por escrito', 'presupuesto cerrado'], ['8:00', 'abrimos de lunes a viernes']],
     foto: { id: 'f113443523', alt: 'Interior del taller con un coche con el capó abierto y un motor colgado de la grúa', tema: 'taller' },
     charla: [['yo', 'cita para la revisión el martes a primera hora'], ['el', '*Revisión y mantenimiento* (desde 90 €). El martes tengo libre a las 8:00 y a las 10:00.'], ['yo', '8:00'], ['el', '✅ Hecho. Martes a las 8:00. Te avisamos por aquí cuando el coche esté listo.']],
   },
