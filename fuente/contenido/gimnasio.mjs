@@ -106,6 +106,14 @@ export default {
     // el ahorro del anual va escrito en el código: 12 × 36,90 € + 15 € de matrícula − 330 € = 127,80 €
     ['ahorras 130,50 €', 'ahorras 127,80 €'],
     ['${x.clasesSemana} classes a week', "${x.ilimitadas ? 'unlimited classes' : `${x.clasesSemana} classes a week`}"],
+    // «prices» y «day pass» en inglés leen otrasTarifas.semana, que la ficha no tiene (también falla en el bot de OFZ): bono de una semana
+    ['from ${eur(Math.min(...Object.values(o.semana)))}', '${eur(o.bonoSemana)}'],
+    ["${Object.entries(o.semana).map(([k, v]) => `${k} ${eur(v)}`).join(' · ')}", '${eur(o.bonoSemana)}'],
+    // descuento de pareja de OFZ escrito en el código; Atalaya no lo tiene
+    ['\\n• 10 % off for one of two people who join together (family or partner), GYM plans only.', ''],
+    // el Bizum de OFZ no está en la ficha inventada: en la demo se paga con el enlace de pago de prueba o en recepción
+    ['by *Bizum* (${N.pagos.bizum}) or at reception', 'with the payment link I send you (a demo page in this example) or at reception'],
+    ['By *Bizum* to ${N.pagos.bizum} (with the code I give you in the payment message) or at reception', 'With the payment link I send you (a demo page in this example) or at reception'],
   ],
   panel: [['OFZ Gym', 'Atalaya Fitness'], ['precios de ofzgym.es/tarifas', 'la ficha del gimnasio'], ['src="/logo.png"', 'src="../icono.svg"']],
 };
