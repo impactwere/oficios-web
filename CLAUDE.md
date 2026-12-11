@@ -1,11 +1,11 @@
-# Webs de ejemplo de los 9 oficios de citas (con el bot en el navegador) · ImpactWere
+# Webs de ejemplo de los 9 oficios de citas, restaurante y gimnasio (con el bot en el navegador) · ImpactWere
 
 <!-- Generado por _Montaje/claude_md.py de la carpeta de trabajo (repositorio impactwere/impactwere). No edites lo de arriba de
      «Notas propias»: cámbialo en ese script y vuelve a lanzarlo. Lo de «Notas propias» es tuyo y se conserva. -->
 
 - **Repositorio:** https://github.com/impactwere/oficios-web (público) · rama `main`
 - **Su sitio en la carpeta de trabajo:** `Plantillas/WEB_oficios-web` (la marca `WEB_` dice qué es: web publicada)
-- **Qué es:** Webs de ejemplo de los 9 oficios de citas, cada una con su bot en el navegador
+- **Qué es:** Webs de ejemplo de los 9 oficios de citas, restaurante y gimnasio, cada una con su bot en el navegador
 - **Publicado en:** https://impactwere.github.io/oficios-web/
 
 Responde siempre en español.
@@ -32,7 +32,8 @@ Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u ori
 ## 3. Reglas de este repositorio
 
 - GitHub Pages: un push a `main` publica en https://impactwere.github.io/oficios-web/ (una carpeta por oficio, panel en `/<oficio>/panel/`).
-- Todo lo de cada oficio (`index.html`, `legal.html`, `bot.js`, `panel/`) es **generado** por `npm run generar` desde `fuente/contenido/<oficio>.mjs` y el `negocio.json` de su bot: no se editan a mano. Si cambian los bots de citas, regenerar, probar y push.
+- Todo lo de cada oficio (`index.html`, `legal.html`, `bot.js`, `panel/`) es **generado** por `npm run generar` desde `fuente/contenido/<oficio>.mjs` y el `negocio.json` de su bot: no se editan a mano. Si cambian los bots de citas o el de restaurante, regenerar, probar y push.
+- El gimnasio usa el código del bot de OFZ Gym (cliente) con una ficha **inventada** (`fuente/fichas/gimnasio.json`): nunca datos de OFZ. Si cambia ese bot, `npm run generar` avisa de los parches que ya no encajan (`codigo` y `panel` de `fuente/contenido/gimnasio.mjs`).
 - Repositorio público: nada de claves ni de datos reales. Direcciones sin número y sin teléfono real.
 - Datos reales de clientes: no se copian, no se pegan en herramientas externas y no se usan en pruebas ni simulaciones.
 - Las claves viven en `.env` (local) y en el servicio donde se despliega; aquí solo sus nombres. Si ves una clave en algo que se va a subir, para y avisa.
