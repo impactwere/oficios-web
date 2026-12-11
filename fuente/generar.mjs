@@ -14,7 +14,9 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
 const PLANTILLAS = path.resolve(RAIZ, '..');
 const ADAPT = path.join(AQUI, 'adaptadores');
-const ORDEN = ['peluqueria', 'estetica', 'fisioterapia', 'veterinaria', 'clinica', 'academia', 'optica', 'taller', 'escuela-infantil'];
+const ORDEN = ['peluqueria', 'estetica', 'fisioterapia', 'veterinaria', 'clinica', 'academia', 'optica', 'taller', 'escuela-infantil', 'restaurante', 'gimnasio'];
+// la ficha del negocio: la del bot (negocio.json) o, si el contenido trae «ficha», una inventada que vive en fuente/fichas/
+const rutaFicha = (c, BOT) => (c.ficha ? path.join(AQUI, 'fichas', c.ficha) : path.join(BOT, 'negocio.json'));
 const pedidos = process.argv.slice(2);
 const oficios = (pedidos.length ? pedidos : ORDEN).filter((o) => fs.existsSync(path.join(AQUI, 'contenido', `${o}.mjs`)));
 
@@ -85,13 +87,16 @@ function pagina(o, c, n) {
   const T = tema(c.tema);
   const icono = `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icono || n.marca?.icono || ''}</svg>`;
   const calle = sinNumero(n.direccion);
-  const serv = (c.tarifa.servicios || n.servicios.map((s) => s.id)).map((id) => n.servicios.find((s) => s.id === id)).filter(Boolean);
+  // servicios con precio: los del negocio.json (oficios de citas) o los que saque el contenido de su ficha (carta, cuotas…)
+  const serv = c.servicios ? c.servicios(n) : (c.tarifa.servicios || n.servicios.map((s) => s.id)).map((id) => n.servicios.find((s) => s.id === id)).filter(Boolean);
   const precio = (s) => (s.precioTexto ? s.precioTexto : s.precio === 0 ? 'Gratis' : `${s.desde ? 'desde ' : ''}${euros(s.precio)}`);
-  const quien = (n.profesionales || []).map((p) => ({ ...p, ...(c.equipo.personas?.[p.id] || {}) }));
+  const dura = (s) => (!s.duracion ? '' : s.duracion >= 60 && s.duracion % 60 === 0 ? `${s.duracion / 60} h` : `${s.duracion} min`);
+  const quien = c.equipo ? (c.equipo.lista ? c.equipo.lista(n) : (n.profesionales || []).map((p) => ({ ...p, ...(c.equipo.personas?.[p.id] || {}) }))) : [];
+  const textoFaq = (id) => { const f = (n.faqs || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
   const apertura = c.visita.apertura || n.apertura || [];
-  for (const [, a] of c.faq.items) if (a.startsWith('@') && !n.faqs.some((x) => x.id === a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
+  for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
   const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
-  const ld = { '@context': 'https://schema.org', '@type': c.schema, name: n.nombre, address: { '@type': 'PostalAddress', streetAddress: calle, addressLocality: n.ciudad, addressCountry: 'ES' }, openingHoursSpecification: horarioSchema(n.horario), priceRange: '€€', paymentAccepted: 'Tarjeta, efectivo, Bizum' };
+  const ld = { '@context': 'https://schema.org', '@type': c.schema, name: n.nombre, address: { '@type': 'PostalAddress', streetAddress: calle, addressLocality: n.ciudad, addressCountry: 'ES' }, openingHoursSpecification: horarioSchema(n.horario || n.horarioAtencion), priceRange: '€€', paymentAccepted: 'Tarjeta, efectivo, Bizum' };
   const fuentes = `https://fonts.googleapis.com/css2?${c.fuentes.google}&display=swap`;
   const raiz = `:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}`;
   const h = c.hero;
@@ -135,8 +140,8 @@ ${JSON.stringify(ld)}
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#servicios">${esc(c.menu.servicios)}</a>
-      <a href="#cita">Cita por WhatsApp</a>
-      <a href="#equipo">Equipo</a>
+      <a href="#cita">${esc(c.menu.cita || 'Cita por WhatsApp')}</a>
+      ${quien.length ? `<a href="#equipo">${esc(c.menu.equipo || 'Equipo')}</a>` : `<a href="#preguntas">Preguntas</a>`}
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/">${PANEL}${esc(c.panelDe)}</a>
     </nav>
@@ -160,7 +165,7 @@ ${JSON.stringify(ld)}
         <a class="btn btn-s btn-g" href="#servicios">${esc(h.secundario)}</a>
       </div>
       <ul class="hechos">
-        ${h.hechos.map(([x, y]) => `<li><b>${esc(x)}</b> ${esc(y)}</li>`).join('\n        ')}
+        ${(typeof h.hechos === 'function' ? h.hechos(n) : h.hechos).map(([x, y]) => `<li><b>${esc(x)}</b> ${esc(y)}</li>`).join('\n        ')}
       </ul>
     </div>
     <div class="hero-foto">
@@ -184,7 +189,7 @@ ${JSON.stringify(ld)}
     </div>
     <div class="trat-rejilla">
       <ul class="tarifa" role="list">
-        ${serv.map((s) => `<li><button data-chat data-texto="${esc((c.tarifa.frase || 'Quiero cita para {s}').replace('{s}', s.nombre.toLowerCase()))}"><span class="t-n">${esc(s.nombre)}<small>${esc(s.detalle)} · ${s.duracion >= 60 && s.duracion % 60 === 0 ? `${s.duracion / 60} h` : `${s.duracion} min`}</small></span><span class="t-p">${esc(precio(s))}</span></button></li>`).join('\n        ')}
+        ${serv.map((s) => `<li><button data-chat data-texto="${esc((c.tarifa.frase || 'Quiero cita para {s}').replace('{s}', s.nombre.toLowerCase()))}"><span class="t-n">${esc(s.nombre)}<small>${esc([s.detalle, dura(s)].filter(Boolean).join(' · '))}</small></span><span class="t-p">${esc(precio(s))}</span></button></li>`).join('\n        ')}
       </ul>
       <div class="trat-fotos">
         <figure class="marco alto">${foto(o, c.tarifa.fotos[0], { sizes: '(max-width: 899px) 100vw, 40vw' })}</figure>
@@ -225,7 +230,7 @@ ${JSON.stringify(ld)}
       <h2>${esc(c.especial.h2)}</h2>
       <p class="entrada">${b(c.especial.entrada)}</p>
       <ul class="lista-ok">
-        ${c.especial.lista.map((x) => `<li>${b(x)}</li>`).join('\n        ')}
+        ${(typeof c.especial.lista === 'function' ? c.especial.lista(n) : c.especial.lista).map((x) => `<li>${b(x)}</li>`).join('\n        ')}
       </ul>
       <figure class="marco mini">${foto(o, c.especial.mini, { sizes: '(max-width: 899px) 100vw, 40vw' })}</figure>
     </div>
@@ -250,7 +255,7 @@ ${JSON.stringify(ld)}
   </div>
 </section>
 
-<!-- 6 · Equipo -->
+${quien.length ? `<!-- 6 · Equipo -->
 <section class="bloque" id="equipo">
   <div class="wrap">
     <div class="cabeza">
@@ -258,10 +263,10 @@ ${JSON.stringify(ld)}
       <p>${b(c.equipo.p)}</p>
     </div>
     <div class="equipo n${quien.length}">
-      ${quien.map((p) => `<article class="persona"><span class="ini" aria-hidden="true">${esc(p.nombre.replace(/^(Dra?\.)\s*/, '')[0])}</span><h3>${esc(p.nombre)}</h3><p class="rol">${esc(p.rolWeb || p.rol[0].toUpperCase() + p.rol.slice(1))}</p><p>${b(p.texto || '')}</p><button class="enlace" data-chat data-texto="${esc(p.frase || `Quiero cita con ${p.nombre}`)}">Cita con ${esc(p.nombre)} →</button></article>`).join('\n      ')}
+      ${quien.map((p) => `<article class="persona"><span class="ini" aria-hidden="true">${esc(p.nombre.replace(/^(Dra?\.)\s*/, '')[0])}</span><h3>${esc(p.nombre)}</h3><p class="rol">${esc(p.rolWeb || p.rol[0].toUpperCase() + p.rol.slice(1))}</p><p>${b(p.texto || '')}</p><button class="enlace" data-chat data-texto="${esc(p.frase || `Quiero cita con ${p.nombre}`)}">${esc(p.boton || `Cita con ${p.nombre}`)} →</button></article>`).join('\n      ')}
     </div>
   </div>
-</section>
+</section>` : ''}
 
 <!-- 7 · Preguntas -->
 <section class="bloque suave" id="preguntas">
@@ -272,7 +277,7 @@ ${JSON.stringify(ld)}
       <button class="btn btn-s" data-chat>Preguntar por WhatsApp</button>
     </div>
     <div class="faq">
-      ${c.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a.startsWith('@') ? esc((n.faqs.find((x) => x.id === a.slice(1)) || { texto: '' }).texto) : b(a)}</p></details>`).join('\n      ')}
+      ${c.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a.startsWith('@') ? esc(textoFaq(a.slice(1))) : b(a)}</p></details>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -342,7 +347,7 @@ ${JSON.stringify(ld)}
       <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Tu mensaje" maxlength="500">
       <button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
     </form>
-    <p class="chat-nota">Demostración: tu cita se guarda en este navegador y aparece en el <a href="panel/">${esc(c.panelDe.toLowerCase())}</a>.</p>
+    <p class="chat-nota">Demostración: ${esc(c.loQueGuarda || 'tu cita')} se guarda en este navegador y aparece en el <a href="panel/">${esc(c.panelDe.toLowerCase())}</a>.</p>
   </div>
 </div>
 <button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de ${esc(c.elNegocio)}">${WA}</button>
@@ -377,9 +382,9 @@ function legal(o, c, n) {
   <h2 id="aviso">Aviso legal</h2>
   <p>Titular: [razón social del negocio] · [NIF] · ${esc(calle)}, ${esc(n.ciudad)}. Contacto: el chat de WhatsApp de esta web.</p>
   <h2 id="privacidad">Privacidad</h2>
-  <p>En esta demostración lo que escribes en el chat se guarda solo en tu navegador y no se envía a nadie. En la versión real, el asistente de WhatsApp guarda tu nombre, tu número y tus citas para gestionarlas, y puedes pedir que se borren escribiendo «borrar mis datos».</p>
+  <p>En esta demostración lo que escribes en el chat se guarda solo en tu navegador y no se envía a nadie. En la versión real, el asistente de WhatsApp guarda tu nombre, tu número y ${esc(c.lasTuyas || 'tus citas')} para gestionarlas, y puedes pedir que se borren escribiendo «borrar mis datos».</p>
   <h2 id="cookies">Cookies</h2>
-  <p>Esta web no usa cookies de seguimiento ni de publicidad. Usa el almacenamiento del navegador para que la demostración recuerde tus citas.</p>
+  <p>Esta web no usa cookies de seguimiento ni de publicidad. Usa el almacenamiento del navegador para que la demostración recuerde ${esc(c.lasTuyas || 'tus citas')}.</p>
 </main>
 </body>
 </html>
@@ -404,13 +409,15 @@ async function bot(o, c, BOT) {
       const CONFIG = path.join(AQUI, 'config-navegador.js');
       bb.onResolve({ filter: /(^|\/)config\.js$/ }, (a) => (a.path.startsWith('bot/') || a.path.startsWith('.') ? { path: CONFIG } : undefined));
       bb.onResolve({ filter: /^bot\// }, (a) => ({ path: path.join(BOT, 'src', a.path.slice(4)) }));
-      bb.onResolve({ filter: /^bot-ficha$/ }, () => ({ path: path.join(BOT, 'negocio.json') }));
+      bb.onResolve({ filter: /^bot-ficha$/ }, () => ({ path: rutaFicha(c, BOT) }));
+      // módulos que el bot solo usa en el servidor (Excel de socios, sistema): en el navegador no hacen falta
+      for (const [f, sust] of Object.entries(c.sinNavegador || {})) bb.onResolve({ filter: new RegExp(`^${f}$`) }, () => ({ path: path.join(ADAPT, sust) }));
     },
   };
   await build({
     entryPoints: [path.join(AQUI, 'entrada.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8',
     outfile: path.join(RAIZ, o, 'bot.js'),
-    banner: { js: `/* Bot de citas de ImpactWere: ${c.nombreOficio} (demo en el navegador). Datos de demostración inventados. */\nvar process={env:{},pid:1};var Buffer={from:(s)=>String(s)};var PREFIJO_DATOS=${JSON.stringify(`${c.clave}-fs:`)};` },
+    banner: { js: `/* Asistente de ImpactWere: ${c.nombreOficio} (demo en el navegador). Datos de demostración inventados. */\nvar process={env:{},pid:1};var Buffer={from:(s)=>String(s)};var PREFIJO_DATOS=${JSON.stringify(`${c.clave}-fs:`)};` },
     plugins: [plugin], logLevel: 'error',
   });
   let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8');
@@ -419,7 +426,8 @@ async function bot(o, c, BOT) {
   const guarda = "<script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(c.panelDe)} · ${esc(c.marcaCorta)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../../css/acceso.css">\n${guarda}`);
   // los colores del negocio van ya en la página: si los pone el panel al arrancar, se ve un instante con los de la plantilla
-  const mk = JSON.parse(fs.readFileSync(path.join(BOT, 'negocio.json'), 'utf8')).marca || {};
+  const mk0 = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8')).marca;
+  const mk = mk0 && typeof mk0 === 'object' ? mk0 : {};
   const col = [['--azul', mk.color], ['--azul2', mk.color2], ['--amarillo', mk.acento]].filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v || '')).map(([k, v]) => `${k}:${v}`).join(';');
   if (col) cambia('</head>', `<style>:root{${col}}</style>\n</head>`, 'el final de la cabecera');
   cambia('<header class="barra">', `<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>`, 'la cabecera');
@@ -432,6 +440,12 @@ async function bot(o, c, BOT) {
 }
 
 // ---------- la portada con todas las webs ----------
+// webs de ejemplo que viven en otros repositorios (también con asistente y panel), para que la portada tenga todos los sectores
+const OTRAS = [
+  ['https://impactwere.github.io/dental-web/', 'https://impactwere.github.io/dental-web/assets/img/photo-f196715621-500.webp', 'Clínica dental', 'Clínica dental · web, asistente y panel'],
+  ['https://impactwere.github.io/autoescuela-web/', 'https://impactwere.github.io/autoescuela-web/assets/img/photo-f147385625-500.webp', 'Autoescuela', 'Autoescuela · web, asistente y panel'],
+  ['https://impactwere.github.io/tiendas/', 'https://impactwere.github.io/tiendas/capturas/moda.jpg', 'Tiendas online', 'Cuatro tiendas de ejemplo con su panel'],
+];
 function portada(lista) {
   return `<!DOCTYPE html>
 <html lang="es">
@@ -439,7 +453,7 @@ function portada(lista) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webs de ejemplo por oficio · ImpactWere</title>
-<meta name="description" content="Webs de ejemplo de ImpactWere para peluquerías, centros de estética, fisioterapia, veterinarias, clínicas, academias, ópticas, talleres y escuelas infantiles, con el asistente de WhatsApp funcionando dentro.">
+<meta name="description" content="Webs de ejemplo de ImpactWere para peluquerías, estética, fisioterapia, veterinarias, clínicas, academias, ópticas, talleres, escuelas infantiles, restaurantes y gimnasios, con el asistente de WhatsApp y su panel funcionando.">
 <link rel="icon" href="https://impactwere.github.io/marca/icono-512.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/sitio.css">
@@ -448,13 +462,14 @@ function portada(lista) {
 <body>
 <main class="port" id="principal"><div class="wrap">
 <h1>Webs de ejemplo por oficio, con el asistente de WhatsApp dentro</h1>
-<p>Cada una es una plantilla de ImpactWere con datos inventados. El chat de cada web es el bot de citas de verdad funcionando en tu navegador, y su panel está en «Panel».</p>
+<p>Cada una es una plantilla de ImpactWere con datos inventados. El chat de cada web es el asistente de WhatsApp de verdad funcionando en tu navegador, y su panel está en «Panel».</p>
 <ul>
 ${lista.map(([o, c, n]) => `<li><a href="${o}/"><img src="${o}/assets/img/photo-${c.hero.foto.id}-500.webp" alt="" width="500" height="312" loading="lazy"><b>${esc(n.nombre)}</b><small>${esc(c.nombreOficio)}</small></a></li>`).join('\n')}
+${OTRAS.map(([url, img, nombre, que]) => `<li><a href="${url}"><img src="${img}" alt="" width="500" height="312" loading="lazy"><b>${esc(nombre)}</b><small>${esc(que)}</small></a></li>`).join('\n')}
 </ul>
 </div></main>
 <footer class="pie-port"><div class="wrap">
-<p>Son plantillas de <a href="https://impactwere.github.io/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo. También hay una de <a href="https://impactwere.github.io/dental-web/">clínica dental</a>.</p>
+<p>Son plantillas de <a href="https://impactwere.github.io/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo.</p>
 <p><a href="https://impactwere.github.io/plantillas.html">Ver cada una en vídeo</a> · <a href="https://impactwere.github.io/contratar.html">Quiero una para mi negocio</a></p>
 </div></footer>
 </body>
@@ -466,7 +481,7 @@ const hechas = [];
 for (const o of oficios) {
   const c = (await import(pathToFileURL(path.join(AQUI, 'contenido', `${o}.mjs`)).href)).default;
   const BOT = path.join(PLANTILLAS, c.bot);
-  const n = JSON.parse(fs.readFileSync(path.join(BOT, 'negocio.json'), 'utf8'));
+  const n = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8'));
   usadas.set(o, new Set());
   await bot(o, c, BOT);
   const ic = c.icono || n.marca?.icono || '';
