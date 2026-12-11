@@ -1,6 +1,6 @@
 # Webs de ejemplo por oficio (ImpactWere)
 
-Nueve webs de demostración, una por plantilla de bot de citas. Cada una lleva dentro el **bot de citas de verdad**
+Once webs de demostración: las nueve de los bots de citas, la de restaurante y la de gimnasio. Cada una lleva dentro el **bot de verdad**
 funcionando en el navegador (chat de la web) y su **panel** en `/<oficio>/panel/`. Los negocios, personas y precios
 son inventados (los del `negocio.json` de cada bot).
 
@@ -17,12 +17,14 @@ Publicadas en https://impactwere.github.io/oficios-web/ :
 | Óptica | `optica/` | `Plantillas/Óptica/BOT_optica-bot` |
 | Taller | `taller/` | `Plantillas/Taller/BOT_taller-bot` |
 | Escuela infantil | `escuela-infantil/` | `Plantillas/Escuela_infantil/BOT_escuela-infantil-bot` |
+| Restaurante | `restaurante/` | `Plantillas/Restaurante/BOT_restaurante-bot` (carta y menú del día de su `negocio.json`) |
+| Gimnasio | `gimnasio/` | código de `Proyectos/OFZ_Gym/BOT_ofz-gym-bot` con la ficha **inventada** `fuente/fichas/gimnasio.json` |
 
 ## Cómo se generan
 
 ```
 npm install
-npm run generar                 # las 9 y la portada
+npm run generar                 # las 11 y la portada
 node fuente/generar.mjs taller  # solo una
 npm run ver                     # http://localhost:8080
 ```
@@ -35,3 +37,14 @@ npm run ver                     # http://localhost:8080
 - Fotos: Wikimedia Commons con licencia libre, en `<oficio>/assets/img/` con su `credits.json`; los créditos salen
   en una línea al pie. Son fotos provisionales, no del negocio.
 - Direcciones sin número y sin teléfono real (regla de las webs de ejemplo).
+
+## Restaurante y gimnasio
+
+- No son bots de citas: su contenido (`fuente/contenido/restaurante.mjs`, `gimnasio.mjs`) da `servicios(n)` para la
+  tabla de precios (carta o cuotas) y no lleva equipo. `hechos` y `lista` pueden ser funciones de la ficha.
+- El gimnasio no tiene plantilla propia: usa el **código** del bot de OFZ Gym (cliente) con una ficha inventada
+  (`ficha: 'gimnasio.json'`) y su propio motor en `fuente/gimnasio/` (Excel en el navegador, página de pago de prueba
+  en `gimnasio/pago/`). Lo que ese código dice con datos de OFZ escritos a mano (prefijo de pago, horario en inglés,
+  ahorro del anual) se cambia al generar con `codigo: [[de, a]]`; los textos del panel, con `panel: [[de, a]]`.
+  Si un «de» deja de existir, `npm run generar` falla y avisa: hay que revisar el cambio del bot.
+- `bot.js` del gimnasio pesa ~1,1 MB por ExcelJS (el bot guarda las cuotas en un Excel).
