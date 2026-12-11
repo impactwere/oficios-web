@@ -18,7 +18,7 @@ export default {
     h1: 'Fisioterapia en Guadalajara, con cita por WhatsApp',
     entrada: 'Espalda, cuello, rodilla o una lesión deportiva. Escribe qué te pasa y qué día te viene bien, y te damos las horas libres al momento.',
     secundario: 'Ver tratamientos',
-    hechos: [['45 €', 'primera valoración'], ['3', 'fisioterapeutas'], ['L a V', 'mañana y tarde']],
+    hechos: [['45 €', 'primera valoración'], ['3', 'fisioterapeutas'], ['Lun a vie', 'mañana y tarde']],
     foto: { id: 'f99935587', alt: 'El fisioterapeuta trata la espalda de un paciente tumbado de lado en la camilla', tema: 'fisio' },
     charla: [['yo', 'me duele la espalda, cita el lunes'], ['el', 'Para empezar te propongo la *primera valoración* (60 min, 45 €). El lunes tengo libre a las 9:30, 12:00 y 17:30.'], ['yo', '17:30'], ['el', '✅ Hecho. Lunes a las 17:30. Ven con ropa cómoda y trae tus informes si los tienes.']],
   },

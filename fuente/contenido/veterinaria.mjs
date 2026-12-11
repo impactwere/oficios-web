@@ -18,7 +18,7 @@ export default {
     h1: 'Clínica veterinaria en Guadalajara, con cita por WhatsApp',
     entrada: 'Consulta, vacunas, desparasitación o un baño en la peluquería. Escribe qué necesita tu mascota y te damos las horas libres al momento.',
     secundario: 'Ver servicios',
-    hechos: [['35 €', 'consulta general'], ['Perros', 'gatos y exóticos'], ['L a S', 'con cita']],
+    hechos: [['35 €', 'consulta general'], ['Perros', 'gatos y exóticos'], ['Lun a sáb', 'con cita']],
     foto: { id: 'f112242866', alt: 'Un perrito blanco contento en la consulta junto a la veterinaria con el fonendo', tema: 'consulta', pos: '22% 50%' },
     charla: [['yo', 'vacuna para mi perro el viernes'], ['el', '*Vacunación*, viernes. Tengo libre a las 10:20, 12:00 y 18:40 (20 min, desde 30 €).'], ['yo', '18:40'], ['el', '✅ Hecho. Viernes a las 18:40. Trae su cartilla, por favor 🐾']],
   },

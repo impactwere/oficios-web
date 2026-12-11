@@ -18,7 +18,7 @@ export default {
     h1: 'Podología, psicología, nutrición y logopedia en Guadalajara, con cita por WhatsApp',
     entrada: 'Cuatro especialistas bajo el mismo techo. Escribe qué necesitas y qué día te viene bien, y te damos las horas libres al momento.',
     secundario: 'Ver consultas',
-    hechos: [['4', 'especialidades'], ['30 €', 'podología'], ['L a V', 'mañana y tarde']],
+    hechos: [['4', 'especialidades'], ['30 €', 'podología'], ['Lun a vie', 'mañana y tarde']],
     foto: { id: 'f163203414', alt: 'Una paciente habla con el psicólogo sentada en un sillón de la consulta', tema: 'psicologia' },
     charla: [['yo', 'cita con la psicóloga el martes por la tarde'], ['el', '*Sesión de psicología* con Sonia (50 min, 55 €). El martes tengo libre a las 16:00 y a las 18:00.'], ['yo', '18:00'], ['el', '✅ Hecho. Martes a las 18:00 con Sonia. Todo lo que hables en consulta es confidencial.']],
   },

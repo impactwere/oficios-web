@@ -512,7 +512,7 @@ for (const o of oficios) {
   await bot(o, c, BOT);
   const ic = c.icono || n.marca?.icono || '';
   fs.writeFileSync(path.join(RAIZ, o, 'icono.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c.tema.marca}"/><g fill="#fff" color="#fff" transform="translate(3.6 3.6) scale(.7)">${ic}</g></svg>\n`);
-  fs.writeFileSync(path.join(RAIZ, o, 'index.html'), pagina(o, c, n));
+  fs.writeFileSync(path.join(RAIZ, o, 'index.html'), pagina(o, c, n).replace(/(\d) €/g, '$1\u00a0€')); // W0059: la cifra y el € no se separan al partir la línea
   fs.writeFileSync(path.join(RAIZ, o, 'legal.html'), legal(o, c, n));
   hechas.push([o, c, n]);
   console.log(`ok ${o}: ${(fs.statSync(path.join(RAIZ, o, 'bot.js')).size / 1024).toFixed(0)} KB de bot, ${usadas.get(o).size} fotos`);

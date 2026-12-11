@@ -18,7 +18,7 @@ export default {
     h1: 'Centro de estética en Guadalajara: tu cita por WhatsApp',
     entrada: 'Limpieza facial, uñas, láser, pestañas o un masaje. Escribe lo que quieres y el día, y te damos las horas libres al momento, también por la noche.',
     secundario: 'Ver tratamientos',
-    hechos: [['45 €', 'limpieza facial'], ['8', 'tratamientos'], ['L a S', 'con cita']],
+    hechos: [['45 €', 'limpieza facial'], ['8', 'tratamientos'], ['Lun a sáb', 'con cita']],
     foto: { id: 'f1795664', alt: 'Una clienta con mascarilla facial mientras la esteticista se la aplica con pincel', tema: 'facial' },
     charla: [['yo', 'manicura semipermanente el jueves por la tarde'], ['el', '*Manicura semipermanente* con Irene, jueves. Tengo libre a las 16:00, 17:30 y 18:15 (45 min, 20 €).'], ['yo', '17:30'], ['el', '✅ Hecho. Jueves a las 17:30 con Irene. Te lo recuerdo el día antes.']],
   },

@@ -18,7 +18,7 @@ export default {
     h1: 'Escuela infantil de 0 a 3 años en Guadalajara, con visita por WhatsApp',
     entrada: 'Ven a conocer las aulas, la cocina y a las educadoras antes de decidir. Escribe qué día te viene bien y te damos las horas de visita libres.',
     secundario: 'Ver visitas y cuotas',
-    hechos: [['16 sem.', 'a 3 años'], ['7:30', 'a 17:30'], ['Cocina', 'propia']],
+    hechos: [['16 semanas', 'a 3 años'], ['7:30', 'a 17:30'], ['Cocina', 'propia']],
     foto: { id: 'f12602136', alt: 'La educadora con un grupo de niños en el rincón de juego del aula', tema: 'aula' },
     charla: [['yo', 'quiero visitar la escuela el jueves por la mañana'], ['el', '*Visita a la escuela* (45 min) con María, la directora. El jueves tengo libre a las 10:00 y a las 11:30.'], ['yo', '10:00'], ['el', '✅ Hecho. Jueves a las 10:00. Podéis venir con el peque.']],
   },
