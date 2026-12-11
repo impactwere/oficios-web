@@ -339,6 +339,7 @@ ${quien.length ? `<!-- 6 · Equipo -->
     <div class="chat-cab">
       <span class="charla-av" aria-hidden="true">${icono}</span>
       <span class="chat-quien"><b id="chatTitulo">${esc(c.marcaCorta)}</b><small id="chatEstado">contesta al momento</small></span>
+      <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
       <button class="chat-cerrar" id="chatCerrar" aria-label="Cerrar el chat">✕</button>
     </div>
     <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
