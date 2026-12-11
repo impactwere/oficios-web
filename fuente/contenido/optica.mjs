@@ -1,7 +1,7 @@
 // Web de ejemplo de la plantilla «Óptica». Servicios, precios, equipo y horario salen del negocio.json del bot.
 // El bot usa violeta de marca; la web va en azul tinta y ámbar (en el diseño propio de la web no se usa violeta).
 export default {
-  clave: 'optica', bot: 'Óptica/BOT_optica-bot', schema: 'Optician',
+  clave: 'optica', tuNegocio: 'óptica', bot: 'Óptica/BOT_optica-bot', schema: 'Optician',
   nombreOficio: 'Óptica', marcaCorta: 'Mirada Clara', elNegocio: 'la óptica', panelDe: 'Panel de la óptica',
   titulo: 'Óptica Mirada Clara · Revisión de la vista gratis, lentillas y audición en Guadalajara',
   descripcion: 'Óptica en Guadalajara: revisión de la vista y revisión auditiva gratis, adaptación de lentillas, control de miopía infantil y ajuste de gafas. Pide cita por WhatsApp con Alberto o Cristina.',

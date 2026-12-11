@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Veterinaria». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'vet', bot: 'Veterinaria/BOT_veterinaria-bot', schema: 'VeterinaryCare',
+  clave: 'vet', tuNegocio: 'clínica veterinaria', bot: 'Veterinaria/BOT_veterinaria-bot', schema: 'VeterinaryCare',
   nombreOficio: 'Clínica veterinaria', marcaCorta: 'Huellas', elNegocio: 'la clínica', panelDe: 'Panel de la clínica',
   titulo: 'Clínica Veterinaria Huellas · Veterinario en Guadalajara con cita por WhatsApp',
   descripcion: 'Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños: consultas, vacunas, desparasitación, microchip, revisión geriátrica y peluquería canina. Pide cita por WhatsApp.',

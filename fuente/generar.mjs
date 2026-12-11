@@ -131,6 +131,7 @@ ${JSON.stringify(ld)}
 <!-- Plantilla «${esc(c.nombreOficio)}» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/${o}.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp. <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">

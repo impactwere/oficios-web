@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Escuela infantil». Servicios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'escuela', bot: 'Escuela_infantil/BOT_escuela-infantil-bot', schema: 'ChildCare',
+  clave: 'escuela', tuNegocio: 'escuela infantil', bot: 'Escuela_infantil/BOT_escuela-infantil-bot', schema: 'ChildCare',
   nombreOficio: 'Escuela infantil', marcaCorta: 'Pequeñines', elNegocio: 'la escuela', panelDe: 'Panel de la escuela',
   titulo: 'Escuela Infantil Pequeñines · Escuela infantil de 0 a 3 años en Guadalajara',
   descripcion: 'Escuela infantil en Guadalajara para peques de 16 semanas a 3 años: cocina propia, inglés cada día y cheque guardería. Pide tu visita por WhatsApp.',

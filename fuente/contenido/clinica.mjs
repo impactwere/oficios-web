@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Clínica». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'clinica', bot: 'Clínica/BOT_clinica-bot', schema: 'MedicalClinic',
+  clave: 'clinica', tuNegocio: 'clínica', bot: 'Clínica/BOT_clinica-bot', schema: 'MedicalClinic',
   nombreOficio: 'Clínica', marcaCorta: 'Alcarria', elNegocio: 'el centro', panelDe: 'Panel del centro',
   titulo: 'Centro de Salud Integral Alcarria · Podología, psicología, nutrición y logopedia en Guadalajara',
   descripcion: 'Centro de salud en Guadalajara con podología, estudio de la pisada, psicología, nutrición y logopedia. Pide cita por WhatsApp con Andrés, Sonia, Laura o Inés.',

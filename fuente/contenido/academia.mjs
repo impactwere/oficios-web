@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Academia». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'academia', bot: 'Academia/BOT_academia-bot', schema: 'LanguageSchool',
+  clave: 'academia', tuNegocio: 'academia', bot: 'Academia/BOT_academia-bot', schema: 'LanguageSchool',
   nombreOficio: 'Academia', marcaCorta: 'Alcázar', elNegocio: 'la academia', panelDe: 'Panel de la academia',
   titulo: 'Academia Alcázar Idiomas · Inglés, francés y alemán en Guadalajara, con prueba de nivel gratis',
   descripcion: 'Academia de idiomas en Guadalajara: inglés, francés y alemán desde los 4 años, preparación de Cambridge y refuerzo escolar. Prueba de nivel y clase de prueba gratis por WhatsApp.',

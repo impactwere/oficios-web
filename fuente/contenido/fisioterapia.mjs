@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Fisioterapia». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'fisio', bot: 'Fisioterapia/BOT_fisioterapia-bot', schema: 'Physiotherapy',
+  clave: 'fisio', tuNegocio: 'clínica de fisioterapia', bot: 'Fisioterapia/BOT_fisioterapia-bot', schema: 'Physiotherapy',
   nombreOficio: 'Fisioterapia', marcaCorta: 'Henares', elNegocio: 'la clínica', panelDe: 'Panel de la clínica',
   titulo: 'Fisioterapia Henares · Fisioterapia, osteopatía y punción seca en Guadalajara con cita por WhatsApp',
   descripcion: 'Clínica de fisioterapia en Guadalajara: valoración, sesiones, osteopatía, punción seca, drenaje linfático, suelo pélvico y masaje deportivo. Pide cita por WhatsApp con Javier, Marta o Pablo.',

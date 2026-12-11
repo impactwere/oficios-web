@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Taller». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'taller', bot: 'Taller/BOT_taller-bot', schema: 'AutoRepair',
+  clave: 'taller', tuNegocio: 'taller', bot: 'Taller/BOT_taller-bot', schema: 'AutoRepair',
   nombreOficio: 'Taller', marcaCorta: 'Motor Henares', elNegocio: 'el taller', panelDe: 'Panel del taller',
   titulo: 'Talleres Motor Henares · Taller mecánico multimarca en Guadalajara con cita por WhatsApp',
   descripcion: 'Taller mecánico multimarca en el Polígono del Henares: revisión, aceite, pre-ITV, neumáticos, frenos, diagnosis y aire acondicionado. Presupuesto cerrado y cita por WhatsApp.',

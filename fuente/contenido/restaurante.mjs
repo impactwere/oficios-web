@@ -9,7 +9,7 @@ const LETRA = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
 const diasComida = (n) => { const d = (n.servicios?.comida?.dias || []).map((x) => (Number(x) + 6) % 7).sort((a, b) => a - b); return d.length ? `${LETRA[(d[0] + 1) % 7]} a ${LETRA[(d[d.length - 1] + 1) % 7]}` : '—'; };
 
 export default {
-  clave: 'restaurante', bot: 'Restaurante/BOT_restaurante-bot', schema: 'Restaurant',
+  clave: 'restaurante', tuNegocio: 'restaurante', bot: 'Restaurante/BOT_restaurante-bot', schema: 'Restaurant',
   nombreOficio: 'Restaurante', marcaCorta: 'Casa Encina', elNegocio: 'el restaurante', panelDe: 'Panel del restaurante',
   titulo: 'Casa Encina · Cocina castellana, reserva por WhatsApp',
   descripcion: 'Restaurante de cocina castellana en Guadalajara: asados, guisos y menú del día. Reserva mesa por WhatsApp a cualquier hora y consulta la carta.',

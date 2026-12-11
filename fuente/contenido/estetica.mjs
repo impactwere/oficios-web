@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Estética». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'estetica', bot: 'Estética/BOT_estetica-bot', schema: 'BeautySalon',
+  clave: 'estetica', tuNegocio: 'centro de estética', bot: 'Estética/BOT_estetica-bot', schema: 'BeautySalon',
   nombreOficio: 'Centro de estética', marcaCorta: 'Lirio', elNegocio: 'el centro', panelDe: 'Panel del centro',
   titulo: 'Centro de Estética Lirio · Faciales, uñas, láser y masajes en Guadalajara con cita por WhatsApp',
   descripcion: 'Centro de estética en Guadalajara: limpieza facial, manicura semipermanente, depilación láser y con cera, pestañas, cejas y masajes. Pide cita por WhatsApp y elige hora al momento.',

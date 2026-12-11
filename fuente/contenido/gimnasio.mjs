@@ -6,7 +6,7 @@ const euros = (n) => `${Number(n).toLocaleString('es-ES', { minimumFractionDigit
 const plan = (n, id) => (n.tarifas || []).find((t) => t.id === id) || {};
 
 export default {
-  clave: 'gimnasio', bot: '../Proyectos/OFZ_Gym/BOT_ofz-gym-bot', ficha: 'gimnasio.json', motor: 'gimnasio', schema: 'ExerciseGym',
+  clave: 'gimnasio', tuNegocio: 'gimnasio', bot: '../Proyectos/OFZ_Gym/BOT_ofz-gym-bot', ficha: 'gimnasio.json', motor: 'gimnasio', schema: 'ExerciseGym',
   nombreOficio: 'Gimnasio', marcaCorta: 'Atalaya', elNegocio: 'el gimnasio', panelDe: 'Panel de recepción',
   titulo: 'Atalaya Fitness · Gimnasio en Cuenca, alta y clases por WhatsApp',
   descripcion: 'Gimnasio en Cuenca con sala de musculación, cardio y clases colectivas. Date de alta, reserva tus clases y pide una visita de prueba por WhatsApp.',

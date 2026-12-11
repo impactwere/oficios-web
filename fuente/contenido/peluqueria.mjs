@@ -1,6 +1,6 @@
 // Web de ejemplo de la plantilla «Peluquería». Servicios, precios, equipo y horario salen del negocio.json del bot.
 export default {
-  clave: 'pelu', bot: 'Peluquería/BOT_peluqueria-bot', schema: 'HairSalon',
+  clave: 'pelu', tuNegocio: 'peluquería', bot: 'Peluquería/BOT_peluqueria-bot', schema: 'HairSalon',
   nombreOficio: 'Peluquería', marcaCorta: 'Malva', elNegocio: 'la peluquería', panelDe: 'Panel de la peluquería',
   titulo: 'Peluquería Malva · Peluquería unisex en Guadalajara con cita por WhatsApp',
   descripcion: 'Peluquería unisex en Guadalajara: cortes, color, mechas, keratina, barbería y recogidos. Pide cita por WhatsApp con Ana, Bea o Rubén y te damos los huecos libres al momento.',
