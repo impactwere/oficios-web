@@ -115,5 +115,5 @@ export default {
     ['by *Bizum* (${N.pagos.bizum}) or at reception', 'with the payment link I send you (a demo page in this example) or at reception'],
     ['By *Bizum* to ${N.pagos.bizum} (with the code I give you in the payment message) or at reception', 'With the payment link I send you (a demo page in this example) or at reception'],
   ],
-  panel: [['OFZ Gym', 'Atalaya Fitness'], ['precios de ofzgym.es/tarifas', 'la ficha del gimnasio'], ['src="/logo.png"', 'src="../icono.svg"']],
+  panel: [['OFZ Gym', 'Atalaya Fitness'], ['precios de ofzgym.es/tarifas', 'la ficha del gimnasio'], ['src="/logo.png"', 'src="../icono.svg"'], ['<link rel="icon" href="/logo.png">', '']],
 };

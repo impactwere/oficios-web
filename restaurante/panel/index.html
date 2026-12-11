@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/acceso.css">
-<style>/* con la flecha de volver y el aviso de demostración, la barra no cabía en una tableta */@media (max-width:1000px){.barra{flex-wrap:wrap;row-gap:8px}}</style>
+<style>/* con la flecha de volver y el aviso de demostración, la barra no cabía en una tableta */@media (max-width:1000px){.barra{flex-wrap:wrap;row-gap:8px}}/* W0008 y W0017: 40 px para el dedo y nada por debajo de 11 px (el panel base usa 36 px y chips de 10,5 px) */.chip-pas,.chip-sig{font-size:11px!important}@media (max-width:720px),(pointer:coarse){.btn,#nuevo,.volver,.sug,#soy,.gr-b,button.ver{min-height:40px}.volver{min-width:40px}}</style>
 <script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO="restaurante";window.PANEL_DE="Panel del restaurante";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>
 <style>
 @font-face{font-family:Fira;src:url(../../assets/fuentes/fira-400-normal.woff2) format("woff2");font-weight:400}
