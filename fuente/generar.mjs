@@ -70,14 +70,6 @@ function creditos(o) {
   return trozos.length ? `Fotos de Wikimedia Commons: ${trozos.join(', ')}.` : '';
 }
 
-// ---------- horario para schema.org ----------
-const DIAS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-function horarioSchema(h = {}) {
-  const grupos = new Map();
-  for (const [d, tramos] of Object.entries(h)) for (const [a, c] of tramos) { const k = `${a}-${c}`; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(DIAS[Number(d) % 7]); }
-  return [...grupos.entries()].map(([k, dias]) => { const [opens, closes] = k.split('-'); return { '@type': 'OpeningHoursSpecification', dayOfWeek: dias, opens, closes }; });
-}
-
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>';
 const PANEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>';
 const charlaHtml = (lineas) => lineas.map(([q, t]) => (q === 'botones' ? `<div class="cm-botones">${t.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : `<p class="cm ${q}">${b(t)}</p>`)).join('\n          ');
@@ -96,7 +88,6 @@ function pagina(o, c, n) {
   const apertura = c.visita.apertura || n.apertura || [];
   for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
   const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
-  const ld = { '@context': 'https://schema.org', '@type': c.schema, name: n.nombre, address: { '@type': 'PostalAddress', streetAddress: calle, addressLocality: n.ciudad, addressCountry: 'ES' }, openingHoursSpecification: horarioSchema(n.horario || n.horarioAtencion || n.aperturaHoras), priceRange: '€€', paymentAccepted: 'Tarjeta, efectivo, Bizum' };
   const fuentes = `https://fonts.googleapis.com/css2?${c.fuentes.google}&display=swap`;
   const raiz = `:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}`;
   const h = c.hero;
@@ -105,14 +96,15 @@ function pagina(o, c, n) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(c.titulo)}</title>
+<meta name="robots" content="noindex">
+<title>Demo · ${esc(c.titulo)}</title>
 <meta name="description" content="${esc(c.descripcion)}">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="${T.marca2}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="${esc(n.nombre)} · ${esc(n.ciudad)}">
+<meta property="og:title" content="Demo · ${esc(n.nombre)} · ${esc(n.ciudad)}">
 <meta property="og:description" content="${esc(c.descripcion)}">
 <meta property="og:image" content="assets/img/photo-${h.foto.id}-960.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,9 +114,6 @@ function pagina(o, c, n) {
 <link rel="stylesheet" href="${fuentes}">
 <link rel="stylesheet" href="../css/sitio.css">
 <style>${raiz}</style>
-<script type="application/ld+json">
-${JSON.stringify(ld)}
-</script>
 <script>window.SALUDO=${JSON.stringify(c.chat.saludo)};window.SUGERENCIAS=${JSON.stringify(c.chat.sugerencias)};</script>
 </head>
 <body>
@@ -478,8 +467,14 @@ function portada(lista) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webs de ejemplo por oficio · ImpactWere</title>
-<meta name="description" content="Webs de ejemplo de ImpactWere para peluquerías, estética, fisioterapia, veterinarias, clínicas, academias, ópticas, talleres, escuelas infantiles, restaurantes y gimnasios, con el asistente de WhatsApp y su panel funcionando.">
+<title>Ejemplos de páginas web con reservas por sector · ImpactWere</title>
+<link rel="canonical" href="https://impactwere.com/oficios-web/">
+<meta property="og:url" content="https://impactwere.com/oficios-web/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://impactwere.com/marca/logo-horizontal.jpg">
+<meta property="og:description" content="Prueba cómo se pide cita y cómo se organiza la agenda en una peluquería, una clínica o un gimnasio.">
+<meta property="og:title" content="Ejemplos de páginas web por sector · ImpactWere">
+<meta name="description" content="Prueba las webs de ejemplo de ImpactWere para peluquerías, clínicas, gimnasios y otros negocios. Haz una reserva de prueba y consulta el panel.">
 <link rel="icon" href="/marca/icono-512.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/sitio.css">
@@ -487,8 +482,9 @@ function portada(lista) {
 </head>
 <body>
 <main class="port" id="principal"><div class="wrap">
-<h1>Webs de ejemplo por oficio, con el asistente de WhatsApp dentro</h1>
-<p>Cada una es una plantilla de ImpactWere con datos inventados. El chat de cada web es el asistente de WhatsApp de verdad funcionando en tu navegador, y su panel está en «Panel».</p>
+<h1>Ejemplos de páginas web por sector</h1>
+<p>Elige un negocio, abre el chat y prueba a pedir cita. En «Panel» puedes ver cómo organiza la agenda el equipo. Son demostraciones de ImpactWere con datos ficticios. Usa también datos de prueba.</p>
+<p><a href="https://impactwere.com/diseno-web-guadalajara.html">Diseño web en Guadalajara</a> · <a href="https://impactwere.com/asistente-whatsapp.html">Reservas por WhatsApp</a></p>
 <ul>
 ${lista.map(([o, c, n]) => `<li><a href="${o}/"><img src="${o}/assets/img/photo-${c.hero.foto.id}-500.webp" alt="" width="500" height="312" loading="lazy"><b>${esc(n.nombre)}</b><small>${esc(c.nombreOficio)}</small></a></li>`).join('\n')}
 ${OTRAS.map(([url, img, nombre, que]) => `<li><a href="${url}"><img src="${img}" alt="" width="500" height="312" loading="lazy"><b>${esc(nombre)}</b><small>${esc(que)}</small></a></li>`).join('\n')}
