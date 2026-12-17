@@ -99,6 +99,7 @@ function pagina(o, c, n) {
 <meta name="robots" content="noindex">
 <title>Demo · ${esc(c.titulo)}</title>
 <meta name="description" content="${esc(c.descripcion)}">
+<meta name="robots" content="noindex">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="${T.marca2}">
@@ -408,7 +409,7 @@ async function bot(o, c, BOT) {
       bb.onResolve({ filter: /^exceljs\/dist\// }, (a) => ({ path: path.join(BOT, 'node_modules', a.path) }));
       // lo que el código del bot dice con el nombre de su cliente (p. ej. el prefijo de los códigos de pago) se cambia al vuelo
       if (c.codigo) bb.onLoad({ filter: /[\\/]src[\\/].*\.js$/ }, (a) => {
-        let s = fs.readFileSync(a.path, 'utf8');
+        let s = fs.readFileSync(a.path, 'utf8').split('\r\n').join('\n');
         for (const [de, aa] of c.codigo) if (s.includes(de)) { s = s.split(de).join(aa); usados.add(de); }
         return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
       });
@@ -427,7 +428,8 @@ async function bot(o, c, BOT) {
     plugins: [plugin], logLevel: 'error',
   });
   for (const [de] of c.codigo || []) if (!usados.has(de)) throw new Error(`${o}: el código del bot ha cambiado, no encuentro «${de.slice(0, 60)}»`);
-  let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8');
+  // En Windows, con core.autocrlf, el panel llega con CRLF: se pasa a LF para que los textos que se buscan encajen
+  let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
   const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`${o}: el panel ha cambiado, no encuentro ${que}`); h = h.replace(de, a); };
   h = h.replaceAll('url(/fuentes/', 'url(../../assets/fuentes/');
   const guarda = "<script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
