@@ -107,6 +107,7 @@ function pagina(o, c, n) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.titulo)}</title>
 <meta name="description" content="${esc(c.descripcion)}">
+<meta name="robots" content="noindex">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="${T.marca2}">
