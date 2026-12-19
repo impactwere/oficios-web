@@ -20,6 +20,21 @@ const rutaFicha = (c, BOT) => (c.ficha ? path.join(AQUI, 'fichas', c.ficha) : pa
 const pedidos = process.argv.slice(2);
 const oficios = (pedidos.length ? pedidos : ORDEN).filter((o) => fs.existsSync(path.join(AQUI, 'contenido', `${o}.mjs`)));
 
+// políticas de seguridad (CSP): la web y la legal sin nada en línea; el panel y el pago con estilos en línea
+// porque sus plantillas base usan atributos style="" (scripts y conexiones siguen cerrados)
+const CSP_WEB = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
+const CSP_LEGAL = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
+const CSP_PANEL = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
+// los <script> en línea de una página pasan a archivos de su carpeta (el primero sin id se llama como «base»)
+function sacaScripts(h, dir, base, cabecera) {
+  let n = 0;
+  const out = h.replace(/<script( id="([a-z-]+)")?>\n?([\s\S]*?)<\/script>/g, (m, _a, id, codigo) => {
+    const nombre = id ? `${id}.js` : n ? `${base}-${n + 1}.js` : `${base}.js`; if (!id) n++;
+    fs.writeFileSync(path.join(dir, nombre), `// ${cabecera}: no editar aquí\n${codigo}`);
+    return `<script src="${nombre}"></script>`;
+  });
+  return { html: out, n };
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const b = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>'); // *negrita* en los textos
 const sinNumero = (calle) => String(calle).replace(/,?\s*(nave|local|portal|n\.?º)?\s*\d+[\wºª.]*.*$/iu, '').trim(); // la calle sin número, ni nave, piso ni local
@@ -29,6 +44,10 @@ const euros = (n) => `${String(n).replace('.', ',')} €`;
 const hex = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
 const aHex = (c) => `#${c.map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('')}`;
 const mezcla = (a, b2, t) => aHex(hex(a).map((x, i) => x + (hex(b2)[i] - x) * t));
+// contraste WCAG entre dos colores; oscurece un color hasta llegar a «min» sobre el fondo dado
+const lum = (h) => { const [r, g, b2] = hex(h).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b2; };
+const contraste = (a, b2) => { const [x, y] = [lum(a), lum(b2)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+function legible(c, fondos, min = 4.6) { let t = 0, r = c; while (fondos.some((f) => contraste(r, f) < min) && t < 1) { t += 0.02; r = mezcla(c, '#000000', t); } return r; }
 function tema(t) {
   return {
     marca: t.marca, marca2: t.marca2, marca3: t.marca3 || mezcla(t.marca2, '#0a0a0a', 0.45), celeste: t.acento,
@@ -38,6 +57,7 @@ function tema(t) {
 }
 
 // ---------- fotos (las baja photos.mjs fetch a <oficio>/assets/img, con sus tamaños y sus créditos) ----------
+const POSICIONES = new Map(); // encuadres de las fotos del oficio que se está generando
 function foto(o, f, { sizes = '(max-width: 899px) 100vw, 50vw', lazy = true, hero = false } = {}) {
   usadas.get(o).add(f.id);
   const dir = path.join(RAIZ, o, 'assets', 'img');
@@ -47,7 +67,8 @@ function foto(o, f, { sizes = '(max-width: 899px) 100vw, 50vw', lazy = true, her
   if (!mayor) throw new Error(`${o}: falta la foto ${f.id} (photos.mjs fetch)`);
   const [w, h] = medidas(path.join(dir, `${mayor}.webp`));
   const src = [ancho(500) && `assets/img/${base}-500.webp 500w`, ancho(960) && `assets/img/${base}-960.webp 960w`, ancho(1280) && `assets/img/${base}-1280.webp 1280w`, mayor === base && `assets/img/${base}.webp ${w}w`].filter(Boolean).join(', ');
-  const img = `<img src="assets/img/${mayor}.webp" srcset="${src}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(f.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" data-source="stand-in" data-subject="${esc(f.tema || 'foto')}"${f.pos ? ` style="object-position:${f.pos}"` : ''}>`;
+  const img = `<img src="assets/img/${mayor}.webp" srcset="${src}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(f.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" data-source="stand-in" data-subject="${esc(f.tema || 'foto')}"${f.pos ? ` class="pos-${f.id}"` : ''}>`;
+  if (f.pos) POSICIONES.set(f.id, f.pos); // el encuadre va en tema.css: la CSP no deja estilos en línea
   if (hero && fs.existsSync(path.join(dir, `${base}-780x975.webp`))) return `<picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/${base}-780x975.webp 780w" sizes="100vw">${img}</picture>`;
   return img;
 }
@@ -89,12 +110,12 @@ function pagina(o, c, n) {
   for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
   const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
   const fuentes = `../fuentes-web/${c.clave}.css`; // letras servidas desde la web (sin Google); si cambian: python ../Herramientas_comunes/fuentes_locales.py --consulta "<c.fuentes.google>" fuentes-web/<clave>.css
-  const raiz = `:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}`;
   const h = c.hero;
   return `<!DOCTYPE html>
 <html lang="es" data-type="service" data-oficio="${c.clave}">
 <head>
 <meta charset="utf-8">
+${CSP_WEB}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · ${esc(c.titulo)}</title>
@@ -111,18 +132,18 @@ function pagina(o, c, n) {
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${fuentes}">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>${raiz}</style>
-<script>window.SALUDO=${JSON.stringify(c.chat.saludo)};window.SUGERENCIAS=${JSON.stringify(c.chat.sugerencias)};</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «${esc(c.nombreOficio)}» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/${o}.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="${esc(n.nombre)}, inicio">
+    <a class="marca" href="#">
       ${icono}
       <span>${esc(c.marcaCorta)}<small>${esc(c.nombreOficio)}</small></span>
     </a>
@@ -311,7 +332,7 @@ ${quien.length ? `<!-- 6 · Equipo -->
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
@@ -349,31 +370,55 @@ ${quien.length ? `<!-- 6 · Equipo -->
 }
 
 function legal(o, c, n) {
-  const calle = sinNumero(n.direccion).replace(new RegExp(`,\\s*${n.ciudad}$`), '');
+  const K = c.clave;
   return `<!DOCTYPE html>
-<html lang="es" data-oficio="${c.clave}">
+<html lang="es" data-oficio="${K}">
 <head>
 <meta charset="utf-8">
+${CSP_LEGAL}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviso legal y privacidad · ${esc(n.nombre)}</title>
-<meta name="description" content="Aviso legal, privacidad y cookies de la web de ejemplo de ${esc(n.nombre)}.">
-<meta name="robots" content="noindex">
+<title>Aviso legal, privacidad y créditos · ${esc(n.nombre)} (demo)</title>
+<meta name="description" content="Aviso legal, privacidad, almacenamiento y créditos de la web de ejemplo de ${esc(n.nombre)}.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../fuentes-web/${c.clave}.css">
+<link rel="stylesheet" href="../fuentes-web/${K}.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>${`:root{--marca:${tema(c.tema).marca};--marca2:${tema(c.tema).marca2};--marca3:${tema(c.tema).marca3};--tinta:${tema(c.tema).tinta};--fondo:${tema(c.tema).fondo};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}`}.legal{max-width:760px;margin:0 auto;padding:56px 24px 80px}.legal h1{margin-bottom:20px}.legal h2{font-size:1.6rem;margin:40px 0 12px}.legal p{margin:0 0 12px}</style>
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
 <main class="legal" id="principal">
   <p><a href="./">← Volver a la web</a></p>
-  <h1>Aviso legal, privacidad y cookies</h1>
-  <p><b>Esta es una web de demostración de ImpactWere.</b> ${esc(n.nombre)} es un negocio inventado; los datos de la empresa se rellenan con los del negocio real antes de publicarla.</p>
+  <h1>Aviso legal, privacidad y créditos</h1>
+  <p class="legal-aviso"><b>Esta es una web de demostración de ImpactWere.</b> ${esc(n.nombre)} es un negocio inventado: sus datos, su equipo y sus precios no son reales. Antes de publicarla para un negocio, esta página se sustituye por su aviso legal y su política de privacidad.</p>
+
   <h2 id="aviso">Aviso legal</h2>
-  <p>ImpactWere ofrece esta demostración para que pruebes cómo sería la web de un negocio. No se tramitan citas, altas ni pagos reales. Consulta <a href="https://impactwere.com/legal.html#aviso">quién gestiona el sitio y cómo contactar</a> y los <a href="https://impactwere.com/legal.html#creditos">créditos y licencias de las fotos</a>.</p>
+  <p>El titular de esta demostración es ImpactWere: sus datos están en su <a href="https://impactwere.com/legal.html#aviso">aviso legal</a>. Aquí no se tramitan citas, altas ni pagos reales.</p>
+
   <h2 id="privacidad">Privacidad</h2>
-  <p>El asistente de prueba utiliza respuestas automáticas. Escribe solo datos inventados. No incluyas teléfonos reales, información médica ni datos de menores. Los cambios de prueba pueden verse en el panel del mismo navegador. Si nos escribes por un canal externo, ImpactWere usará tu mensaje para atenderte. Consulta <a href="https://impactwere.com/legal.html#privacidad">cómo ejercer tus derechos y qué proveedores intervienen</a>.</p>
-  <h2 id="cookies">Cookies y almacenamiento</h2>
-  <p>La simulación utiliza el almacenamiento de este navegador para recordar la conversación o las reservas. Otras personas que usen el mismo perfil podrían verlas. Para eliminarlas, borra los datos del sitio. <a href="https://impactwere.com/legal.html#almacenamiento-demos">Más información sobre el almacenamiento</a>.</p>
+  <p>La web no envía lo que escribes a ningún servidor: el asistente y el panel funcionan dentro de tu navegador. No usamos cookies, analítica ni herramientas de seguimiento. Escribe solo datos inventados: ni teléfonos reales, ni información médica, ni datos de menores. Si escribes a ImpactWere por otro canal, usará tu mensaje solo para atenderte.</p>
+
+  <h2 id="almacenamiento">Qué se guarda en tu navegador</h2>
+  <p>Solo lo necesario para que la demostración funcione. Se queda en tu dispositivo y nadie más lo ve, salvo quien use el mismo perfil del navegador:</p>
+  <div class="tabla-legal" tabindex="0" role="region" aria-label="Tabla: qué se guarda en tu navegador"><table>
+    <thead><tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th></tr></thead>
+    <tbody>
+      <tr><td><code>${K}-fs:…</code></td><td>localStorage</td><td>Las citas, conversaciones y ajustes de prueba del asistente y del panel.</td><td>Hasta que borres los datos del sitio.</td></tr>
+      <tr><td><code>${K}-web-tel</code>, <code>${K}:tel</code></td><td>localStorage</td><td>El teléfono de prueba que escribes en el chat, para encontrar tus citas.</td><td>Hasta que borres los datos del sitio.</td></tr>
+      <tr><td><code>soy</code>, <code>${K}:pestana</code>, <code>${K}:soloPanel</code></td><td>localStorage</td><td>Quién usa el panel y qué pestaña tenías abierta.</td><td>Hasta que borres los datos del sitio.</td></tr>
+      <tr><td><code>${K}-panel-sesion</code></td><td>sessionStorage</td><td>Saber que ya has entrado al panel.</td><td>Se borra al cerrar la pestaña.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para borrarlo todo, borra los datos de este sitio en tu navegador.</p>
+
+  <h2 id="asistente">El asistente</h2>
+  <p>El asistente es <b>automático</b>: no es una persona. Responde con reglas dentro de tu navegador y no envía tus mensajes a ningún sitio. Sus respuestas son orientativas.</p>
+
+  <h2 id="derechos">Tus derechos</h2>
+  <p>Esta demostración no trata datos personales tuyos. Aun así, puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ImpactWere por los canales de su <a href="https://impactwere.com/legal.html#aviso">aviso legal</a>. Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+  <h2 id="creditos">Fotos, letras y créditos</h2>
+  <p>${creditos(o)}</p>
+  <p>Las fotos se han recortado y adaptado para esta web. Letras servidas desde esta misma web con su licencia libre (SIL Open Font License 1.1).</p>
   <p><a href="./">Volver a la demostración</a></p>
 </main>
 </body>
@@ -430,25 +475,38 @@ async function bot(o, c, BOT) {
   let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
   const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`${o}: el panel ha cambiado, no encuentro ${que}`); h = h.replace(de, a); };
   h = h.replaceAll('url(/fuentes/', 'url(../../assets/fuentes/');
-  const guarda = "<script>/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
+  const guarda = "<script id=\"guarda\">/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO=" + JSON.stringify(c.clave) + ";window.PANEL_DE=" + JSON.stringify(c.panelDe) + ";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();</script>";
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(c.panelDe)} · ${esc(c.marcaCorta)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../../css/acceso.css">\n<style>/* con la flecha de volver y el aviso de demostración, la barra no cabía en una tableta */@media (max-width:1000px){.barra{flex-wrap:wrap;row-gap:8px}}/* W0008 y W0017: 40 px para el dedo y nada por debajo de 11 px (el panel base usa 36 px y chips de 10,5 px) */.chip-pas,.chip-sig{font-size:11px!important}@media (max-width:720px),(pointer:coarse){.btn,#nuevo,.volver,.sug,#soy,.gr-b,button.ver{min-height:40px}.volver{min-width:40px}}</style>\n${guarda}`);
   // los colores del negocio van ya en la página: si los pone el panel al arrancar, se ve un instante con los de la plantilla
   const mk0 = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8')).marca;
   const mk = mk0 && typeof mk0 === 'object' ? mk0 : {};
-  const col = [['--azul', mk.color], ['--azul2', mk.color2], ['--amarillo', mk.acento]].filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v || '')).map(([k, v]) => `${k}:${v}`).join(';');
+  const col = [['--azul', mk.color && /^#[0-9a-f]{6}$/i.test(mk.color) ? legible(mk.color, ['#ffffff', '#e1ecf8']) : mk.color], ['--azul2', mk.color2], ['--amarillo', mk.acento]].filter(([, v]) => /^#[0-9a-f]{3,8}$/i.test(v || '')).map(([k, v]) => `${k}:${v}`).join(';');
   if (col) cambia('</head>', `<style>:root{${col}}</style>\n</head>`, 'el final de la cabecera');
   // textos del panel con el nombre del cliente del que sale el bot (solo bots de cliente con ficha inventada)
   for (const [de, aa] of c.panel || []) { if (!h.includes(de)) throw new Error(`${o}: el panel ha cambiado, no encuentro «${de}»`); h = h.split(de).join(aa); }
   cambia('<header class="barra">', `<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>`, 'la cabecera');
   cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
   cambia('</main>\n\n<script>', '</main>\n\n<script src="../bot.js"></script>\n<script src="../../js/acceso.js"></script>\n<script>', 'el código del panel');
+  // el panel pone al arrancar el color de la ficha: se usa la versión con contraste 4,5:1 sobre blanco y sobre sus pastillas
+  if (mk.color && /^#[0-9a-f]{6}$/i.test(mk.color)) h = h.replace("if (m.color) document.documentElement.style.setProperty('--azul', m.color);", `if (m.color) document.documentElement.style.setProperty('--azul', ${JSON.stringify(legible(mk.color, ['#ffffff', '#e1ecf8']))});`);
+  // texto atenuado del panel oscuro (gimnasio): sube a 4,5:1 sobre sus fondos #141416 y #1d1d20
+  h = h.replace('--tenue:#7d7787;', '--tenue:#928c9c;');
+  // la burbuja de ayuda solo repite el aria-label de cada elemento (axe aria-tooltip-name)
+  if (h.includes("tip.setAttribute('role', 'tooltip');")) h = h.replace("tip.setAttribute('role', 'tooltip');", "tip.setAttribute('aria-hidden', 'true');");
+  cambia('</main>\n', '</main>\n<footer class="pie-panel">Demostración de ImpactWere · <a href="../legal.html">Aviso legal y privacidad</a> · <a href="../legal.html#almacenamiento">Qué se guarda en este navegador</a></footer>\n', 'el final del contenido');
+  cambia('<meta charset="utf-8">', `<meta charset="utf-8">\n${CSP_PANEL}`, 'la cabecera charset');
   fs.mkdirSync(path.join(RAIZ, o, 'panel'), { recursive: true });
+  ({ html: h } = sacaScripts(h, path.join(RAIZ, o, 'panel'), 'panel', 'generado por fuente/generar.mjs a partir de public/index.html del bot'));
   fs.writeFileSync(path.join(RAIZ, o, 'panel', 'index.html'), `<!-- generado por fuente/generar.mjs a partir de public/index.html del bot: no editar aquí -->\n${h}`);
   // la página de pago de demostración (bot de gimnasio: el enlace de pago del alta)
   if (fs.existsSync(path.join(MOTOR, 'pago.html'))) {
     fs.mkdirSync(path.join(RAIZ, o, 'pago'), { recursive: true });
     const n = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8'));
-    fs.writeFileSync(path.join(RAIZ, o, 'pago', 'index.html'), fs.readFileSync(path.join(MOTOR, 'pago.html'), 'utf8').replaceAll('{{NOMBRE}}', esc(n.nombre)).replaceAll('{{PREFIJO}}', `${c.clave}:`));
+    let pg = fs.readFileSync(path.join(MOTOR, 'pago.html'), 'utf8').split('\r\n').join('\n').replaceAll('{{NOMBRE}}', esc(n.nombre)).replaceAll('{{PREFIJO}}', `${c.clave}:`);
+    if (!pg.includes('<meta charset="utf-8">') || !pg.includes('</body>')) throw new Error(`${o}: la página de pago ha cambiado`);
+    pg = pg.replace('</style>', '.pie-panel{padding:18px 16px 28px;text-align:center;font-size:13px;color:inherit}.pie-panel a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:8px}</style>').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${CSP_PANEL}`).replace('</body>', '<footer class="pie-panel">Demostración de ImpactWere: no se cobra nada · <a href="../legal.html">Aviso legal y privacidad</a></footer>\n</body>');
+    ({ html: pg } = sacaScripts(pg, path.join(RAIZ, o, 'pago'), 'pago', 'generado por fuente/generar.mjs a partir de fuente/gimnasio/pago.html'));
+    fs.writeFileSync(path.join(RAIZ, o, 'pago', 'index.html'), pg);
   }
   fs.mkdirSync(path.join(RAIZ, 'assets', 'fuentes'), { recursive: true });
   for (const f of fs.readdirSync(path.join(BOT, 'public', 'fuentes'))) fs.copyFileSync(path.join(BOT, 'public', 'fuentes', f), path.join(RAIZ, 'assets', 'fuentes', f));
@@ -466,6 +524,7 @@ function portada(lista) {
 <html lang="es">
 <head>
 <meta charset="utf-8">
+${CSP_LEGAL}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ejemplos de páginas web con reservas por sector · ImpactWere</title>
 <link rel="canonical" href="https://impactwere.com/oficios-web/">
@@ -478,7 +537,7 @@ function portada(lista) {
 <link rel="icon" href="/marca/icono-512.png">
 <link rel="stylesheet" href="fuentes-web/portada.css">
 <link rel="stylesheet" href="css/sitio.css">
-<style>:root{--marca:#1f2a37;--marca2:#111827;--marca3:#0b1220;--celeste:#9fb4c8;--fondo:#f7f5f1}.port{padding:64px 0 48px}.pie-port{padding:0 0 72px;color:var(--gris)}.pie-port p{margin:0 0 8px;max-width:44em}.pie-port a{color:var(--tinta);text-underline-offset:3px}.port h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);max-width:16em}.port>.wrap>p{max-width:40em;margin:16px 0 36px;color:var(--gris)}.port ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}@media (max-width:900px){.port ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.port ul{grid-template-columns:minmax(0,1fr)}}.port a{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}.port a:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px #0006}.port img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}.port a:hover img{transform:scale(1.03)}.port b{display:block;font:600 1.25rem/1.2 var(--f-tit);padding:14px 16px 2px}.port small{display:block;padding:0 16px 16px;color:var(--gris)}</style>
+<link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
 <main class="port" id="principal"><div class="wrap">
@@ -491,7 +550,7 @@ ${OTRAS.map(([url, img, nombre, que]) => `<li><a href="${url}"><img src="${img}"
 </ul>
 </div></main>
 <footer class="pie-port"><div class="wrap">
-<p><a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Cookies</a> · <a href="https://impactwere.com/legal.html#creditos">Créditos</a></p>
+<p><a href="legal.html">Aviso legal, privacidad y créditos</a> · <a href="https://impactwere.com/legal.html#aviso">ImpactWere</a></p>
 <p>Son plantillas de <a href="/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo.</p>
 <p><a href="/plantillas.html">Ver cada una en vídeo</a> · <a href="/contratar.html">Quiero una para mi negocio</a></p>
 </div></footer>
@@ -509,7 +568,12 @@ for (const o of oficios) {
   await bot(o, c, BOT);
   const ic = c.icono || n.marca?.icono || '';
   fs.writeFileSync(path.join(RAIZ, o, 'icono.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c.tema.marca}"/><g fill="#fff" color="#fff" transform="translate(3.6 3.6) scale(.7)">${ic}</g></svg>\n`);
-  fs.writeFileSync(path.join(RAIZ, o, 'index.html'), pagina(o, c, n).replace(/(\d) €/g, '$1\u00a0€')); // W0059: la cifra y el € no se separan al partir la línea
+  POSICIONES.clear();
+  const html = pagina(o, c, n).replace(/(\d) €/g, '$1\u00a0€'); // W0059: la cifra y el € no se separan al partir la línea
+  { const T = tema(c.tema);
+    fs.writeFileSync(path.join(RAIZ, o, 'tema.css'), `/* generado por fuente/generar.mjs: colores y letras de ${c.nombreOficio} */\n:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}\n${[...POSICIONES].map(([id, p]) => `img.pos-${id}{object-position:${p}}`).join('\n')}\n`);
+    fs.writeFileSync(path.join(RAIZ, o, 'chat.js'), `// generado por fuente/generar.mjs: saludo y sugerencias del chat\nwindow.SALUDO=${JSON.stringify(c.chat.saludo)};window.SUGERENCIAS=${JSON.stringify(c.chat.sugerencias)};\n`); }
+  fs.writeFileSync(path.join(RAIZ, o, 'index.html'), html); // W0059: la cifra y el € no se separan al partir la línea
   fs.writeFileSync(path.join(RAIZ, o, 'legal.html'), legal(o, c, n));
   hechas.push([o, c, n]);
   console.log(`ok ${o}: ${(fs.statSync(path.join(RAIZ, o, 'bot.js')).size / 1024).toFixed(0)} KB de bot, ${usadas.get(o).size} fotos`);

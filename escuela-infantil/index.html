@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="escuela">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Escuela Infantil Pequeñines · Escuela infantil de 0 a 3 años en Guadalajara</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/escuela.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#806812;--marca2:#66530e;--marca3:#3d320c;--celeste:#FFD84D;--tinta:#241f0d;--gris:#5d5845;--linea:#d8d2c1;--fondo:#faf6e8;--suave:#f5eccc;--f-tit:"Baloo 2",system-ui,sans-serif;--f-txt:Nunito,system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de la Escuela Infantil Pequeñines. Pide tu visita, pregunta por plazas o escribe «mis citas».";window.SUGERENCIAS=["Visitar la escuela el jueves","¿Quedan plazas para un bebé?","¿Cuánto cuesta al mes?","Mis citas","¿Aceptáis el cheque guardería?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Escuela infantil» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/escuela-infantil.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu escuela infantil, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu escuela infantil, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Escuela Infantil Pequeñines, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="11" r="7"/><ellipse cx="12" cy="20" rx="6" ry="3.5"/></svg>
       <span>Pequeñines<small>Escuela infantil</small></span>
     </a>
@@ -250,7 +252,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="academia">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Academia Alcázar Idiomas · Inglés, francés y alemán en Guadalajara, con prueba de nivel gratis</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/academia.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#5f7420;--marca2:#4c5c19;--marca3:#2e3712;--celeste:#C9E26A;--tinta:#1d2210;--gris:#565b48;--linea:#d3d3c3;--fondo:#f7f6ea;--suave:#ebeed2;--f-tit:"Space Grotesk",system-ui,sans-serif;--f-txt:"IBM Plex Sans",system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de Alcázar Idiomas. Reserva tu prueba de nivel, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Prueba de nivel el martes por la tarde","Clase de prueba con Claire","¿Preparáis el B2 de Cambridge?","Mis citas","¿Desde qué edad tenéis grupos?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Academia» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/academia.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu academia, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu academia, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Academia Alcázar Idiomas, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z"/><path d="M5.5 12.5V17c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-4.5L12 15.8z"/></svg>
       <span>Alcázar<small>Academia</small></span>
     </a>
@@ -253,7 +255,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

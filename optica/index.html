@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="optica">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Óptica Mirada Clara · Revisión de la vista gratis, lentillas y audición en Guadalajara</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/optica.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#1f4e79;--marca2:#173d60;--marca3:#112639;--celeste:#F2B544;--tinta:#0e1924;--gris:#47525c;--linea:#caced0;--fondo:#f9f3e8;--suave:#f3e5ca;--f-tit:"DM Serif Display",Georgia,serif;--f-txt:"DM Sans",system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de Óptica Mirada Clara. Pide cita, pregunta por tus gafas o escribe «mis citas».";window.SUGERENCIAS=["Revisión de la vista el sábado","Adaptación de lentillas con Alberto","¿Hacéis progresivas?","Mis citas","¿La revisión cuesta algo?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Óptica» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/optica.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu óptica, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu óptica, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Óptica Mirada Clara, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 9.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 9.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M10 12.6c1.2-.9 2.8-.9 4 0v1.8c-1.2-.9-2.8-.9-4 0zM1.6 12.2 4 6.5l1.6.6-2.3 5.6zM22.4 12.2 20 6.5l-1.6.6 2.3 5.6z"/></svg>
       <span>Mirada Clara<small>Óptica</small></span>
     </a>
@@ -251,7 +253,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

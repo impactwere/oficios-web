@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="taller">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Talleres Motor Henares · Taller mecánico multimarca en Guadalajara con cita por WhatsApp</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/taller.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#9a4a14;--marca2:#7b3b10;--marca3:#48250d;--celeste:#FF8A3D;--tinta:#2a180e;--gris:#635145;--linea:#dbcec2;--fondo:#faf0e7;--suave:#f5dcc9;--f-tit:Archivo,system-ui,sans-serif;--f-txt:Barlow,system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de Talleres Motor Henares. Pide cita, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Revisión el martes a primera hora","Pre-ITV con Manolo","¿Cuánto cuesta el cambio de aceite?","Mis citas","¿Tenéis coche de sustitución?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Taller» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/taller.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu taller, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu taller, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Talleres Motor Henares, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 2a6.5 6.5 0 0 0-6.1 8.7l-7 7a2.1 2.1 0 0 0 0 3l.9.9a2.1 2.1 0 0 0 3 0l7-7A6.5 6.5 0 0 0 22 8.5l-3.7 3.7-3.6-.9-.9-3.6L17.5 4a6.5 6.5 0 0 0-2-2z"/></svg>
       <span>Motor Henares<small>Taller</small></span>
     </a>
@@ -252,7 +254,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

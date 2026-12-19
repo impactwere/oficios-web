@@ -1,0 +1,2 @@
+// generado por fuente/generar.mjs a partir de public/index.html del bot: no editar aquí
+/* cada web de ejemplo guarda lo suyo: las claves del panel llevan el oficio delante */window.OFICIO="clinica";window.PANEL_DE="Panel del centro";(()=>{const P=window.OFICIO+':',K=['tel','pestana','soloPanel'];for(const m of ['getItem','setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(k,...a){return f.call(this,K.includes(k)?P+k:k,...a)}}})();

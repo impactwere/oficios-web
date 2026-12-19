@@ -1,0 +1,21 @@
+{
+ "demo": false,
+ "demos": [
+  "academia/",
+  "clinica/",
+  "escuela-infantil/",
+  "estetica/",
+  "fisioterapia/",
+  "gimnasio/",
+  "optica/",
+  "peluqueria/",
+  "restaurante/",
+  "taller/",
+  "veterinaria/"
+ ],
+ "asistente": {
+  "pagina": "peluqueria/index.html",
+  "abrir": "#chatFlotante",
+  "entrada": "#chatTexto"
+ }
+}

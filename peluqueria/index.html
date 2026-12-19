@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="pelu">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Peluquería Malva · Peluquería unisex en Guadalajara con cita por WhatsApp</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/pelu.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#8c3b5c;--marca2:#6e2e48;--marca3:#411e2c;--celeste:#f2a7c3;--tinta:#27151e;--gris:#604e55;--linea:#d9cbcc;--fondo:#f9f2f1;--suave:#f3e2e4;--f-tit:"Young Serif",Georgia,serif;--f-txt:Figtree,system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de Peluquería Malva. Pide cita con Ana, Bea o Rubén, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Corte de mujer el sábado","Corte y barba con Rubén","¿Cuánto cuestan las mechas?","Mis citas","¿Abrís los lunes?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Peluquería» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/peluqueria.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu peluquería, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu peluquería, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Peluquería Malva, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.6 8.1 20.5 18M8.6 15.9 20.5 6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
       <span>Malva<small>Peluquería</small></span>
     </a>
@@ -255,7 +257,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

@@ -3,7 +3,7 @@
 .barra .volver:hover{background:#ffffff22}
 .acceso{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--p-marca,#2f6f8f) 88%,#000);transition:opacity .35s}
 .acceso.fuera{opacity:0}
-.acceso-caja{width:min(440px,100%);background:#fff;border-radius:18px;padding:32px;box-shadow:0 30px 80px #0005;animation:accEntra .5s cubic-bezier(.22,1,.36,1)}
+.acceso-caja{width:min(440px,100%);background:#fff;color:#1f2a37;border-radius:18px;padding:32px;box-shadow:0 30px 80px #0005;animation:accEntra .5s cubic-bezier(.22,1,.36,1)}
 @keyframes accEntra{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.acceso-caja{animation:none}.acceso{transition:none}}
 .acceso-marca{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--p-marca,#2f6f8f)}
@@ -22,3 +22,7 @@
 .acceso button:hover{filter:brightness(1.08)}.acceso button:active{transform:scale(.98)}
 .acceso .acceso-nota{font-size:12.5px;margin:14px 0 10px}
 .acceso-volver{display:inline-flex;align-items:center;min-height:44px;color:var(--p-marca,#2f6f8f);font-weight:500}
+
+/* pie del panel: enlace legal */
+.pie-panel{padding:18px 16px 28px;text-align:center;font-size:13px;color:inherit}
+.pie-panel a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:8px}

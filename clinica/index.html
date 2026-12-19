@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="clinica">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Centro de Salud Integral Alcarria · Podología, psicología, nutrición y logopedia en Guadalajara</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/clinica.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#8f3434;--marca2:#722929;--marca3:#431b1b;--celeste:#F07070;--tinta:#281315;--gris:#614c4c;--linea:#dacbc6;--fondo:#f9eeeb;--suave:#f2d7d3;--f-tit:Newsreader,Georgia,serif;--f-txt:"Public Sans",system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente del Centro Alcarria. Pide cita, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Cita con el podólogo el jueves","Primera consulta de nutrición","¿Hacéis sesiones online?","Mis citas","¿Atendéis a niños en logopedia?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Clínica» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/clinica.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Centro de Salud Integral Alcarria, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5h6v6.5h6.5v6H15v6.5H9V15H2.5V9H9z"/></svg>
       <span>Alcarria<small>Clínica</small></span>
     </a>
@@ -253,7 +255,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="vet">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Clínica Veterinaria Huellas · Veterinario en Guadalajara con cita por WhatsApp</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/vet.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#8a6223;--marca2:#6e4e1c;--marca3:#412f14;--celeste:#E5B567;--tinta:#271e11;--gris:#605749;--linea:#d9d1c4;--fondo:#f9f3ea;--suave:#f0e5d1;--f-tit:Bitter,Georgia,serif;--f-txt:"Nunito Sans",system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente de la Clínica Veterinaria Huellas. Pide cita para tu mascota, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Vacuna para mi perro el viernes","Peluquería canina el sábado","Tengo un cachorro nuevo","Mis citas","¿Atendéis conejos?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Clínica veterinaria» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/veterinaria.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica veterinaria, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica veterinaria, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Clínica Veterinaria Huellas, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg>
       <span>Huellas<small>Clínica veterinaria</small></span>
     </a>
@@ -66,7 +68,7 @@
       </ul>
     </div>
     <div class="hero-foto">
-      <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f112242866-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f112242866.webp" srcset="assets/img/photo-f112242866-500.webp 500w, assets/img/photo-f112242866-960.webp 960w, assets/img/photo-f112242866-1280.webp 1280w, assets/img/photo-f112242866.webp 1920w" sizes="(max-width: 899px) 100vw, 44vw" width="1920" height="1282" alt="Un perrito blanco contento en la consulta junto a la veterinaria con el fonendo" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="consulta" style="object-position:22% 50%"></picture>
+      <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f112242866-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f112242866.webp" srcset="assets/img/photo-f112242866-500.webp 500w, assets/img/photo-f112242866-960.webp 960w, assets/img/photo-f112242866-1280.webp 1280w, assets/img/photo-f112242866.webp 1920w" sizes="(max-width: 899px) 100vw, 44vw" width="1920" height="1282" alt="Un perrito blanco contento en la consulta junto a la veterinaria con el fonendo" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="consulta" class="pos-f112242866"></picture>
       <div class="charla" id="charla" aria-label="Ejemplo de conversación con el asistente">
         <div class="charla-cab"><span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg></span><span><b>Huellas</b><small>en línea</small></span></div>
         <div class="charla-cuerpo" id="charlaCuerpo">
@@ -254,7 +256,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>

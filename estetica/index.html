@@ -2,6 +2,8 @@
 <html lang="es" data-type="service" data-oficio="estetica">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Demo · Centro de Estética Lirio · Faciales, uñas, láser y masajes en Guadalajara con cita por WhatsApp</title>
@@ -18,18 +20,18 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/estetica.css">
 <link rel="stylesheet" href="../css/sitio.css">
-<style>:root{--marca:#9a4a3a;--marca2:#7b3b2e;--marca3:#48251e;--celeste:#F4A38C;--tinta:#2a1816;--gris:#63514e;--linea:#dbcec7;--fondo:#faf2ed;--suave:#f3e1d9;--f-tit:Cormorant,Georgia,serif;--f-txt:Jost,system-ui,sans-serif}</style>
-<script>window.SALUDO="Hola 👋 Soy el asistente del Centro de Estética Lirio. Pide cita, pregunta precios o escribe «mis citas».";window.SUGERENCIAS=["Manicura semipermanente el jueves","Limpieza facial con Lucía","¿Cuánto cuesta el láser?","Mis citas","¿Tenéis bonos?"];</script>
+<link rel="stylesheet" href="tema.css">
+<script src="chat.js"></script>
 </head>
 <body>
 <!-- Plantilla «Centro de estética» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/estetica.mjs,
      servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu centro de estética, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu centro de estética, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
 <header class="cab" id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#" aria-label="Centro de Estética Lirio, inicio">
+    <a class="marca" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="7" rx="1.2"/><path d="M7 10.5h10a1.5 1.5 0 0 1 1.5 1.5v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8A1.5 1.5 0 0 1 7 10.5z"/></svg>
       <span>Lirio<small>Centro de estética</small></span>
     </a>
@@ -255,7 +257,7 @@
     <nav aria-label="Legal y equipo">
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#almacenamiento">Almacenamiento</a>
       <a href="panel/">Acceso del equipo</a>
     </nav>
     <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
