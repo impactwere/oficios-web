@@ -99,7 +99,6 @@ function pagina(o, c, n) {
 <meta name="robots" content="noindex">
 <title>Demo · ${esc(c.titulo)}</title>
 <meta name="description" content="${esc(c.descripcion)}">
-<meta name="robots" content="noindex">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="${T.marca2}">
@@ -337,7 +336,7 @@ ${quien.length ? `<!-- 6 · Equipo -->
       <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Tu mensaje" maxlength="500">
       <button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
     </form>
-    <p class="chat-nota">Demostración: ${esc(c.loQueGuarda || 'tu cita')} se guarda en este navegador y aparece en el <a href="panel/">${esc(c.panelDe.toLowerCase())}</a>.</p>
+    <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">${esc(c.panelDe.toLowerCase())}</a></p>
   </div>
 </div>
 <button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de ${esc(c.elNegocio)}">${WA}</button>
@@ -370,11 +369,12 @@ function legal(o, c, n) {
   <h1>Aviso legal, privacidad y cookies</h1>
   <p><b>Esta es una web de demostración de ImpactWere.</b> ${esc(n.nombre)} es un negocio inventado; los datos de la empresa se rellenan con los del negocio real antes de publicarla.</p>
   <h2 id="aviso">Aviso legal</h2>
-  <p>Titular: [razón social del negocio] · [NIF] · ${esc(calle)}, ${esc(n.ciudad)}. Contacto: el chat de WhatsApp de esta web.</p>
+  <p>ImpactWere ofrece esta demostración para que pruebes cómo sería la web de un negocio. No se tramitan citas, altas ni pagos reales. Consulta <a href="https://impactwere.com/legal.html#aviso">quién gestiona el sitio y cómo contactar</a> y los <a href="https://impactwere.com/legal.html#creditos">créditos y licencias de las fotos</a>.</p>
   <h2 id="privacidad">Privacidad</h2>
-  <p>En esta demostración lo que escribes en el chat se guarda solo en tu navegador y no se envía a nadie. En la versión real, el asistente de WhatsApp guarda tu nombre, tu número y ${esc(c.lasTuyas || 'tus citas')} para gestionarlas, y puedes pedir que se borren escribiendo «borrar mis datos».</p>
-  <h2 id="cookies">Cookies</h2>
-  <p>Esta web no usa cookies de seguimiento ni de publicidad. Usa el almacenamiento del navegador para que la demostración recuerde ${esc(c.lasTuyas || 'tus citas')}.</p>
+  <p>El asistente de prueba utiliza respuestas automáticas. Escribe solo datos inventados. No incluyas teléfonos reales, información médica ni datos de menores. Los cambios de prueba pueden verse en el panel del mismo navegador. Si nos escribes por un canal externo, ImpactWere usará tu mensaje para atenderte. Consulta <a href="https://impactwere.com/legal.html#privacidad">cómo ejercer tus derechos y qué proveedores intervienen</a>.</p>
+  <h2 id="cookies">Cookies y almacenamiento</h2>
+  <p>La simulación utiliza el almacenamiento de este navegador para recordar la conversación o las reservas. Otras personas que usen el mismo perfil podrían verlas. Para eliminarlas, borra los datos del sitio. <a href="https://impactwere.com/legal.html#almacenamiento-demos">Más información sobre el almacenamiento</a>.</p>
+  <p><a href="./">Volver a la demostración</a></p>
 </main>
 </body>
 </html>
@@ -491,6 +491,7 @@ ${OTRAS.map(([url, img, nombre, que]) => `<li><a href="${url}"><img src="${img}"
 </ul>
 </div></main>
 <footer class="pie-port"><div class="wrap">
+<p><a href="https://impactwere.com/legal.html#aviso">Aviso legal</a> · <a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Cookies</a> · <a href="https://impactwere.com/legal.html#creditos">Créditos</a></p>
 <p>Son plantillas de <a href="/">ImpactWere</a>: se adaptan a tu negocio con tus servicios, tus precios y tu equipo.</p>
 <p><a href="/plantillas.html">Ver cada una en vídeo</a> · <a href="/contratar.html">Quiero una para mi negocio</a></p>
 </div></footer>
