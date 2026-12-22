@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Talleres Motor Henares · Guadalajara">
 <meta property="og:description" content="Taller mecánico multimarca en el Polígono del Henares: revisión, aceite, pre-ITV, neumáticos, frenos, diagnosis y aire acondicionado. Presupuesto cerrado y cita por WhatsApp.">
-<meta property="og:image" content="portada.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/taller/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/taller.css">
@@ -39,7 +39,7 @@
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel del taller</a>
     </nav>
-    <button type="button" class="btn cab-cita" data-chat>Pedir cita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero pedir cita">Pedir cita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
     <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
@@ -50,12 +50,12 @@
 <section class="obra" id="obra" aria-label="Servicios y precios">
   <div class="nave">
     <p class="cifra" id="cifra" aria-hidden="true"></p>
-    <div class="lienzo" id="motor"></div>
+    <div class="lienzo" id="motor"><picture><source media="(max-width: 760px)" srcset="reserva-motor-m.webp"><img class="reserva" src="reserva-motor.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
     <div class="wrap fichas">
       <article class="trabajo activa portada">
         <h1>El precio, antes que la llave</h1>
         <p>Taller multimarca en el Polígono del Henares, en Guadalajara. Presupuesto cerrado y por escrito antes de tocar tu coche.</p>
-        <div class="acciones"><button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><button type="button" class="btn btn-2 gas" id="gas">Mantén para acelerar</button></div>
+        <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><button type="button" class="btn btn-2 gas" id="gas">Mantén para acelerar</button></div>
       </article>
       <article class="trabajo" data-cifra="60 €" id="s-aceite">
         <h2>Cambio de aceite</h2>
@@ -130,7 +130,7 @@
   <div class="wrap dudas-rejilla">
     <h2 id="t4">Polígono del Henares</h2>
     <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>8:00 a 14:00 y 15:30 a 19:00</td></tr><tr><th scope="row">Sábados y domingos</th><td>Cerrado</td></tr></tbody></table>
-    <div class="acciones"><button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pol%C3%ADgono+del+Henares%2C+calle+B+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pol%C3%ADgono+del+Henares%2C+calle+B+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
   </div>
 </section>
 </main>

@@ -5,7 +5,7 @@
   --fondo:var(--hormigon);--tinta:var(--goma);--gris:#474b4d;--linea:#16181a33;--acento:var(--goma);--sobre-acento:#fff;
   --f-tit:"Big Shoulders",Impact,sans-serif;--f-txt:Barlow,system-ui,sans-serif;--menu-fondo:var(--hormigon);--radio:4px;
 }
-body{font-size:18px;font-weight:500}
+body{font-size:17px;font-weight:500}
 h1,h2,h3{font-weight:900;letter-spacing:-.015em;line-height:.86;text-transform:uppercase}
 h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
 .henares .cab{position:absolute;left:0;right:0}
@@ -23,7 +23,7 @@ h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
 .fichas{position:relative;height:100%;pointer-events:none}
 .trabajo{position:absolute;left:var(--lado);bottom:clamp(92px,13svh,128px);width:min(30rem,40vw);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .18s,transform .4s var(--curva),visibility .18s}
 .trabajo.activa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.08s}
-.trabajo p{margin:20px 0 24px;font-size:1.16rem}
+.trabajo p{margin:20px 0 24px;font-size:1.2rem}
 .trabajo h2{font-size:min(7.6vw,14svh,8.4rem)}
 .trabajo .dato{margin:-8px 0 24px;font-variant-numeric:tabular-nums}
 .trabajo .dato b{font-weight:600;font-size:1.5em;margin-right:.3em}
@@ -60,7 +60,7 @@ h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
   .nave .lienzo{inset:52px 0 auto;height:56svh}
   .cifra{top:33svh;font-size:min(52svh,64vw);right:auto;left:50%;translate:-50% 0}
   .trabajo{width:auto;right:var(--lado);bottom:64px}
-  .trabajo p{margin:12px 0 14px;font-size:1.06rem}
+  .trabajo p{margin:12px 0 14px;font-size:17px}
   .trabajo h2,.portada h1{font-size:min(15.5vw,9svh,6rem);width:auto;max-width:none}
   .trabajo .dato{margin:-4px 0 14px}
   .trabajo .btn{width:100%}

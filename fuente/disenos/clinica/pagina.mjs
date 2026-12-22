@@ -39,7 +39,7 @@ export default (h) => {
     <h2 id="t3">La primera vez, ven como estés</h2>
     <p>Lo que hables en consulta es confidencial. Y si no sabes con quién pedir, cuéntale al asistente qué te pasa y te pone con quien toca.</p>
     <div class="primera-foto">${h.foto('f123205220', 'Sala de espera del centro con sillones junto a la ventana', { sizes: '(max-width: 899px) 100vw, 66vw' })}</div>
-    <div class="primera-foto2">${h.foto('f39744762', 'Una logopeda revisa la boca de un niño que sonríe', { sizes: '(max-width: 899px) 60vw, 30vw' })}</div>
+    <div class="primera-foto2">${h.foto('f186273778', 'La nutricionista sostiene una tabla con naranjas y manzana cortadas', { sizes: '(max-width: 899px) 60vw, 30vw' })}</div>
   </div>
 </section>
 

@@ -10,7 +10,8 @@ const cae = (t) => { const k = limita(t, 0, 1); return 1 - Math.pow(1 - k, 3); }
 function portada() {
   const caja = $('#mantel'); if (!caja) return; const P = []; let t0 = null;
   const pon = (o, espera) => { P.push({ o, espera, x: 0, y: 0, r: 0 }); return P[P.length - 1]; };
-  const grande = pon(plato(1), 0.5), cr = pon(racion(url('croquetas'), 1, () => M?.T.pinta()), 0.95), ba = pon(racion(url('bacalao'), 1, () => M?.T.pinta()), 1.1), te = pon(tenedor(), 0.75), cu = pon(cuchillo(), 0.82), co = pon(copa(0.42), 1.25);
+  // el plato grande está puesto desde el primer fotograma: encima va el titular
+  const grande = pon(plato(1), -1), cr = pon(racion(url('croquetas'), 1, () => M?.T.pinta()), 0.5), ba = pon(racion(url('bacalao'), 1, () => M?.T.pinta()), 0.65), te = pon(tenedor(), 0.25), cu = pon(cuchillo(), 0.32), co = pon(copa(0.42), 0.8);
   let M = null; M = mantel(caja, {
     cuadro: 0.92,
     alMedida: (A, W) => {

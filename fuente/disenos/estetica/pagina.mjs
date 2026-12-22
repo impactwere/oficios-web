@@ -9,7 +9,7 @@ export default (h) => {
     principal: `
 <section class="flor" id="flor" aria-labelledby="t1">
   <div class="flor-fija">
-    <div class="lienzo" id="lirio"></div>
+    <div class="lienzo" id="lirio">${h.reserva('lirio', true)}</div>
     <div class="wrap flor-hola">
       <h1 id="t1">Un rato para ti, en la calle Mayor</h1>
       <p>Centro de estética en Guadalajara. Escribe qué quieres y qué día, y te damos las horas libres.</p>

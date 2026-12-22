@@ -29,9 +29,12 @@ node fuente/generar.mjs taller  # solo una
 npm run ver                     # http://localhost:8080
 ```
 
+- El **diseño** de cada web es suyo y está en `fuente/disenos/<oficio>/` (`pagina.mjs`, `estilo.css`, `escena.js`); el porqué de cada uno,
+  en `fuente/disenos/DIRECCIONES.md`. Para ver solo un cambio de diseño, sin rehacer bot y panel: `SOLO_PAGINA=1 node fuente/generar.mjs taller`.
+  La portada con todas: `node fuente/generar.mjs galeria`.
 - Los textos de cada web están en `fuente/contenido/<oficio>.mjs`. Servicios, precios, equipo, horario y respuestas
   de las preguntas frecuentes salen del `negocio.json` del bot (las preguntas se citan con `'@id'`).
-- `<oficio>/index.html`, `legal.html`, `bot.js`, `panel/` e `icono.svg` son **generados**: no se editan a mano.
+- `<oficio>/index.html`, `estilo.css`, `escena.js`, `chat.js`, `legal.html`, `bot.js`, `panel/` e `icono.svg` son **generados**: no se editan a mano.
   Si cambia un bot de citas (`python oficios.py` en la base), se vuelve a generar y se sube.
 - Cada web guarda sus datos en el navegador con su propio prefijo (`<clave>-fs:` y `<clave>-web-tel`).
 - Fotos: Wikimedia Commons con licencia libre, en `<oficio>/assets/img/` con su `credits.json`; los créditos salen
@@ -44,7 +47,6 @@ npm run ver                     # http://localhost:8080
   tabla de precios (carta o cuotas) y no lleva equipo. `hechos` y `lista` pueden ser funciones de la ficha.
 - El gimnasio no tiene plantilla propia: usa el **código** del bot de OFZ Gym (cliente) con una ficha inventada
   (`ficha: 'gimnasio.json'`) y su propio motor en `fuente/gimnasio/` (Excel en el navegador, página de pago de prueba
-  en `gimnasio/pago/`). Lo que ese código dice con datos de OFZ escritos a mano (prefijo de pago, horario en inglés,
-  ahorro del anual) se cambia al generar con `codigo: [[de, a]]`; los textos del panel, con `panel: [[de, a]]`.
+  en `gimnasio/pago/`). Lo que ese código dice con datos de OFZ escritos a mano (prefijo de pago, ahorro del anual, Bizum) se cambia al generar con `codigo: [[de, a]]`; los textos del panel, con `panel: [[de, a]]`.
   Si un «de» deja de existir, `npm run generar` falla y avisa: hay que revisar el cambio del bot.
 - `bot.js` del gimnasio pesa ~1,1 MB por ExcelJS (el bot guarda las cuotas en un Excel).

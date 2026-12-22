@@ -19,7 +19,7 @@ export default (h) => {
     principal: `
 <section class="dia" id="dia" aria-label="Un día en la escuela">
   <div class="nave" data-paso="0">
-    <div class="lienzo" id="aula"></div>
+    <div class="lienzo" id="aula">${h.reserva('aula', true)}</div>
     <div class="wrap fichas">
       <article class="momento activa portada">
         <h1>Aquí se viene a jugar</h1>

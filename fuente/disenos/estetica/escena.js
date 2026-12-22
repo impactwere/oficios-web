@@ -84,7 +84,7 @@ function arranca() {
     alMedida: (w, h, E) => { E.cam.position.z = w / h < 0.8 ? 19 : w / h < 1.2 ? 16.5 : 15; },
     alPintar: (dt, t, E) => {
       const s = avance(sec); llegada = quieto ? 1 : Math.min(1, llegada + dt / 2.2); const ancho = E.ancho / E.alto > 1.05;
-      const a = mezcla(0.34 * suave(llegada), 1, suave(limita(s * 1.5, 0, 1)));
+      const a = mezcla(0.42 * suave(llegada), 1, suave(limita(s * 1.5, 0, 1)));
       if (Math.abs(a - apertura) > 0.0015) { for (const m of petalos) abre(m, a); estambra(a); apertura = a; }
       const k = suave(limita(s * 1.45, 0, 1)); const v = quieto ? 1 : 1 - Math.exp(-dt * 5); mira = k;
       qx = mezcla(qx, px, v); qy = mezcla(qy, py, v); giro = mezcla(giro, giroA, quieto ? 1 : 1 - Math.exp(-dt * 3.4));
@@ -92,7 +92,7 @@ function arranca() {
       flor.position.set(ancho ? mezcla(2.55, 0, k) : 0, mezcla(ancho ? -1.15 : 0.1, -0.05, k), 0);
       flor.rotation.set(mezcla(0.62, 1.47, k) + qy * 0.1, 0, mezcla(ancho ? -0.2 : -0.1, 0, k) + Math.sin(t * 0.7) * 0.014 * brisa + qx * -0.05);
       eje.rotation.y = mezcla(0.5, 0, k) + giro + qx * 0.12 + (1 - llegada) * -0.7;
-      for (const m of hojas) m.scale.setScalar(mezcla(1, 0.42, k)); // abierta la flor, las hojas se recogen y no pisan los nombres
+      for (const m of hojas) m.scale.setScalar(mezcla(ancho ? 0.72 : 1, 0.42, k)); // abierta la flor, las hojas se recogen y no pisan los nombres
       const esc = mezcla(1, ancho ? 0.94 : 0.92, k); flor.scale.setScalar(esc);
     },
   });

@@ -7,7 +7,7 @@
   --menu-fondo:var(--malva);--radio:0;
 }
 h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04;text-transform:uppercase;letter-spacing:.005em}
-.abre{letter-spacing:.09em}
+.abre{display:inline-block;margin-right:.13em}
 
 /* la barra va sobre la melena */
 .malva .cab{position:absolute;left:0;right:0;color:var(--ciruela)}
@@ -15,7 +15,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 .malva .menu,.malva .cab-panel{background:var(--malva)}
 .malva .menu{padding-inline:6px}
 .malva .menu-boton{background:var(--malva)}
-@media (max-width:960px){.malva .menu{padding-inline:var(--lado)}}
+@media (max-width:960px){.malva .menu{padding-inline:var(--lado)}.malva .marca{background:var(--malva);padding:0 12px;min-height:44px}}
 
 /* 1 · la melena */
 .melena{position:relative;height:calc(100svh - 34px);min-height:620px;max-height:1100px;background:var(--malva);overflow:hidden;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M6 6h32v9H6zM8 15v22M12 15v22M16 15v22M20 15v22M24 15v22M28 15v22M32 15v22M36 15v22' fill='%233a0d26' stroke='%233a0d26' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 22 30,grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -25,7 +25,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 .melena-pie>*{pointer-events:auto}
 .melena-texto{max-width:min(30rem,31vw)}
 .melena h1{font:600 clamp(1.7rem,1.2rem + 1.5vw,2.6rem)/1.06 var(--f-txt);letter-spacing:-.025em}
-.melena-texto p{margin-top:14px;font-size:1.1rem}
+.melena-texto p{margin-top:14px;font-size:17px}
 .mesa{background:var(--piel);padding:16px;display:grid;grid-template-columns:auto auto;gap:14px 20px;align-items:center;cursor:default}
 .tijeras{grid-column:1/-1;display:flex;gap:4px}
 .tijera{min-height:46px;padding:0 16px;font-weight:600;transition:background-color .15s,color .15s}
@@ -44,14 +44,14 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 
 /* 2 · los largos */
 .largos{padding-block:clamp(88px,14vh,160px)}
-.bajada{max-width:46ch;margin-top:20px;font-size:1.15rem;color:var(--gris)}
+.bajada{max-width:46ch;margin-top:20px;font-size:17px;color:var(--gris)}
 .mechones{margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--linea)}
 .mechones li{border-bottom:1px solid var(--linea)}
 .mechones button{width:100%;display:grid;grid-template-columns:minmax(12rem,1.1fr) 3fr 6.5rem 7.5rem;gap:8px 24px;align-items:center;min-height:62px;transition:background-color .15s}
 .mechones button:hover{background:#fff}
-.mechones .n{grid-column:1;grid-row:1;font-weight:600;font-size:1.12rem;padding-left:4px}
+.mechones .n{grid-column:1;grid-row:1;font-weight:600;font-size:17px;padding-left:4px}
 .mechones .d{color:var(--gris);text-align:right}
-.mechones .p{font-weight:600;font-size:1.12rem;text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
+.mechones .p{font-weight:600;font-size:17px;text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
 .mechon{grid-column:2;height:26px;justify-self:start;width:calc(var(--m)/150*100%);clip-path:polygon(0 6%,calc(100% - 90px) 0,calc(100% - 30px) 26%,100% 62%,calc(100% - 26px) 66%,calc(100% - 100px) 100%,0 94%);background:repeating-linear-gradient(180deg,#c9561b 0 1.4px,#7c2706 1.4px 2.2px,#e98a4b 2.2px 2.9px,#8f3009 2.9px 4.1px);transform-origin:0 50%;transition:transform .5s var(--curva)}
 .mechones button:hover .mechon{transform:scaleY(1.25) skewX(-6deg)}
 .m-15{--m:15}.m-30{--m:30}.m-45{--m:45}.m-60{--m:60}.m-90{--m:90}.m-120{--m:120}.m-150{--m:150}
@@ -62,7 +62,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 .espejo-foto img{object-fit:cover;object-position:30% 50%}
 .espejo-texto{position:relative;margin-left:auto;width:min(36rem,46vw);padding:clamp(32px,6vw,88px) var(--lado) clamp(48px,8vh,88px) 0}
 .espejo-texto h2{font-size:clamp(4rem,2.4rem + 5.6vw,8rem)}
-.espejo-texto p{margin:24px 0 28px;font-size:1.15rem}
+.espejo-texto p{margin:24px 0 28px;font-size:17px}
 
 /* 4 · los tres */
 .tres{background:var(--cobre);color:#fff;padding-block:clamp(80px,12vh,136px) 0;--foco:#fff}
@@ -70,9 +70,9 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 .sillones li+li{border-left:1px solid #ffffff55}
 .sillones button{width:100%;height:100%;display:flex;flex-direction:column;gap:16px;padding:24px 24px 0;overflow:hidden}
 .sillones li:first-child button{padding-left:0}
-.sillones span{order:-1;font-size:1.08rem;max-width:28ch;min-height:5.2em}
-.sillones b{font:400 min(25vw,25rem)/1 var(--f-tit);text-transform:uppercase;margin-bottom:-.12em;transform:translateY(12%);transition:transform .45s var(--curva)}
-.sillones button:hover b,.sillones button:focus-visible b{transform:translateY(0)}
+.sillones span{order:-1;font-size:17px;max-width:28ch;min-height:5.2em}
+.sillones b{font:400 min(25vw,25rem)/1 var(--f-tit);text-transform:uppercase;margin-bottom:.05em;transition:transform .45s var(--curva)}
+.sillones button:hover b,.sillones button:focus-visible b{transform:translateY(-4%)}
 
 /* 5 · dudas */
 .dudas{padding-block:clamp(88px,14vh,160px)}
@@ -90,7 +90,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 @media (max-width:960px){
   .melena-texto{max-width:26rem}
   .melena-texto p{margin-top:8px}
-  .gigante{left:0;font-size:min(62svh,80vw);bottom:auto;top:min(17svh,150px)}
+  .gigante{left:0;font-size:min(62svh,80vw);bottom:auto;top:min(11svh,96px)}
   .melena{height:auto;min-height:0;max-height:none;overflow:hidden}
   .melena-pie{height:auto;padding-top:min(47svh,430px);padding-bottom:24px;gap:16px}
   .melena h1{font-size:1.7rem}
@@ -104,7 +104,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
   .mechones button{grid-template-columns:1fr auto;padding-block:14px;gap:6px 16px}
   .mechones .n{grid-column:1}.mechones .p{grid-column:2;grid-row:1}
   .mechon{grid-column:1/-1;grid-row:2;height:18px;width:calc((100% - 5.5rem)*var(--m)/150)}
-  .mechones .d{grid-column:2;grid-row:2;font-size:15px}
+  .mechones .d{grid-column:2;grid-row:2;font-size:14px}
   .mechones .mechon{grid-column:1}
   .espejo-texto{width:auto;margin:0;padding:52svh var(--lado) 48px;background:linear-gradient(#10101000 30%,#101010 62%)}
   .espejo-foto img{object-position:62% 50%;height:70%}
@@ -112,7 +112,7 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
   .sillones li+li{border-left:0;border-top:1px solid #ffffff55}
   .sillones button{padding:24px 0 0;gap:0}
   .sillones span{min-height:0}
-  .sillones b{font-size:14rem;margin-bottom:-.16em}
+  .sillones b{font-size:14rem}
   .dudas-rejilla,.calle-datos{grid-template-columns:1fr}
   .calle-datos .acciones,.calle-datos h2{grid-column:1;grid-row:auto}
 }

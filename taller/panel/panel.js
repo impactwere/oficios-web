@@ -41,9 +41,9 @@ function pintarEstado() {
   if (datos.marca && !document.body.dataset.marca) {
     document.body.dataset.marca = '1'; const m = datos.marca;
     if (m.icono) document.querySelectorAll('.senal svg, .avatar svg').forEach((s) => { s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = `<g fill="${m.color || '#5b2a4e'}" transform="translate(2.4 2.4) scale(.8)">${m.icono}</g>`; });
-    if (m.color) document.documentElement.style.setProperty('--azul', "#9a4a14");
-    if (m.color2) document.documentElement.style.setProperty('--azul2', m.color2);
-    if (m.acento) document.documentElement.style.setProperty('--amarillo', m.acento);
+    if (m.color) document.documentElement.style.setProperty('--azul', "#b34100");
+    if (m.color2) document.documentElement.style.setProperty('--azul2', '#16181a');
+    if (m.acento) document.documentElement.style.setProperty('--amarillo', '#ff8a3d');
   }
   $('nombreNegocio').textContent = datos.nombre; $('nombreChat').textContent = datos.nombre; document.title = `${datos.nombre} · panel`; $('subNegocio').textContent = `Citas por WhatsApp y panel de ${datos.textos?.negocio || 'tu negocio'}`;
   if (datos.sugerencias?.length) SUGERENCIAS = datos.sugerencias;

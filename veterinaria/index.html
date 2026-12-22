@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Clínica Veterinaria Huellas · Guadalajara">
 <meta property="og:description" content="Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños: consultas, vacunas, desparasitación, microchip, revisión geriátrica y peluquería canina. Pide cita por WhatsApp.">
-<meta property="og:image" content="portada.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/veterinaria/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/vet.css">
@@ -39,7 +39,7 @@
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la clínica</a>
     </nav>
-    <button type="button" class="btn cab-cita" data-chat>Pedir cita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero pedir cita">Pedir cita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
     <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
@@ -48,11 +48,11 @@
 <main id="principal" tabindex="-1">
 
 <section class="prado" aria-labelledby="t1">
-  <div class="lienzo" id="prado"></div>
+  <div class="lienzo" id="prado"><picture><source media="(max-width: 760px)" srcset="reserva-prado-m.webp"><img class="reserva" src="reserva-prado.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap prado-texto">
     <h1 id="t1">Alguien tiene que pedirles la cita</h1>
     <p>Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños. Escribe qué le pasa y te damos las horas libres.</p>
-    <button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button>
+    <button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button>
     <p class="pista">Toca la hierba y lánzales la pelota.</p>
   </div>
 </section>
@@ -80,7 +80,7 @@
 </section>
 
 <section class="etapas" id="etapas" aria-labelledby="t3">
-  <div class="lienzo" id="abuelo"></div>
+  <div class="lienzo" id="abuelo"><picture><source media="(max-width: 760px)" srcset="reserva-abuelo-m.webp"><img class="reserva" src="reserva-abuelo.webp" alt="" loading="lazy" decoding="async"></picture></div>
   <div class="wrap etapas-texto">
     <h2 id="t3">Lo que necesita según cumple años</h2>
     <label for="edad">Tu perro tiene <output id="edadDice" for="edad">2 meses</output></label>
@@ -92,10 +92,10 @@
 
 <section class="equipo" id="equipo" aria-labelledby="t4">
   <div class="wrap">
-    <h2 id="t4">Paula, Sergio y Rocío</h2>
+    <h2 id="t4">Sergio, Paula y Rocío</h2>
     <ul class="ellos">
-      <li class="e1"><img src="assets/img/photo-f41688981.webp" srcset="assets/img/photo-f41688981-500.webp 500w, assets/img/photo-f41688981-960.webp 960w, assets/img/photo-f41688981.webp 1280w" sizes="(max-width: 899px) 90vw, 44vw" width="1280" height="874" alt="Una veterinaria sujeta con cuidado a un gatito negro en la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Paula</b> ve gatos, conejos, hurones y aves pequeñas. Y pone todas las vacunas.</p></li>
-      <li class="e2"><img src="assets/img/photo-f51698583.webp" srcset="assets/img/photo-f51698583-500.webp 500w, assets/img/photo-f51698583-960.webp 960w, assets/img/photo-f51698583.webp 1280w" sizes="(max-width: 899px) 90vw, 30vw" width="1280" height="852" alt="Dos veterinarias auscultan a un bulldog en la mesa de la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Sergio</b> pasa consulta, revisa a los mayores y opera.</p></li>
+      <li class="e1"><img src="assets/img/photo-f112242866.webp" srcset="assets/img/photo-f112242866-500.webp 500w, assets/img/photo-f112242866-960.webp 960w, assets/img/photo-f112242866-1280.webp 1280w, assets/img/photo-f112242866.webp 1920w" sizes="(max-width: 899px) 90vw, 44vw" width="1920" height="1282" alt="Un perro blanco y peludo en la consulta, con el fonendo al lado" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Sergio</b> pasa consulta, revisa a los mayores y opera.</p></li>
+      <li class="e2"><img src="assets/img/recorte-gato.webp" alt="Un gatito negro, sujeto con cuidado por unas manos con guantes" width="530" height="444" loading="lazy" decoding="async"><p><b>Paula</b> ve gatos, conejos, hurones y aves pequeñas. Y pone todas las vacunas.</p></li>
       <li class="e3"><img src="assets/img/photo-f199649588.webp" srcset="assets/img/photo-f199649588-500.webp 500w, assets/img/photo-f199649588-960.webp 960w, assets/img/photo-f199649588.webp 1280w" sizes="(max-width: 899px) 90vw, 30vw" width="1280" height="1707" alt="Un yorkshire recién peinado sobre la mesa de la peluquería" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Rocío</b> baña, corta y lima. Hora y media, sin prisas.</p></li>
     </ul>
   </div>
@@ -123,7 +123,7 @@
   <div class="wrap visita-rejilla">
     <h2 id="t7">Calle Francisco Aritio</h2>
     <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>10:00 a 14:00 y 17:00 a 20:30</td></tr><tr><th scope="row">Sábados</th><td>10:00 a 13:30</td></tr><tr><th scope="row">Urgencias</th><td>24 horas, por teléfono</td></tr></tbody></table>
-    <div class="acciones"><button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Francisco+Aritio+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Francisco+Aritio+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
   </div>
 </section>
 </main>
@@ -132,7 +132,7 @@
   <div class="wrap">
 
     <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
-    <p class="pie-legal">Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Langley_Veterinary_Clinic,_Keeping_our_furry_friends_healthy_160317-F-TM985-051.jpg">Senior Airman Brittany Murphy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Small_dog_watching_a_hand-held_treat_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg">Veterinarian Pet Alliance</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Veterinary_Clinic_130506-F-VJ706-001.jpg">Senior Airman Jared Duhon</a> (Public domain). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
+    <p class="pie-legal">Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg">Nenad Stojkovic</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Small_dog_watching_a_hand-held_treat_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg">Veterinarian Pet Alliance</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Veterinary_Clinic_130506-F-VJ706-001.jpg">Senior Airman Jared Duhon</a> (Public domain). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 

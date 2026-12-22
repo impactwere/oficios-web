@@ -6,7 +6,7 @@ export default {
   titulo: 'Óptica Mirada Clara · Revisión de la vista gratis, lentillas y audición en Guadalajara',
   descripcion: 'Óptica en Guadalajara: revisión de la vista y revisión auditiva gratis, adaptación de lentillas, control de miopía infantil y ajuste de gafas. Pide cita por WhatsApp con Alberto o Cristina.',
   demoNota: 'la óptica, el equipo, los precios y los datos',
-  tema: { marca: '#1f4e79', marca2: '#173d60', acento: '#F2B544' },
+  tema: { marca: '#0f6b39', marca2: '#0b0d0c', acento: '#7fd6a4' },
   fuentes: { google: 'family=DM+Serif+Display&family=DM+Sans:wght@400;500;600', tit: '"DM Serif Display",Georgia,serif', txt: '"DM Sans",system-ui,sans-serif' },
   menu: { servicios: 'Revisiones y precios' },
   cta: { corto: 'Pedir cita', largo: 'Pedir cita por WhatsApp' },

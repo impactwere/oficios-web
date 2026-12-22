@@ -1,0 +1,44 @@
+/* Galería: un muestrario de tiras. La que miras se abre; el resto espera en su color. */
+:root{--f-tit:'Figtree',system-ui,sans-serif;--f-txt:'Figtree',system-ui,sans-serif;--fondo:#ece9e4;--tinta:#16181a;--gris:#54585c;--radio:0px}
+.galeria-dice{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-block:clamp(36px,7vh,72px) clamp(28px,5vh,48px)}
+.galeria-dice h1{font-size:clamp(2.3rem,1.2rem + 3.4vw,4.4rem);font-weight:600;line-height:1;letter-spacing:-.035em}
+.galeria-dice p{color:var(--gris);max-width:34em}
+
+.muestrario{display:flex;gap:3px;height:clamp(460px,66svh,680px);--abierta:min(calc(clamp(460px,66svh,680px)*.62*1.67),46vw)}
+.muestrario li{flex:1 1 0;min-width:0;transition:flex-basis .55s var(--curva),flex-grow .55s var(--curva)}
+.muestrario a{position:relative;display:grid;grid-template-rows:62% 1fr;height:100%;overflow:hidden;background:var(--c);color:var(--l);text-decoration:none}
+.muestrario img{position:absolute;left:50%;top:0;height:62%;width:auto;max-width:none;aspect-ratio:960/573;object-fit:cover;transform:translateX(calc(-1*var(--x)));transition:transform .55s var(--curva)}
+.m-pie{grid-row:2;position:relative;display:block}
+.m-pie b{position:absolute;left:50%;top:20px;writing-mode:vertical-rl;translate:-50% 0;font-weight:600;font-size:clamp(1rem,.7rem + .55vw,1.3rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.m-dice{position:absolute;left:24px;bottom:24px;width:calc(var(--abierta) - 48px);max-width:30em;line-height:1.45;opacity:0;transition:opacity .2s}
+.m-dice i{display:block;font-style:normal;font-weight:600}
+.muestrario a:focus-visible{outline-offset:-6px;outline-color:var(--l)}
+
+@media (min-width:861px){
+  /* abierta: la que se señala o tiene el foco; si no hay ninguna, la primera */
+  .muestrario li:hover,.muestrario:not(:hover) li:focus-within,.muestrario:not(:hover):not(:focus-within) li:first-child{flex:0 0 var(--abierta)}
+  .muestrario li:hover img,.muestrario:not(:hover) li:focus-within img,.muestrario:not(:hover):not(:focus-within) li:first-child img{transform:translateX(-50%)}
+  .muestrario li:hover .m-dice,.muestrario:not(:hover) li:focus-within .m-dice,.muestrario:not(:hover):not(:focus-within) li:first-child .m-dice{opacity:1;transition:opacity .35s .22s}
+  .muestrario li:hover b,.muestrario:not(:hover) li:focus-within b,.muestrario:not(:hover):not(:focus-within) li:first-child b{left:24px;top:22px;translate:0;writing-mode:horizontal-tb;font-size:clamp(1.6rem,1rem + 1.5vw,2.4rem);letter-spacing:-.025em}
+}
+@media (max-width:860px){
+  .galeria-dice{grid-template-columns:minmax(0,1fr)}
+  .muestrario{display:grid;height:auto}
+  .muestrario a{grid-template:none;grid-template-columns:42% 1fr;min-height:132px;height:auto}
+  .muestrario img{left:0;height:100%;width:42%;transform:none;aspect-ratio:auto;object-position:var(--x) 50%}
+  .m-pie{grid-area:1/2;padding:18px 18px 20px}
+  .m-pie b,.m-dice{position:static;writing-mode:horizontal-tb;translate:0;width:auto;opacity:1;display:block;white-space:normal}
+  .m-pie b{font-size:1.35rem;letter-spacing:-.02em;margin-bottom:6px}
+  .m-dice{font-size:.94rem;line-height:1.4}
+  .m-dice i{display:none}
+}
+
+.galeria-pie{padding-block:clamp(40px,8vh,80px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:center}
+.galeria-pie>p:first-child{font-size:clamp(1.2rem,1rem + .8vw,1.6rem);line-height:1.3;letter-spacing:-.01em;max-width:24em}
+.galeria-pie a{text-underline-offset:4px}
+.galeria-pie .btn{background:var(--tinta);color:#fff;text-decoration:none}
+.galeria-pie nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--linea);padding-top:16px;font-size:.94rem}
+.galeria-pie nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:700px){.galeria-pie{grid-template-columns:minmax(0,1fr)}.galeria-pie .btn{width:100%}}
+.legal .btn,.error-404 .btn{background:var(--tinta);color:#fff;text-decoration:none}
+.error-404{padding-top:14vh}.cifra-404{font:600 clamp(96px,22vw,180px)/1 var(--f-tit);letter-spacing:-.05em;margin:0}

@@ -12,7 +12,7 @@ export default (h) => {
     principal: `
 <section class="barra" id="barra" aria-label="Tu cuota">
   <div class="nave">
-    <div class="lienzo" id="hierro"></div>
+    <div class="lienzo" id="hierro">${h.reserva('hierro', true)}</div>
     <div class="paso portada activa">
       <h1>Nadie empieza con cien kilos</h1>
       <div class="portada-pie"><p>Gimnasio en Cuenca, en la calle del Olmo: 800&nbsp;m² de sala y siete tipos de clase. La visita de prueba es gratis.</p>

@@ -5,7 +5,7 @@ export default {
   titulo: 'Talleres Motor Henares · Taller mecánico multimarca en Guadalajara con cita por WhatsApp',
   descripcion: 'Taller mecánico multimarca en el Polígono del Henares: revisión, aceite, pre-ITV, neumáticos, frenos, diagnosis y aire acondicionado. Presupuesto cerrado y cita por WhatsApp.',
   demoNota: 'el taller, el equipo, los precios y los datos',
-  tema: { marca: '#9a4a14', marca2: '#7b3b10', acento: '#FF8A3D' },
+  tema: { marca: '#b34100', marca2: '#16181a', acento: '#ff8a3d' },
   fuentes: { google: 'family=Archivo:wght@600;700;800&family=Barlow:wght@400;500;600', tit: 'Archivo,system-ui,sans-serif', txt: 'Barlow,system-ui,sans-serif' },
   menu: { servicios: 'Servicios y precios' },
   cta: { corto: 'Pedir cita', largo: 'Pedir cita por WhatsApp' },

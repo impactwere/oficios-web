@@ -4,7 +4,7 @@
   --fondo:#fffaf2;--tinta:var(--madera);--gris:#5c4a3e;--linea:#2b1d1430;--acento:var(--tomate);--sobre-acento:#fff;
   --f-tit:"Shantell Sans","Comic Sans MS",cursive;--f-txt:Nunito,system-ui,sans-serif;--menu-fondo:#fffaf2;--radio:14px;
 }
-body{font-size:18px;font-weight:500}
+body{font-size:17px;font-weight:500}
 h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
 h2{font-size:clamp(2.4rem,1.5rem + 3.5vw,5rem)}
 .pequenines .cab{position:absolute;left:0;right:0}
@@ -21,7 +21,7 @@ h2{font-size:clamp(2.4rem,1.5rem + 3.5vw,5rem)}
 .momento.activa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.1s}
 .momento h2,.portada h1{font-size:min(6.6vw,12.5svh,7rem)}
 .momento:not(.portada) h2{font-size:min(5.6vw,11.5svh,6.2rem)}
-.momento p{margin-top:24px;font-size:1.2rem;max-width:25em}
+.momento p{margin-top:24px;font-size:1.2rem;max-width:min(25em,34vw)}
 .portada .acciones{margin-top:28px}
 .nave[data-paso="4"]{color:#fff}
 .nave[data-paso="4"] .indice a{--foco:#fff}
@@ -60,7 +60,7 @@ h2{font-size:clamp(2.4rem,1.5rem + 3.5vw,5rem)}
 .paseo-foto img{width:100%;height:min(94svh,860px);object-fit:cover;object-position:50% 40%}
 .paseo::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#22140c00,#22140ce8 85%)}
 .paseo-texto{position:absolute;z-index:1;inset:auto 0 clamp(36px,8vh,80px)}
-.paseo-texto p{margin:18px 0 24px;max-width:32em;font-size:1.15rem}
+.paseo-texto p{margin:18px 0 24px;max-width:32em;font-size:17px}
 .paseo .btn{background:#fff;color:var(--madera)}
 
 .dudas{padding-block:clamp(88px,14vh,160px)}
@@ -75,12 +75,12 @@ h2{font-size:clamp(2.4rem,1.5rem + 3.5vw,5rem)}
   .nave{background:linear-gradient(#ffc7ae 56%,#fff0e4 0)}
   .momento{width:auto;right:var(--lado);top:auto;bottom:76px;min-height:min(31svh,250px)}
   .momento:not(.portada) h2,.portada h1{font-size:min(11vw,7svh,4.6rem)}
-  .momento p{margin-top:12px;font-size:1.08rem}
+  .momento p{margin-top:12px;font-size:17px;max-width:none}
   .portada{bottom:84px;min-height:0}
   .portada .acciones{margin-top:16px;gap:8px}
   .indice{right:var(--lado);bottom:12px;transition:opacity .2s}
   .indice ol{justify-content:space-between;gap:4px}
-  .indice a{font-size:15px}
+  .indice a{font-size:14px}
   .nave[data-paso="0"] .indice{opacity:0;visibility:hidden}
   h2{font-size:clamp(2rem,9.4vw,4rem)}
   .cuotas-rejilla,.aulas-rejilla,.dudas-rejilla{grid-template-columns:minmax(0,1fr)}

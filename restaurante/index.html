@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Casa Encina · Guadalajara">
 <meta property="og:description" content="Restaurante de cocina castellana en Guadalajara: asados, guisos y menú del día. Reserva mesa por WhatsApp a cualquier hora y consulta la carta.">
-<meta property="og:image" content="portada.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/restaurante/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/restaurante.css">
@@ -40,7 +40,7 @@
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel del restaurante</a>
     </nav>
-    <button type="button" class="btn cab-cita" data-chat>Reservar</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero reservar mesa">Reservar</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
     <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
@@ -49,7 +49,7 @@
 <main id="principal" tabindex="-1">
 
 <section class="portada" aria-labelledby="t1">
-  <div class="lienzo" id="mantel"></div>
+  <div class="lienzo" id="mantel"><picture><source media="(max-width: 760px)" srcset="reserva-mantel-m.webp"><img class="reserva" src="reserva-mantel.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
   <div class="en-el-plato">
     <h1 id="t1">La mesa está puesta</h1>
     <p>Cocina castellana en la plaza de la Fuente, en Guadalajara. Asados, guisos y menú del día.</p>
@@ -58,7 +58,7 @@
 </section>
 
 <section class="carta" id="carta" aria-labelledby="t2">
-  <div class="carta-mesa"><div class="lienzo" id="fuente"></div></div>
+  <div class="carta-mesa"><div class="lienzo" id="fuente"><picture><source media="(max-width: 760px)" srcset="reserva-fuente-m.webp"><img class="reserva" src="reserva-fuente.webp" alt="" loading="lazy" decoding="async"></picture></div></div>
   <div class="carta-lista">
     <h2 id="t2">La carta</h2>
     <h3>Entrantes</h3>
@@ -82,7 +82,7 @@
 </section>
 
 <section class="reservar" id="reservar" aria-labelledby="t4">
-  <div class="reservar-mesa"><div class="lienzo" id="mesa"></div></div>
+  <div class="reservar-mesa"><div class="lienzo" id="mesa"><picture><source media="(max-width: 760px)" srcset="reserva-mesa-m.webp"><img class="reserva" src="reserva-mesa.webp" alt="" loading="lazy" decoding="async"></picture></div></div>
   <form class="reservar-pide" id="reserva" data-horas='{"comida":{"dias":[0,2,3,4,5,6],"horas":["13:30","14:00","14:30","15:00"]},"cena":{"dias":[4,5,6],"horas":["20:30","21:00","21:30","22:00"]}}'>
     <h2 id="t4">¿Cuántos sois?</h2>
     <div class="cuantos"><button type="button" id="menos" aria-label="Uno menos">−</button><p aria-live="polite"><b id="cuantos">4</b> <span>personas</span></p><button type="button" id="mas" aria-label="Uno más">+</button></div>
@@ -116,7 +116,7 @@
   <div class="wrap">
 
     <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
-    <p class="pie-legal">Web de demostración: el restaurante, la carta, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Preparing_the_dinner_(Unsplash_qkcR-gjt3_g).jpg">Leon Christopher arvtd</a> (CC0). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
+    <p class="pie-legal">Web de demostración: el restaurante, la carta, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Preparing_the_dinner_(Unsplash_qkcR-gjt3_g).jpg">Leon Christopher arvtd</a> (CC0). Los platos de la carta son imágenes ilustrativas hechas con IA. Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 

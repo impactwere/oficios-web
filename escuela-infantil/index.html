@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Escuela Infantil Pequeñines · Guadalajara">
 <meta property="og:description" content="Escuela infantil en Guadalajara para peques de 16 semanas a 3 años: cocina propia, inglés cada día y cheque guardería. Pide tu visita por WhatsApp.">
-<meta property="og:image" content="portada.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/escuela-infantil/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/escuela.css">
@@ -40,7 +40,7 @@
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la escuela</a>
     </nav>
-    <button type="button" class="btn cab-cita" data-chat>Pedir visita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero visitar la escuela">Pedir visita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
     <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
@@ -50,7 +50,7 @@
 
 <section class="dia" id="dia" aria-label="Un día en la escuela">
   <div class="nave" data-paso="0">
-    <div class="lienzo" id="aula"></div>
+    <div class="lienzo" id="aula"><picture><source media="(max-width: 760px)" srcset="reserva-aula-m.webp"><img class="reserva" src="reserva-aula.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
     <div class="wrap fichas">
       <article class="momento activa portada">
         <h1>Aquí se viene a jugar</h1>

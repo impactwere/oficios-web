@@ -10,7 +10,7 @@ export default (h) => {
     principal: `
 <section class="melena" id="melena" aria-labelledby="t1">
   <p class="gigante" aria-hidden="true">MALVA</p>
-  <div class="lienzo" id="lienzoPelo"></div>
+  <div class="lienzo" id="lienzoPelo">${h.reserva('lienzoPelo', true)}</div>
   <div class="wrap melena-pie">
     <div class="melena-texto">
       <h1 id="t1">Peluquería en Guadalajara, con cita por WhatsApp</h1>

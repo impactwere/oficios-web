@@ -13,10 +13,10 @@ export default {
   demoNota: 'el gimnasio, las cuotas, el horario y los datos',
   loQueGuarda: 'tu alta o tu reserva', lasTuyas: 'tus reservas',
   icono: '<path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/>',
-  tema: { marca: '#1f7a4c', marca2: '#165a38', acento: '#F2B33D' },
+  tema: { marca: '#d4231c', marca2: '#16181a', acento: '#f2b705' },
   fuentes: { google: 'family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600', tit: 'Archivo,system-ui,sans-serif', txt: 'Figtree,system-ui,sans-serif' },
   menu: { servicios: 'Cuotas', cita: 'Clases por WhatsApp' },
-  cta: { corto: 'Apuntarme', largo: 'Apuntarme por WhatsApp' },
+  cta: { corto: 'Apuntarme', frase: 'Quiero darme de alta', largo: 'Apuntarme por WhatsApp' },
   chat: {
     saludo: 'Hola 👋 Soy el asistente de Atalaya Fitness. Pregunta precios, reserva una clase o pide una visita de prueba gratis.',
     sugerencias: ['¿Cuánto cuesta?', 'Quiero probar el gimnasio gratis', '¿Qué clases hay mañana?', 'Quiero reservar pilates', 'Quiero darme de alta'],
@@ -101,14 +101,9 @@ export default {
   // el código y el panel del bot de gimnasio nombran al cliente del que salen: en la demostración, al gimnasio inventado
   codigo: [
     ['`OFZ-${', '`ATL-${'], ['/OFZ-[0-9A-F]{5}/', '/ATL-[0-9A-F]{5}/'],
-    ['• Monday to Friday: 08:00–14:30 and 16:30–22:00\\n• Saturdays, Sundays and public holidays: 09:30–13:30\\n• Closed on 1 January', '• Monday to Friday: 07:30–22:00\\n• Saturdays: 09:00–14:00\\n• Sundays and public holidays: 09:00–13:00'],
-    ['(Mon–Fri 08:00–14:30 and 16:30–22:00; weekends and holidays 09:30–13:30)', '(Mon–Fri 07:30–22:00; Saturdays 09:00–14:00; Sundays and holidays 09:00–13:00)'],
     // el ahorro del anual va escrito en el código: 12 × 36,90 € + 15 € de matrícula − 330 € = 127,80 €
     ['ahorras 130,50 €', 'ahorras 127,80 €'],
     ['${x.clasesSemana} classes a week', "${x.ilimitadas ? 'unlimited classes' : `${x.clasesSemana} classes a week`}"],
-    // «prices» y «day pass» en inglés leen otrasTarifas.semana, que la ficha no tiene (también falla en el bot de OFZ): bono de una semana
-    ['from ${eur(Math.min(...Object.values(o.semana)))}', '${eur(o.bonoSemana)}'],
-    ["${Object.entries(o.semana).map(([k, v]) => `${k} ${eur(v)}`).join(' · ')}", '${eur(o.bonoSemana)}'],
     // descuento de pareja de OFZ escrito en el código; Atalaya no lo tiene
     ['\\n• 10 % off for one of two people who join together (family or partner), GYM plans only.', ''],
     // el Bizum de OFZ no está en la ficha inventada: en la demo se paga con el enlace de pago de prueba o en recepción

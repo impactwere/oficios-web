@@ -43,8 +43,8 @@ export default (h) => {
 <section class="ellos" id="equipo" aria-labelledby="t4">
   <div class="wrap ellos-rejilla">
     <h2 id="t4">Alberto mira los ojos.<br>Cristina, además, los oídos.</h2>
-    <figure>${h.foto('f25858517', 'Un joven apoya la frente en la lámpara de hendidura durante la revisión de la vista', { sizes: '(max-width: 899px) 90vw, 55vw' })}</figure>
-    <figure class="nina">${h.foto('f138655144', 'Una niña apoya la barbilla en el aparato mientras la optometrista le revisa la vista', { sizes: '(max-width: 899px) 60vw, 30vw' })}<figcaption>${esc(h.quien[0].texto)} ${pedir('Cita con Alberto', 'Quiero una revisión de la vista con Alberto', 'enlace')} o ${pedir('con Cristina', 'Quiero una revisión con Cristina', 'enlace')}</figcaption></figure>
+    <figure>${h.recorte('recorte-ojo', 'f25858517', 'Un ojo iluminado por la línea de luz de la lámpara de hendidura')}</figure>
+    <figure class="aparato">${h.foto('f160720954', 'El foróptero, el aparato con el que se prueban las lentes al graduar', { sizes: '(max-width: 899px) 60vw, 30vw' })}<figcaption>${esc(h.quien[0].texto)} ${pedir('Cita con Alberto', 'Quiero una revisión de la vista con Alberto', 'enlace')} o ${pedir('con Cristina', 'Quiero una revisión con Cristina', 'enlace')}</figcaption></figure>
   </div>
 </section>
 

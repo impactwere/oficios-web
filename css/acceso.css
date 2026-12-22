@@ -7,7 +7,7 @@
 @keyframes accEntra{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.acceso-caja{animation:none}.acceso{transition:none}}
 .acceso-marca{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--p-marca,#2f6f8f)}
-.acceso-marca svg{width:30px;height:30px;fill:currentColor}
+.acceso-marca img{width:30px;height:30px}
 .acceso h1{margin:18px 0 6px;font:700 26px/1.15 Fira,system-ui,sans-serif}
 .acceso p{margin:0 0 18px;color:#5b6570}
 .acceso fieldset{border:0;padding:0;margin:0 0 20px}

@@ -40,8 +40,8 @@ function aplicarIdentidad(i = {}) {
   const h = JSON.stringify(i); if (h === identidadPuesta) return; identidadPuesta = h;
   const r = document.documentElement.style;
   if (/^#[0-9a-f]{6}$/i.test(i.colorFondo || '')) r.setProperty('--negro', i.colorFondo);
-  if (/^#[0-9a-f]{6}$/i.test(i.colorPrincipal || '')) { r.setProperty('--morado', i.colorPrincipal); r.setProperty('--morado-suave', `${i.colorPrincipal}2e`); }
-  if (/^#[0-9a-f]{6}$/i.test(i.colorAcento || '')) r.setProperty('--verde', i.colorAcento);
+  if (/^#[0-9a-f]{6}$/i.test(i.colorPrincipal || '')) { r.setProperty('--morado', '#d4231c'); r.setProperty('--morado-suave', `${i.colorPrincipal}2e`); }
+  if (/^#[0-9a-f]{6}$/i.test(i.colorAcento || '')) r.setProperty('--verde', '#f2b705');
 }
 
 async function api(ruta, cuerpo) {

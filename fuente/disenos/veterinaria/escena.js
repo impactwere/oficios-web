@@ -16,7 +16,7 @@ function fieltro() {
 
 function prado() {
   const caja = $('#prado'), sec = $('.prado'); if (!caja) return; const bichos = []; const R = 0.3, G = 14;
-  const P = new Vector3(-3.2, 3.2, 2.2), V = new Vector3(2.4, 0, 0.6), meta = new Vector3(1.2, 0, 2.6); let sigue = 0, giraX = new Quaternion(), eje = new Vector3(), w = new Vector3(), centro = 0;
+  const P = new Vector3(-3.2, 3.2, 2.2), V = new Vector3(2.4, 0, 0.6), meta = new Vector3(1.2, 0, 2.6); let sigue = 0, giraX = new Quaternion(), eje = new Vector3(), w = new Vector3(), centro = 0, tope = -6.5; // tope: en pantallas anchas la pelota no pasa por delante del texto
   const pelota = new Mesh(new SphereGeometry(R, 48, 32), new MeshPhysicalMaterial({ map: fieltro(), roughness: 1, sheen: 1, sheenRoughness: 0.4, sheenColor: '#f4ff9a' })); pelota.castShadow = true;
   function mira(b, dt, t, rapidez) {
     b.cabeza.getWorldPosition(w); const dx = P.x - w.x, dy = P.y - w.y, dz = P.z - w.z + 0.4; const gy = limita(Math.atan2(dx, dz) - b.grupo.rotation.y, -1.05, 1.05), gx = limita(-Math.atan2(dy, Math.hypot(dx, dz)), -0.6, 0.62);
@@ -26,13 +26,13 @@ function prado() {
   }
   const T = escenario(caja, {
     campo: 27, camara: [0, 4.9, 12.6], mira: [0, 1.15, 0], tono: 'neutro', luz: LUZ, sol: SOL, sombraSuelo: { fuerza: 0.4, color: '#0b2a14' },
-    alMedida: (an, al, E) => { const ancho = an / al > 1.05; centro = ancho ? limita(2.25 * (an / al / 1.68), 1.5, 2.9) : 0; const lejos = ancho ? limita(1.68 / (an / al), 0.95, 1.25) : 1; E.cam.position.set(0, ancho ? 4.9 * lejos : 6.6, ancho ? 12.6 * lejos : 18.6); E.cam.lookAt(0, ancho ? 1.15 : 3.1, 0); colocar(ancho); },
+    alMedida: (an, al, E) => { const ancho = an / al > 1.05; centro = ancho ? limita(2.25 * (an / al / 1.68), 1.5, 2.9) : 0; const lejos = ancho ? limita(1.68 / (an / al), 0.95, 1.25) : 1; E.cam.position.set(0, ancho ? 4.9 * lejos : 6.6, ancho ? 12.6 * lejos : 18.6); E.cam.lookAt(0, ancho ? 1.15 : 3.1, 0); tope = ancho ? centro - 2.9 : -6.5; colocar(ancho); },
     alPintar: (dt, t) => {
       // la pelota: bota, rueda, y si el ratón pasea por la hierba, le sigue
       if (P.y <= R + 0.01 && sigue > 0) { V.x += ((meta.x - P.x) * 9 - V.x * 3.2) * dt; V.z += ((meta.z - P.z) * 9 - V.z * 3.2) * dt; }
       V.y -= G * dt; P.addScaledVector(V, dt); if (P.y < R) { P.y = R; if (V.y < -1.2) { V.y *= -0.58; for (const b of bichos) if (Math.hypot(P.x - b.grupo.position.x, P.z - b.grupo.position.z) < 1.9 && b.salto <= 0 && !quieto) b.salto = 1; } else V.y = 0; const f = Math.exp(-dt * (sigue > 0 ? 0.2 : 1.1)); V.x *= f; V.z *= f; }
       for (const b of bichos) { const x = P.x - b.grupo.position.x, z = P.z - b.grupo.position.z, d = Math.hypot(x, z), r = b.radio + R; if (d < r && P.y < 1.6) { P.x += (x / d) * (r - d); P.z += (z / d) * (r - d); const vn = (V.x * x + V.z * z) / d; if (vn < 0) { V.x -= (1.5 * vn * x) / d; V.z -= (1.5 * vn * z) / d; } } }
-      P.x = limita(P.x, -6.5, 6.5); P.z = limita(P.z, -3, 4.4); const vh = Math.hypot(V.x, V.z); if (vh > 0.02) { eje.set(V.z / vh, 0, -V.x / vh); giraX.setFromAxisAngle(eje, (vh * dt) / R); pelota.quaternion.premultiply(giraX); } pelota.position.copy(P);
+      if (P.x < tope) { P.x = tope; V.x = Math.abs(V.x) * 0.5; } P.x = limita(P.x, -6.5, 6.5); P.z = limita(P.z, -3, 4.4); const vh = Math.hypot(V.x, V.z); if (vh > 0.02) { eje.set(V.z / vh, 0, -V.x / vh); giraX.setFromAxisAngle(eje, (vh * dt) / R); pelota.quaternion.premultiply(giraX); } pelota.position.copy(P);
       const [d, g, c] = bichos; mira(d, dt, t, 7); mira(g, dt, t, 3.2); mira(c, dt, t, 10);
       const alegria = 0.35 + limita(vh * 0.4 + Math.abs(V.y) * 0.2, 0, 1); d.cola.rotation.z = Math.sin(t * (6 + alegria * 12)) * 0.5 * alegria * (quieto ? 0 : 1); d.orejas.forEach((o, i) => { const s = i ? 1 : -1; o.rotation.z = mezcla(o.rotation.z, limita(-d.vy * 0.1, -0.4, 0.4) + s * d.salto * 0.9, 0.25); o.rotation.x = -d.cabeza.rotation.x * 0.7; });
       g.cola.rotation.y = Math.sin(t * 1.7) * 0.28 + Math.max(0, Math.sin(t * 0.6)) * Math.sin(t * 11) * 0.12; g.orejas[0].rotation.z = Math.max(0, Math.sin(t * 0.9 - 1) - 0.8) * 1.2; c.nariz.position.y = 0.13 + Math.sin(t * 17) * 0.006 * (Math.sin(t * 0.8) > -0.2 ? 1 : 0); c.orejas[0].rotation.z = 0.1 + Math.sin(t * 0.7) * 0.05; c.orejas[1].rotation.z = -0.12 - 0.3 * Math.max(0, Math.sin(t * 0.45)); c.orejas.forEach((o) => { o.rotation.x = -0.1 - c.vy * 0.03; });
@@ -41,7 +41,7 @@ function prado() {
   if (!T) return;
   function colocar(ancho) { if (!bichos.length) return; const [d, g, c] = bichos; if (ancho) { d.grupo.position.set(centro - 0.1, 0, -0.3); g.grupo.position.set(centro - 2.15, 0, 0.35); c.grupo.position.set(centro + 1.8, 0, 0.5); } else { d.grupo.position.set(0.1, 0, -0.6); g.grupo.position.set(-1.65, 0, 0.5); c.grupo.position.set(1.6, 0, 0.8); } }
   const hacer = [[perro, 0.95, 0, 0], [gato, 0.72, 1.3, 0.25], [conejo, 0.75, 2.6, -0.3]]; for (const [f, radio, fase, giro] of hacer) { const b = f(); b.radio = radio; b.fase = fase; b.grupo.rotation.y = giro; T.escena.add(b.grupo); bichos.push(b); } bichos[0].ladea = 0.07;
-  T.escena.add(pelota); colocar(T.ancho / T.alto > 1.05); if (quieto) { P.set(centro - 0.9, R, 2.3); V.set(0, 0, 0); } T.pinta();
+  T.escena.add(pelota); colocar(T.ancho / T.alto > 1.05); if (quieto) { P.set(centro - 0.9, R, 2.3); V.set(0, 0, 0); } else if (tope > -6) { P.set(centro + 3.4, 4.4, 2.5); V.set(-2.3, 0, 0.3); } T.pinta();
   const rayo = new Raycaster(), suelo = new Plane(new Vector3(0, 1, 0), 0), dd = new Vector2(); const donde = (e) => { const r = caja.getBoundingClientRect(); dd.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2); rayo.setFromCamera(dd, T.cam); const p = rayo.ray.intersectPlane(suelo, new Vector3()); if (p) { p.x = limita(p.x, -6.5, 6.5); p.z = limita(p.z, -3, 4.2); } return p; };
   sec.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const p = donde(e); if (p) { meta.copy(p); sigue = 1; } }, { passive: true }); sec.addEventListener('pointerleave', () => { sigue = 0; });
   sec.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; const p = donde(e); if (!p) return; if (quieto) { P.set(p.x, R, p.z); T.pinta(); return; } const d = Math.hypot(p.x - P.x, p.z - P.z), tv = 0.75 + d * 0.09; meta.copy(p); V.set((p.x - P.x) / tv, (G * tv) / 2, (p.z - P.z) / tv); });

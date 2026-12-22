@@ -11,7 +11,7 @@ function frase() {
   // mide cada línea a 100 % de ancho y calcula cuerpo y anchura para que llene la caja
   function monta() {
     const { l } = FRASES[lengua]; dicho.lang = lengua; dicho.setAttribute('aria-label', l.join(' ')); dicho.textContent = ''; letras = [];
-    for (const t of l) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); const fila = []; for (const ch of t) { const i = document.createElement('i'); i.textContent = ch === ' ' ? '\u00a0' : ch; s.append(i); fila.push({ i, w: 100 }); } dicho.append(s); letras.push({ s, fila, base: 100 }); }
+    for (const t of l) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); const fila = []; for (const ch of t) { const i = document.createElement('i'); i.textContent = ch === ' ' ? '\u00a0' : ch; if (ch === ' ') i.style.paddingRight = '.09em'; s.append(i); fila.push({ i, w: 100 }); } dicho.append(s); letras.push({ s, fila, base: 100 }); }
     // un bloque justificado, como un cartel: con una anchura de letra común, cada línea tiene el cuerpo que la hace llenar la
     // caja; se busca la anchura con la que las cuatro líneas suman justo el alto
     const alto = dicho.clientHeight, REN = 0.82; dicho.style.fontSize = '100px'; const anchos = (w) => { dicho.style.fontStretch = `${w}%`; return letras.map((L) => L.s.offsetWidth); }; const suma = (w) => anchos(w).reduce((s, x) => s + (W / x) * 100 * REN, 0);

@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Peluquería Malva · Guadalajara">
 <meta property="og:description" content="Peluquería unisex en Guadalajara: cortes, color, mechas, keratina, barbería y recogidos. Pide cita por WhatsApp con Ana, Bea o Rubén y te damos los huecos libres al momento.">
-<meta property="og:image" content="portada.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/peluqueria/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/pelu.css">
@@ -39,7 +39,7 @@
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la peluquería</a>
     </nav>
-    <button type="button" class="btn cab-cita" data-chat>Pedir cita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero pedir cita">Pedir cita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
     <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
@@ -49,7 +49,7 @@
 
 <section class="melena" id="melena" aria-labelledby="t1">
   <p class="gigante" aria-hidden="true">MALVA</p>
-  <div class="lienzo" id="lienzoPelo"></div>
+  <div class="lienzo" id="lienzoPelo"><picture><source media="(max-width: 760px)" srcset="reserva-lienzoPelo-m.webp"><img class="reserva" src="reserva-lienzoPelo.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap melena-pie">
     <div class="melena-texto">
       <h1 id="t1">Peluquería en Guadalajara, con cita por WhatsApp</h1>
@@ -128,7 +128,7 @@
   <div class="wrap calle-datos">
     <h2 id="t6">Calle del Carmen</h2>
     <table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De martes a viernes</th><td>9:30 a 14:00 y 16:30 a 20:00</td></tr><tr><th scope="row">Sábados</th><td>9:00 a 14:00</td></tr><tr><th scope="row">Domingos y lunes</th><td>Cerrado</td></tr></tbody></table>
-    <div class="acciones"><button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Carmen+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Carmen+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div>
   </div>
 </section>
 </main>

@@ -7,7 +7,7 @@ export default (h) => {
     cabecera: h.cabecera({ marca: '<span>Huellas</span>', enlaces: [['servicios', 'Servicios y precios'], ['etapas', 'Por edad'], ['equipo', 'Equipo'], ['visita', 'Cómo llegar']] }),
     principal: `
 <section class="prado" aria-labelledby="t1">
-  <div class="lienzo" id="prado"></div>
+  <div class="lienzo" id="prado">${h.reserva('prado', true)}</div>
   <div class="wrap prado-texto">
     <h1 id="t1">Alguien tiene que pedirles la cita</h1>
     <p>Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños. Escribe qué le pasa y te damos las horas libres.</p>
@@ -33,7 +33,7 @@ export default (h) => {
 </section>
 
 <section class="etapas" id="etapas" aria-labelledby="t3">
-  <div class="lienzo" id="abuelo"></div>
+  <div class="lienzo" id="abuelo">${h.reserva('abuelo')}</div>
   <div class="wrap etapas-texto">
     <h2 id="t3">Lo que necesita según cumple años</h2>
     <label for="edad">Tu perro tiene <output id="edadDice" for="edad">2 meses</output></label>
@@ -45,10 +45,10 @@ export default (h) => {
 
 <section class="equipo" id="equipo" aria-labelledby="t4">
   <div class="wrap">
-    <h2 id="t4">Paula, Sergio y Rocío</h2>
+    <h2 id="t4">Sergio, Paula y Rocío</h2>
     <ul class="ellos">
-      <li class="e1">${h.foto('f41688981', 'Una veterinaria sujeta con cuidado a un gatito negro en la consulta', { sizes: '(max-width: 899px) 90vw, 44vw' })}<p><b>Paula</b> ve gatos, conejos, hurones y aves pequeñas. Y pone todas las vacunas.</p></li>
-      <li class="e2">${h.foto('f51698583', 'Dos veterinarias auscultan a un bulldog en la mesa de la consulta', { sizes: '(max-width: 899px) 90vw, 30vw' })}<p><b>Sergio</b> pasa consulta, revisa a los mayores y opera.</p></li>
+      <li class="e1">${h.foto('f112242866', 'Un perro blanco y peludo en la consulta, con el fonendo al lado', { sizes: '(max-width: 899px) 90vw, 44vw' })}<p><b>Sergio</b> pasa consulta, revisa a los mayores y opera.</p></li>
+      <li class="e2">${h.recorte('recorte-gato', 'f41688981', 'Un gatito negro, sujeto con cuidado por unas manos con guantes')}<p><b>Paula</b> ve gatos, conejos, hurones y aves pequeñas. Y pone todas las vacunas.</p></li>
       <li class="e3">${h.foto('f199649588', 'Un yorkshire recién peinado sobre la mesa de la peluquería', { sizes: '(max-width: 899px) 90vw, 30vw' })}<p><b>Rocío</b> baña, corta y lima. Hora y media, sin prisas.</p></li>
     </ul>
   </div>

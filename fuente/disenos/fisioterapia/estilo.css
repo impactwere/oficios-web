@@ -32,10 +32,10 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 .portada{justify-content:flex-end;padding-bottom:clamp(40px,9svh,96px)}
 .portada h1{font-size:clamp(4rem,1.6rem + 8.6vw,10.5rem);line-height:.86;max-width:4.4em;font-weight:800}
 .abre{margin-right:.06em}
-.portada p{max-width:25em;margin:28px 0;font-size:1.15rem}
+.portada p{max-width:25em;margin:28px 0;font-size:17px}
 .zona-caja{width:min(27rem,40vw)}
 .zona h2{font-size:clamp(3rem,1.4rem + 4.8vw,6.2rem);white-space:nowrap}
-.zona p{margin-top:28px;font-size:1.18rem}
+.zona p{margin-top:28px;font-size:1.2rem}
 .zona .dato{margin:20px 0 26px;font-variant-numeric:tabular-nums}
 .zona .dato b{display:block;font-weight:600}
 .fin .zona-caja{width:min(34rem,46vw);padding-block:96px}
@@ -46,7 +46,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 
 /* 2 · el equipo: tres tiras que cruzan la página */
 .equipo{padding-block:clamp(88px,14vh,160px);overflow:hidden}
-.bajada{margin-top:18px;font-size:1.18rem;color:var(--gris)}
+.bajada{margin-top:18px;font-size:1.2rem;color:var(--gris)}
 .tiras{margin-top:56px;display:grid;gap:20px}
 .tira{margin-left:-24px;clip-path:inset(-5% 100% -5% 0);border-radius:18px}
 .tira.puesta{clip-path:inset(-5% -2% -10% 0);transition:clip-path 1s var(--curva)}
@@ -54,7 +54,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 .t2.puesta{transition-delay:.12s}.t3.puesta{transition-delay:.24s}
 .tira button{width:100%;display:grid;grid-template-columns:minmax(16rem,1fr) 1.2fr;gap:24px;align-items:center;padding:clamp(18px,3vh,32px) clamp(24px,5vw,72px) clamp(18px,3vh,32px) calc(var(--lado) + 24px)}
 .tira b{font:800 clamp(3.4rem,1.4rem + 6.6vw,8rem)/.9 var(--f-tit);letter-spacing:-.05em}
-.tira span{font-size:1.15rem;max-width:26em}
+.tira span{font-size:17px;max-width:26em}
 .tira button:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
 .tira :focus-visible{outline-color:#fff;outline-offset:-8px}
 
@@ -63,7 +63,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 .carrera>picture,.carrera>img,.carrera>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .carrera::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0c141800,#0c1418e6)}
 .carrera-texto{position:relative;z-index:1;padding-block:48px clamp(48px,8vh,88px)}
-.carrera p{max-width:30em;margin:24px 0;font-size:1.18rem}
+.carrera p{max-width:30em;margin:24px 0;font-size:1.2rem}
 .carrera .btn{background:#fff;color:var(--negra)}
 
 /* 4 y 5 */
@@ -79,15 +79,15 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 @media (max-width:960px){
   .portada{padding-bottom:16px;min-height:calc(100svh - 61px)}
   .portada h1{font-size:clamp(3rem,15vw,5rem);max-width:none;line-height:.9}
-  .portada p{margin:10px 0 14px;font-size:1.05rem}
+  .portada p{margin:10px 0 14px;font-size:17px}
   .p-pierna{display:none}
   .portada::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#2aa5df00,var(--azul) 46%);z-index:-1}
   .portada{isolation:isolate}
-  .punto{font-size:15px;padding:0 11px}
+  .punto{font-size:14px;padding:0 11px}
   .zona{justify-content:flex-end;padding-bottom:20px}
   .zona-caja,.fin .zona-caja{width:100%;background:var(--escayola);border-radius:16px;padding:0 20px 20px}
   .zona h2{font-size:clamp(2.4rem,11vw,3.6rem);margin-top:-.6em;white-space:normal}
-  .zona p{margin-top:16px;font-size:1.06rem}
+  .zona p{margin-top:16px;font-size:17px}
   .zona .dato{margin:12px 0 16px}
   .zona .btn{width:100%}
   .fin{padding-top:46svh}

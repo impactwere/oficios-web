@@ -48,7 +48,7 @@ export default (h) => {
 </section>
 
 <section class="aula" aria-labelledby="t4">
-  <div class="aula-foto">${h.foto('f164182618', 'La profesora habla con un grupo de alumnos adultos sentados en círculo', { sizes: '100vw' })}</div>
+  <div class="aula-foto">${h.foto('f112410861', 'El profesor, de espaldas, escribe en la pizarra antes de la clase de inglés', { sizes: '100vw' })}</div>
   <div class="wrap aula-texto">
     <h2 id="t4">En un grupo de ocho no hay última fila</h2>
     <p>Te toca hablar en todas las clases. Y si te preparas un título, David lleva Cambridge, Aptis y la Escuela Oficial de Idiomas.</p>

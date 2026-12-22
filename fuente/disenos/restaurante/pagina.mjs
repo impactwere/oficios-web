@@ -19,7 +19,7 @@ export default (h) => {
     cabecera: h.cabecera({ marca: '<span>Casa Encina</span>', enlaces: [['carta', 'Carta'], ['menu-del-dia', 'Menú del día'], ['reservar', 'Reservar'], ['preguntas', 'Preguntas'], ['visita', 'Cómo llegar']] }),
     principal: `
 <section class="portada" aria-labelledby="t1">
-  <div class="lienzo" id="mantel"></div>
+  <div class="lienzo" id="mantel">${h.reserva('mantel', true)}</div>
   <div class="en-el-plato">
     <h1 id="t1">La mesa está puesta</h1>
     <p>Cocina castellana en la plaza de la Fuente, en Guadalajara. Asados, guisos y menú del día.</p>
@@ -28,7 +28,7 @@ export default (h) => {
 </section>
 
 <section class="carta" id="carta" aria-labelledby="t2">
-  <div class="carta-mesa"><div class="lienzo" id="fuente"></div></div>
+  <div class="carta-mesa"><div class="lienzo" id="fuente">${h.reserva('fuente')}</div></div>
   <div class="carta-lista">
     <h2 id="t2">La carta</h2>
     ${n.carta.map((s) => `<h3>${esc(s.seccion)}</h3>
@@ -48,7 +48,7 @@ export default (h) => {
 </section>
 
 <section class="reservar" id="reservar" aria-labelledby="t4">
-  <div class="reservar-mesa"><div class="lienzo" id="mesa"></div></div>
+  <div class="reservar-mesa"><div class="lienzo" id="mesa">${h.reserva('mesa')}</div></div>
   <form class="reservar-pide" id="reserva" data-horas='${JSON.stringify(horas)}'>
     <h2 id="t4">¿Cuántos sois?</h2>
     <div class="cuantos"><button type="button" id="menos" aria-label="Uno menos">−</button><p aria-live="polite"><b id="cuantos">4</b> <span>personas</span></p><button type="button" id="mas" aria-label="Uno más">+</button></div>

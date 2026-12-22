@@ -5,7 +5,7 @@ export default {
   titulo: 'Peluquería Malva · Peluquería unisex en Guadalajara con cita por WhatsApp',
   descripcion: 'Peluquería unisex en Guadalajara: cortes, color, mechas, keratina, barbería y recogidos. Pide cita por WhatsApp con Ana, Bea o Rubén y te damos los huecos libres al momento.',
   demoNota: 'la peluquería, el equipo, los precios y los datos',
-  tema: { marca: '#8c3b5c', marca2: '#6e2e48', acento: '#f2a7c3' },
+  tema: { marca: '#5c1a3f', marca2: '#3a0d26', acento: '#e3b0cb' },
   icono: '<path d="M6.5 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.6 8.1 20.5 18M8.6 15.9 20.5 6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>',
   fuentes: { google: 'family=Young+Serif&family=Figtree:wght@400;500;600;700', tit: '"Young Serif",Georgia,serif', txt: 'Figtree,system-ui,sans-serif' },
   menu: { servicios: 'Servicios y precios' },

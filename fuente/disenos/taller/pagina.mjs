@@ -19,7 +19,7 @@ export default (h) => {
 <section class="obra" id="obra" aria-label="Servicios y precios">
   <div class="nave">
     <p class="cifra" id="cifra" aria-hidden="true"></p>
-    <div class="lienzo" id="motor"></div>
+    <div class="lienzo" id="motor">${h.reserva('motor', true)}</div>
     <div class="wrap fichas">
       <article class="trabajo activa portada">
         <h1>El precio, antes que la llave</h1>

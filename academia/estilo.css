@@ -18,7 +18,7 @@ body:has(.frase[data-idioma="de"]) .cab{color:var(--tinta0)}
 .alcazar .cab .btn{background:var(--tinta0);color:#fff}
 .alcazar .menu.abierto{color:var(--tinta0)}
 .abre{position:absolute;right:-1vw;bottom:-.42em;font:900 min(74vw,86svh)/1 var(--f-tit);font-stretch:62%;color:#0000001f;pointer-events:none;user-select:none}
-.frase-caja{position:relative;height:100%;display:flex;flex-direction:column;padding-top:88px;padding-bottom:36px;gap:20px}
+.frase-caja{position:relative;height:100%;display:flex;flex-direction:column;padding-top:88px;padding-bottom:36px;gap:clamp(24px,5svh,48px)}
 .dicho{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;font-family:var(--f-tit);font-weight:900;letter-spacing:-.035em;text-transform:none;font-size:15vw;line-height:.8;cursor:default}
 .dicho span{display:block;white-space:nowrap;width:max-content;max-width:none}
 .dicho i{font-style:normal;display:inline-block}
@@ -35,7 +35,7 @@ body:has(.frase[data-idioma="de"]) .cab{color:var(--tinta0)}
 /* 2 · el nivel */
 .nivel{padding-block:clamp(88px,14vh,160px)}
 .nivel-rejilla,.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:start}
-.bajada{margin-top:24px;font-size:1.18rem;max-width:30em;color:var(--gris)}
+.bajada{margin-top:24px;font-size:1.2rem;max-width:30em;color:var(--gris)}
 .test{min-height:29rem;display:flex;flex-direction:column}
 .escalera{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;height:150px}
 .escalera li{border-top:7px solid #17130f26;padding-top:8px;font-weight:700;color:#6d655b;transition:border-color .3s,color .3s}
@@ -62,14 +62,14 @@ body:has(.frase[data-idioma="de"]) .cab{color:var(--tinta0)}
 .clases b{font-size:1.7rem;font-weight:800;font-stretch:76%;letter-spacing:-.02em;line-height:1.05;transition:font-stretch .35s var(--curva)}
 .clases li button:hover b,.clases li button:focus-visible b{font-stretch:108%}
 .clases .t{text-align:right}.clases .p{text-align:right;font-weight:800;font-size:1.5rem;font-stretch:80%;font-variant-numeric:tabular-nums}
-.clases-pie{margin-top:28px;font-size:1.15rem}
+.clases-pie{margin-top:28px;font-size:17px}
 .enlace{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 
 /* 4 · el aula */
 .aula{background:var(--tinta0);color:#fff;--foco:#fff}
-.aula-foto img{width:100%;height:min(74svh,720px);object-fit:cover;object-position:50% 40%}
+.aula-foto img{width:100%;height:min(74svh,720px);object-fit:cover;object-position:50% 62%}
 .aula-texto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(40px,7vw,120px);align-items:end;padding-block:clamp(48px,8vh,88px)}
-.aula p{font-size:1.18rem}
+.aula p{font-size:1.2rem}
 
 /* 5 · ellos: cada uno en el color de su idioma */
 .ellos ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}

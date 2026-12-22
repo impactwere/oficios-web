@@ -16,11 +16,11 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
 .trazo canvas{width:100%;height:100%}
 .linea-texto{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:3svh 5svh;pointer-events:none}
 .linea-texto a,.linea-texto button{pointer-events:auto}
-.linea h1{font-size:clamp(3.4rem,min(1.4rem + 7.6vw,15.4svh),10rem);line-height:.98;display:flex;flex-direction:column;align-items:flex-start}
+.linea h1{font-size:clamp(3.4rem,min(1.4rem + 7.6vw,14svh),10rem);line-height:.98;display:flex;flex-direction:column;align-items:flex-start}
 .linea h1 a{text-decoration:none;color:#8a8a8a;transition:color .25s;letter-spacing:-.06em}
 .linea h1 a.mira,.linea h1 a:hover,.linea h1 a:focus-visible{color:var(--negro)}
 .linea-pie{max-width:30rem}
-.linea-pie p{font-size:1.18rem;margin-bottom:22px}
+.linea-pie p{font-size:1.2rem;margin-bottom:22px}
 
 /* 2 · las consultas */
 .consulta{border-top:1px solid var(--negro);scroll-margin-top:0}
@@ -30,7 +30,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
 .signo.dibuja path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.5,0,.2,1)}
 .consulta-quien{grid-column:4/8}
 .consulta h3{font-size:clamp(2.1rem,1.4rem + 2vw,3.4rem)}
-.consulta-quien p{margin-top:16px;font-size:1.14rem;max-width:22em;color:var(--gris)}
+.consulta-quien p{margin-top:16px;font-size:17px;max-width:22em;color:var(--gris)}
 .consulta ul{grid-column:8/13}
 .consulta li+li{border-top:1px solid var(--linea)}
 .consulta li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;min-height:88px}
@@ -44,7 +44,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
 /* 3 · la primera vez */
 .primera{background:var(--bermellon);color:#fff;padding-block:clamp(72px,12vh,136px);--foco:#fff;overflow:hidden}
 .primera h2{grid-column:1/8;font-size:clamp(3rem,1.6rem + 5.4vw,7rem);letter-spacing:-.055em}
-.primera p{grid-column:9/13;font-size:1.24rem;font-weight:500;line-height:1.42;align-self:end}
+.primera p{grid-column:9/13;font-size:1.2rem;font-weight:500;line-height:1.42;align-self:end}
 .primera-foto{grid-column:1/9;margin-left:calc(-1*max(var(--lado),(100vw - 1360px)/2));margin-top:40px}
 .primera-foto2{grid-column:9/13;align-self:end}
 .primera img{width:100%;height:100%;object-fit:cover}

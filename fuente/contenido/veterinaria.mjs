@@ -5,7 +5,7 @@ export default {
   titulo: 'Clínica Veterinaria Huellas · Veterinario en Guadalajara con cita por WhatsApp',
   descripcion: 'Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños: consultas, vacunas, desparasitación, microchip, revisión geriátrica y peluquería canina. Pide cita por WhatsApp.',
   demoNota: 'la clínica, el equipo, los precios y los datos',
-  tema: { marca: '#8a6223', marca2: '#6e4e1c', acento: '#E5B567' },
+  tema: { marca: '#2a6f39', marca2: '#0f3a1d', acento: '#dcf046' },
   fuentes: { google: 'family=Bitter:wght@500;600;700&family=Nunito+Sans:wght@400;600;700', tit: 'Bitter,Georgia,serif', txt: '"Nunito Sans",system-ui,sans-serif' },
   menu: { servicios: 'Servicios y precios' },
   cta: { corto: 'Pedir cita', largo: 'Pedir cita por WhatsApp' },

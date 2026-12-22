@@ -1,13 +1,15 @@
 # Una web distinta para cada oficio
 
 Antes las once webs compartían la misma página (titular a la izquierda, foto redondeada y burbuja de WhatsApp a la derecha) y
-solo cambiaban el tono de crema y la letra. Ahora cada oficio tiene su carpeta aquí, con su composición, su hoja de estilos y
+solo cambiaban el tono de crema y la letra. Desde diciembre de 2026 cada oficio tiene su carpeta aquí, con su composición, su hoja de estilos y
 **una pieza que solo tendría ese negocio y que explica algo**.
 
 `fuente/disenos/<oficio>/`
 - `pagina.mjs` · la composición (cabecera, contenido y pie). Los textos siguen en `fuente/contenido/` y los precios en el `negocio.json`.
 - `estilo.css` · sus colores, letras y maquetación. Se copia a `<oficio>/estilo.css`.
 - `escena.js` · su pieza interactiva. Se empaqueta en `<oficio>/escena.js`.
+- `reserva-*.webp` (en `<oficio>/`) · la imagen que se ve hasta que arranca el 3D, o para siempre si el navegador no puede con él.
+  Si cambia la escena, hay que volver a capturarla.
 
 Lo común (chat, franja de demostración, legal, foco, movimiento reducido) vive en `css/base.css` y `js/sitio.js`.
 
@@ -21,10 +23,11 @@ Lo común (chat, franja de demostración, legal, foco, movimiento reducido) vive
 | Academia Alcázar | Las comillas de cada idioma | un color plano por idioma | Archivo variable | La frase cambia de idioma y se estira hasta llenar la línea; prueba de nivel orientativa |
 | Óptica Mirada Clara | El optotipo de la consulta | blanco + rojo y verde del test bicromático | Lexend | «¿Ves mejor con la 1 o con la 2?»: la página se enfoca según contestas |
 | Taller Motor Henares | El motor | hormigón + naranja de seguridad | Big Shoulders · Barlow | Motor de cuatro cilindros en marcha, que se despieza al bajar |
-| Escuela Pequeñines | Bloques y papel recortado | papel + cuatro colores planos | Shantell Sans · Nunito | Bloques con física para apilar; el sol recorre el horario del día |
+| Escuela Pequeñines | Bloques y papel recortado | papel + cuatro colores planos | Shantell Sans · Nunito | Castillo de bloques de madera en 3D que se tira y se vuelve a montar; un día entero en la escuela, hora a hora |
 | Restaurante Casa Encina | El mantel de cuadros | cuadros verde encina | Caprasimo · Figtree | Mantel de tela que se arruga al tocarlo, con los platos encima; mesa que se pone según cuántos sois |
 | Gimnasio Atalaya | La barra y los discos | suelo de goma con motas + colores de discos | Sofia Sans Extra Condensed | Cargas la barra según lo que quieres y sale tu cuota |
 | Dental Sonrisa Alcarria | Cerámica | coral + blanco | Red Hat Display | Arcada de 14 piezas de cerámica: tocas un diente y dice qué se le hace |
+| Galería (`galeria.css`) | Un muestrario | el color de cada web | Figtree | Trece tiras de color que se abren al pasar por encima, solo con CSS |
 | Autoescuela Rotonda | La carretera | azul de señal + asfalto | Overpass | Rotonda 3D donde conduces; la carretera recorre la página |
 
 ## Reglas que valen para todas
@@ -34,5 +37,7 @@ Lo común (chat, franja de demostración, legal, foco, movimiento reducido) vive
 3. La pieza de firma responde a quien la toca, dice un precio o un tiempo real de la ficha y lleva al chat.
 4. Todo se puede usar con teclado y sin la pieza: la lista de servicios con precio está siempre en texto.
 5. «Reducir movimiento» enseña el estado final, quieto. Lo que está fuera de pantalla no se dibuja.
-6. Contraste 4,5:1, zonas de toque de 44 px, sin desbordes a 320 px.
-7. Los precios, horarios y nombres salen siempre de la ficha del bot: la web y el asistente dicen lo mismo.
+6. Todo botón de cita arranca la reserva en el chat (`cta.frase` en el contenido; por defecto «Quiero pedir cita»).
+7. El panel lleva los mismos colores que la web (`tema` en el contenido).
+8. Contraste 4,5:1, zonas de toque de 44 px, sin desbordes a 320 px.
+9. Los precios, horarios y nombres salen siempre de la ficha del bot: la web y el asistente dicen lo mismo.
