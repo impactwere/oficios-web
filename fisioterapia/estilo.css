@@ -30,6 +30,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
 .p-cuello{left:470px;top:236px}.p-hombro{left:690px;top:372px}.p-lumbares{left:508px;top:512px}.p-pelvis{left:508px;top:712px}.p-muslo{left:425px;top:930px}.p-pierna{left:618px;top:1130px}
 .portada,.zona{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
 .portada>*,.zona-caja{pointer-events:auto}
+.portada h1{pointer-events:none} /* su caja es más ancha que la letra y tapaba las etiquetas del cuerpo */
 .portada{justify-content:flex-end;padding-bottom:clamp(40px,9svh,96px)}
 .portada h1{font-size:clamp(4rem,1.6rem + 8.6vw,10.5rem);line-height:.86;max-width:4.4em;font-weight:800}
 .abre{margin-right:.06em}

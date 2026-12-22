@@ -23,7 +23,7 @@ export default (h) => {
 </section>
 
 <section class="calma" aria-labelledby="t2">
-  <div class="petalo petalo-1">${h.foto('f1795664', 'Una clienta con mascarilla facial mientras la esteticista se la aplica con pincel', { sizes: '(max-width: 899px) 90vw, 46vw' })}</div>
+  <div class="petalo petalo-1">${h.foto('f152350358', 'La esteticista lima las uñas de una clienta', { sizes: '(max-width: 899px) 90vw, 46vw' })}</div>
   <div class="calma-texto">
     <h2 id="t2">Solo te ofrecemos horas en las que cabe de verdad</h2>
     <p>Un lifting de pestañas dura una hora; unas cejas, veinte minutos. El asistente lo sabe, mira la agenda de cada una y te recuerda la cita el día antes.</p>

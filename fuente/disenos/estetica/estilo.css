@@ -19,8 +19,8 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem)}
 .flor h1{font-size:clamp(2.7rem,1.4rem + 4.6vw,6rem);max-width:9.2em;line-height:1.02}
 .flor-hola p{max-width:25em;margin:22px 0 28px;font-size:17px}
 .abierta .flor-hola{opacity:0;visibility:hidden;transform:translateY(-32px)}
-.corona{position:absolute;inset:0;max-width:1500px;margin-inline:auto}
-.cuidado{position:absolute;width:clamp(180px,19vw,290px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,transform .7s var(--curva)}
+.corona{pointer-events:none;position:absolute;inset:0;max-width:1500px;margin-inline:auto}
+.cuidado{pointer-events:auto;position:absolute;width:clamp(180px,19vw,290px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,transform .7s var(--curva)}
 .abierta .cuidado{opacity:1;visibility:visible;transform:none}
 .cuidado:focus-within{opacity:1;visibility:visible;transform:none}
 .cuidado button{width:100%;padding:12px 0;min-height:76px;display:block}

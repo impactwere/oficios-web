@@ -68,7 +68,7 @@ export default (h) => {
 
 <section class="dudas" id="preguntas" aria-labelledby="t4">
   <div class="wrap dudas-rejilla">
-    <div><h2 id="t4">Antes de la primera sesión</h2><div class="dudas-foto">${h.foto('f25937607', 'La fisioterapeuta coloca un vendaje neuromuscular en el tobillo de un paciente', { sizes: '(max-width: 899px) 90vw, 36vw' })}</div></div>
+    <div><h2 id="t4">Antes de la primera sesión</h2><div class="dudas-foto">${h.recorte('recorte-tobillo', 'f25937607', 'Unas manos colocan un vendaje neuromuscular en el tobillo de un paciente')}</div></div>
     ${h.faqHtml()}
   </div>
 </section>
