@@ -33,7 +33,7 @@ export default (h) => {
     <h2 id="t2">La carta</h2>
     ${n.carta.map((s) => `<h3>${esc(s.seccion)}</h3>
     <ul>${s.platos.map(([nom, p]) => { const [a, b] = parte(nom), f = foto(nom); return `<li${f ? ` data-plato="${f}"` : ''}><b>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</b><span>${euros(p)}</span></li>`; }).join('')}</ul>`).join('\n    ')}
-    <p>Si tienes alguna alergia, dilo al reservar y lo preparamos aparte.</p>
+    <p>${esc((n.faqs || n.faq).find((x) => x.id === 'alergias').texto)}</p>
     ${pedir('Preguntar por un plato', '¿Tenéis opciones sin gluten?', 'btn btn-2')}
   </div>
 </section>

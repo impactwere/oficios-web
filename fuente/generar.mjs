@@ -75,13 +75,15 @@ function medidas(f) {
   return [d.readUInt16LE(26) & 0x3fff, d.readUInt16LE(28) & 0x3fff];
 }
 const usadas = new Map();
+// «CC BY-SA 4.0» → enlace al texto de su licencia; el dominio público no lo necesita
+const licencia = (l) => { const m = /^CC (BY(?:-SA)?) ([\d.]+)$/.exec(l); const u = m ? `licenses/${m[1].toLowerCase()}/${m[2]}` : l === 'CC0' ? 'publicdomain/zero/1.0' : ''; return u ? `<a href="https://creativecommons.org/${u}/">${esc(l)}</a>` : esc(l === 'Public domain' ? 'dominio público' : l); };
 function creditos(o) {
   const todas = JSON.parse(fs.readFileSync(path.join(RAIZ, o, 'assets', 'img', 'credits.json'), 'utf8')).photos;
   const por = new Map();
   for (const p of todas.filter((x) => usadas.get(o).has(x.id))) {
     const k = `${p.by}|${p.licence}`; if (!por.has(k)) por.set(k, { ...p, n: 0 }); por.get(k).n++;
   }
-  const trozos = [...por.values()].map((p) => `<a href="${esc(p.page)}">${esc(p.by)}</a> (${esc(p.licence)}${p.n > 1 ? `, ${p.n} fotos` : ''})`);
+  const trozos = [...por.values()].map((p) => `<a href="${esc(p.page)}">${esc(p.by)}</a> (${licencia(p.licence)}${p.n > 1 ? `, ${p.n} fotos` : ''})`);
   return trozos.length ? `Fotos de Wikimedia Commons: ${trozos.join(', ')}.` : '';
 }
 

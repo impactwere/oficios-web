@@ -78,6 +78,7 @@ export default {
     entrada: 'Si la tuya no está, escríbela en el chat: el asistente la contesta o se la pasa al restaurante.',
     items: [
       ['¿Tenéis opciones sin gluten?', '@celiaco'],
+      ['¿Dónde veo los alérgenos?', '@alergias'],
       ['¿Hay platos vegetarianos?', '@vegetariano'],
       ['¿Puedo ir con niños?', '@ninos'],
       ['¿Tenéis terraza?', '@terraza'],
