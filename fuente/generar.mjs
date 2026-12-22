@@ -3,7 +3,10 @@
 //   <oficio>/legal.html    aviso legal, privacidad y cookies
 //   <oficio>/bot.js        el motor del bot del oficio (el MISMO código que Plantillas/<Oficio>/BOT_<x>/src), empaquetado
 //   <oficio>/panel/        el panel del bot (su public/index.html) con acceso y vuelta a la web
+//   <oficio>/estilo.css    su diseño y  <oficio>/escena.js  su pieza interactiva (de fuente/disenos/<oficio>/)
 //   index.html             la portada con las webs
+// La composición de cada web es suya: fuente/disenos/<oficio>/pagina.mjs. Aquí solo está el armazón que todas necesitan
+// (cabecera del documento, franja de demostración, legal en el pie, chat). SOLO_PAGINA=1 no vuelve a empaquetar el bot.
 // Uso:  npm run generar            (todas)      ·   node fuente/generar.mjs peluqueria   (una)
 import { build } from 'esbuild';
 import fs from 'node:fs';
@@ -12,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
-const PLANTILLAS = path.resolve(RAIZ, '..');
+const PLANTILLAS = process.env.PLANTILLAS || path.resolve(RAIZ, '..'); // la variable, para generar desde una copia de trabajo (git worktree)
 const ADAPT = path.join(AQUI, 'adaptadores');
 const ORDEN = ['peluqueria', 'estetica', 'fisioterapia', 'veterinaria', 'clinica', 'academia', 'optica', 'taller', 'escuela-infantil', 'restaurante', 'gimnasio'];
 // la ficha del negocio: la del bot (negocio.json) o, si el contenido trae «ficha», una inventada que vive en fuente/fichas/
@@ -369,7 +372,120 @@ ${quien.length ? `<!-- 6 · Equipo -->
 `;
 }
 
-function legal(o, c, n) {
+// ---------- la página con el diseño propio de cada oficio ----------
+function ayudas(o, c, n) {
+  const calle = sinNumero(n.direccion).replace(new RegExp(`,\\s*${n.ciudad}$`), '');
+  const quien = c.equipo ? (c.equipo.lista ? c.equipo.lista(n) : (n.profesionales || []).map((p) => ({ ...p, ...(c.equipo.personas?.[p.id] || {}) }))) : [];
+  const textoFaq = (id) => { const f = (n.faqs || n.faq || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
+  for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
+  const filas = (c.visita.apertura || n.apertura || []).map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
+  const precio = (s) => (s.precioTexto ? s.precioTexto : s.precio === 0 ? 'Gratis' : `${s.desde ? 'desde ' : ''}${euros(s.precio)}`);
+  const dura = (s) => (!s.duracion ? '' : s.duracion >= 60 && s.duracion % 60 === 0 ? `${s.duracion / 60} h` : s.duracion > 60 ? `${Math.floor(s.duracion / 60)} h ${s.duracion % 60} min` : `${s.duracion} min`);
+  const servicios = c.servicios ? c.servicios(n) : n.servicios;
+  const serv = (id) => { const s = servicios.find((x) => x.id === id); if (!s) throw new Error(`${o}: no existe el servicio ${id}`); return s; };
+  const icono = `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icono || n.marca?.icono || ''}</svg>`;
+  const frase = (s) => (c.tarifa.frase || 'Quiero cita para {s}').replace('{s}', s.nombre.toLowerCase());
+  const maps = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${calle} ${n.ciudad}`).replace(/%20/g, '+')}`;
+  const pedir = (texto, frase2 = '', clase = 'btn', wa = false) => `<button type="button" class="${clase}" data-chat${frase2 ? ` data-texto="${esc(frase2)}"` : ''}>${wa ? WA : ''}<span data-rotulo>${esc(texto)}</span></button>`;
+  return {
+    o, c, n, esc, b, euros, WA, PANEL, icono, calle, quien, filas, precio, dura, servicios, serv, frase, maps, pedir,
+    foto: (id, alt, op = {}) => foto(o, { id, alt, tema: op.tema }, op),
+    faq: c.faq.items.map(([q, a]) => [q, a.startsWith('@') ? textoFaq(a.slice(1)) : a]),
+    faqHtml: () => `<div class="faq">${c.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a.startsWith('@') ? esc(textoFaq(a.slice(1))) : b(a)}</p></details>`).join('\n')}</div>`,
+    horarioHtml: () => `<table class="horario"><caption class="oculto">Horario</caption><tbody>${filas.map(([d, x]) => `<tr><th scope="row">${esc(d)}</th><td>${esc(x || '—')}</td></tr>`).join('')}</tbody></table>`,
+    // la barra: marca, enlaces, panel y cita. El orden es siempre el mismo; el aspecto, de cada estilo.css
+    cabecera: ({ marca, enlaces, clase = '' }) => `<header class="cab ${clase}" id="cab">
+  <div class="wrap cab-fila">
+    <a class="marca" href="#principal">${marca || `${icono}<span>${esc(c.marcaCorta)}</span>`}</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      ${enlaces.map(([a, t]) => `<a href="#${a}">${esc(t)}</a>`).join('\n      ')}
+      <a class="menu-panel" href="panel/">${PANEL}${esc(c.panelDe)}</a>
+    </nav>
+    <button type="button" class="btn cab-cita" data-chat>${esc(c.cta.corto)}</button>
+    <a class="cab-panel" href="panel/">${PANEL}Panel</a>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+  </div>
+</header>`,
+    // lo obligatorio del pie: legal, panel, quién lo hace, datos inventados y créditos
+    pieLegal: () => `<nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: ${esc(c.demoNota)} son inventados. ${creditos(o)}${c.creditosExtra ? ` ${esc(c.creditosExtra)}` : ''} Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>`,
+  };
+}
+function paginaPropia(o, c, n, diseno, conEscena) {
+  const h = ayudas(o, c, n);
+  const p = diseno(h);
+  return `<!DOCTYPE html>
+<html lang="es" data-type="service" data-oficio="${c.clave}">
+<head>
+<meta charset="utf-8">
+${CSP_WEB}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo · ${esc(c.titulo)}</title>
+<meta name="description" content="${esc(c.descripcion)}">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="${p.color}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Demo · ${esc(n.nombre)} · ${esc(n.ciudad)}">
+<meta property="og:description" content="${esc(c.descripcion)}">
+<meta property="og:image" content="${p.imagen || 'portada.webp'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fuentes-web/${c.clave}.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="chat.js"></script>
+</head>
+<body class="${p.clase || ''}">
+<!-- Plantilla «${esc(c.nombreOficio)}» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/${o}/,
+     textos en fuente/contenido/${o}.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu ${esc(c.tuNegocio || 'negocio')}, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+
+${p.cabecera}
+
+<main id="principal" tabindex="-1">
+${p.principal}
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+${p.pie || ''}
+    ${h.pieLegal()}
+  </div>
+</footer>
+
+${chatHtml(c, h.icono)}
+<link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
+<script src="../js/sitio.js" defer></script>
+${conEscena ? '<script src="escena.js" defer></script>\n' : ''}</body>
+</html>
+`;
+}
+// el chat de WhatsApp de la web: es el bot real del oficio funcionando en el navegador (bot.js)
+const chatHtml = (c, icono) => `<div class="chat" id="chat" hidden>
+  <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
+    <div class="chat-cab">
+      <span class="charla-av" aria-hidden="true">${icono}</span>
+      <span class="chat-quien"><b id="chatTitulo">${esc(c.marcaCorta)}</b><small id="chatEstado">asistente automático</small></span>
+      <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat-sug" id="chatSug"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Tu mensaje" maxlength="500">
+      <button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+    </form>
+    <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">${esc(c.panelDe.toLowerCase())}</a></p>
+  </div>
+</div>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de ${esc(c.elNegocio)}">${WA}</button>
+`;
+
+function legal(o, c, n, propio) {
   const K = c.clave;
   return `<!DOCTYPE html>
 <html lang="es" data-oficio="${K}">
@@ -382,10 +498,9 @@ ${CSP_LEGAL}
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/${K}.css">
-<link rel="stylesheet" href="../css/sitio.css">
-<link rel="stylesheet" href="tema.css">
+${propio ? '<link rel="stylesheet" href="../css/base.css">\n<link rel="stylesheet" href="estilo.css">' : '<link rel="stylesheet" href="../css/sitio.css">\n<link rel="stylesheet" href="tema.css">'}
 </head>
-<body>
+<body class="pagina-legal">
 <main class="legal" id="principal">
   <p><a href="./">← Volver a la web</a></p>
   <h1>Aviso legal, privacidad y créditos</h1>
@@ -417,7 +532,7 @@ ${CSP_LEGAL}
   <p>Esta demostración no trata datos personales tuyos. Aun así, puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ImpactWere por los canales de su <a href="https://impactwere.com/legal.html#aviso">aviso legal</a>. Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
 
   <h2 id="creditos">Fotos, letras y créditos</h2>
-  <p>${creditos(o)}</p>
+  <p>${creditos(o)}${c.creditosExtra ? ` ${esc(c.creditosExtra)}` : ''}</p>
   <p>Las fotos se han recortado y adaptado para esta web. Letras servidas desde esta misma web con su licencia libre (SIL Open Font License 1.1).</p>
   <p><a href="./">Volver a la demostración</a></p>
 </main>
@@ -565,16 +680,25 @@ for (const o of oficios) {
   const BOT = path.join(PLANTILLAS, c.bot);
   const n = JSON.parse(fs.readFileSync(rutaFicha(c, BOT), 'utf8'));
   usadas.set(o, new Set());
-  await bot(o, c, BOT);
+  if (!process.env.SOLO_PAGINA) await bot(o, c, BOT);
   const ic = c.icono || n.marca?.icono || '';
   fs.writeFileSync(path.join(RAIZ, o, 'icono.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c.tema.marca}"/><g fill="#fff" color="#fff" transform="translate(3.6 3.6) scale(.7)">${ic}</g></svg>\n`);
   POSICIONES.clear();
-  const html = pagina(o, c, n).replace(/(\d) €/g, '$1\u00a0€'); // W0059: la cifra y el € no se separan al partir la línea
+  // el diseño propio: su composición, su hoja de estilos y su pieza interactiva empaquetada
+  const D = path.join(AQUI, 'disenos', o);
+  const propio = fs.existsSync(path.join(D, 'pagina.mjs'));
+  const conEscena = propio && fs.existsSync(path.join(D, 'escena.js'));
+  if (propio) {
+    fs.writeFileSync(path.join(RAIZ, o, 'estilo.css'), `/* generado por fuente/generar.mjs desde fuente/disenos/${o}/estilo.css: no editar aquí */\n${fs.readFileSync(path.join(D, 'estilo.css'), 'utf8')}`);
+    fs.rmSync(path.join(RAIZ, o, 'tema.css'), { force: true });
+    if (conEscena) await build({ entryPoints: [path.join(D, 'escena.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', logLevel: 'error', outfile: path.join(RAIZ, o, 'escena.js'), banner: { js: `/* Pieza interactiva de «${c.nombreOficio}», de ImpactWere. Usa three.js o matter.js (MIT) si los necesita. */` } });
+  }
+  const html = (propio ? paginaPropia(o, c, n, (await import(pathToFileURL(path.join(D, 'pagina.mjs')).href)).default, conEscena) : pagina(o, c, n)).replace(/(\d) €/g, '$1\u00a0€'); // W0059: la cifra y el € no se separan al partir la línea
   { const T = tema(c.tema);
-    fs.writeFileSync(path.join(RAIZ, o, 'tema.css'), `/* generado por fuente/generar.mjs: colores y letras de ${c.nombreOficio} */\n:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}\n${[...POSICIONES].map(([id, p]) => `img.pos-${id}{object-position:${p}}`).join('\n')}\n`);
+    if (!propio) fs.writeFileSync(path.join(RAIZ, o, 'tema.css'), `/* generado por fuente/generar.mjs: colores y letras de ${c.nombreOficio} */\n:root{--marca:${T.marca};--marca2:${T.marca2};--marca3:${T.marca3};--celeste:${T.celeste};--tinta:${T.tinta};--gris:${T.gris};--linea:${T.linea};--fondo:${T.fondo};--suave:${T.suave};--f-tit:${c.fuentes.tit};--f-txt:${c.fuentes.txt}}\n${[...POSICIONES].map(([id, p]) => `img.pos-${id}{object-position:${p}}`).join('\n')}\n`);
     fs.writeFileSync(path.join(RAIZ, o, 'chat.js'), `// generado por fuente/generar.mjs: saludo y sugerencias del chat\nwindow.SALUDO=${JSON.stringify(c.chat.saludo)};window.SUGERENCIAS=${JSON.stringify(c.chat.sugerencias)};\n`); }
   fs.writeFileSync(path.join(RAIZ, o, 'index.html'), html); // W0059: la cifra y el € no se separan al partir la línea
-  fs.writeFileSync(path.join(RAIZ, o, 'legal.html'), legal(o, c, n));
+  fs.writeFileSync(path.join(RAIZ, o, 'legal.html'), legal(o, c, n, propio));
   hechas.push([o, c, n]);
   console.log(`ok ${o}: ${(fs.statSync(path.join(RAIZ, o, 'bot.js')).size / 1024).toFixed(0)} KB de bot, ${usadas.get(o).size} fotos`);
 }
