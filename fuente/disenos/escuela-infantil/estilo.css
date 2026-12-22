@@ -1,0 +1,90 @@
+/* Pequeñines: madera pintada de cuatro colores sobre la pared del aula. Letra de rotulador. */
+:root{
+  --tomate:#cf3520;--sol:#ffb400;--hoja:#1f7a42;--madera:#2b1d14;
+  --fondo:#fffaf2;--tinta:var(--madera);--gris:#5c4a3e;--linea:#2b1d1430;--acento:var(--tomate);--sobre-acento:#fff;
+  --f-tit:"Shantell Sans","Comic Sans MS",cursive;--f-txt:Nunito,system-ui,sans-serif;--menu-fondo:#fffaf2;--radio:14px;
+}
+body{font-size:18px;font-weight:500}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.4rem,1.5rem + 3.5vw,5rem)}
+.pequenines .cab{position:absolute;left:0;right:0}
+.pequenines .marca{font-size:1.65rem;font-weight:800;letter-spacing:-.03em}
+.pequenines .menu a{font-weight:700}
+
+/* 1 · el día: una pantalla fija; al bajar, los bloques montan otra cosa */
+.dia{height:620svh;position:relative}
+.nave{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#ffc7ae 74%,#fff0e4 0);transition:color .5s}
+.nave .lienzo{position:absolute;inset:0;touch-action:pan-y}
+.lienzo.sobre{cursor:grab}.lienzo.cogido{cursor:grabbing}
+.fichas{position:relative;height:100%;pointer-events:none}
+.momento{position:absolute;left:var(--lado);top:clamp(120px,24svh,240px);width:min(31rem,38vw);opacity:0;visibility:hidden;transform:rotate(-1.4deg) translateY(12px);transform-origin:0 50%;transition:opacity .18s,transform .5s var(--curva),visibility .18s}
+.momento.activa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.1s}
+.momento h2,.portada h1{font-size:min(6.6vw,12.5svh,7rem)}
+.momento:not(.portada) h2{font-size:min(5.6vw,11.5svh,6.2rem)}
+.momento p{margin-top:24px;font-size:1.2rem;max-width:25em}
+.portada .acciones{margin-top:28px}
+.nave[data-paso="4"]{color:#fff}
+.nave[data-paso="4"] .indice a{--foco:#fff}
+.indice{position:absolute;left:var(--lado);bottom:20px}
+.indice ol{display:flex;gap:28px}
+.indice a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none;border-bottom:4px solid transparent}
+.indice a:hover,.indice a[aria-current]{border-color:currentColor}
+
+/* 2 · la cuota */
+.cuotas{padding-block:clamp(96px,16vh,190px)}
+.cuotas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,8vw,140px);align-items:center}
+.cuotas fieldset{border:0;padding:0;min-width:0;display:grid;gap:12px;margin:36px 0 12px}
+.ficha-opcion{display:block;cursor:pointer}
+.ficha-opcion input{position:absolute;opacity:0;width:1px;height:1px}
+.ficha-opcion span{display:flex;align-items:center;min-height:68px;padding:12px 24px;border-radius:14px;background:#f3e6d3;font:800 1.3rem/1.1 var(--f-tit);letter-spacing:-.02em;box-shadow:inset 0 -6px 0 #0000001a;transition:transform .2s var(--curva),background-color .2s}
+.ficha-opcion:hover span{transform:translateY(-2px)}
+.ficha-opcion input:checked+span{background:var(--tomate);color:#fff}
+.comedor input:checked+span{background:var(--hoja)}
+.ficha-opcion input:focus-visible+span{outline:3px solid var(--foco);outline-offset:3px}
+.total{font:800 clamp(6.5rem,15.5vw,16rem)/.8 var(--f-tit);letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cuotas-total p+p{margin:40px 0 24px;max-width:30em}
+
+/* 3 · las aulas */
+.aulas{background:var(--sol);overflow:hidden}
+.aulas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:end}
+.aulas-foto{align-self:end;margin-top:clamp(72px,12vh,140px);border-radius:50vw 50vw 0 0;overflow:hidden;aspect-ratio:5/6}
+.aulas-foto img{width:100%;height:100%;object-fit:cover}
+.aulas-rejilla>div:last-child{align-self:center;padding-block:clamp(72px,12vh,140px)}
+.aulas-lista{margin-top:36px}
+.aulas-lista li{display:grid;grid-template-columns:minmax(4.2em,auto) 1fr;gap:8px 32px;align-items:center;padding-block:22px;border-top:2px solid var(--madera)}
+.aulas-lista b{font:800 clamp(2.2rem,4.4vw,4.4rem)/1 var(--f-tit);letter-spacing:-.05em;min-width:3em}
+.aulas-lista span{max-width:22em}
+
+/* 4 · la visita */
+.paseo{position:relative;color:#fff;background:#22140c;--foco:#fff}
+.paseo-foto img{width:100%;height:min(94svh,860px);object-fit:cover;object-position:50% 40%}
+.paseo::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#22140c00,#22140ce8 85%)}
+.paseo-texto{position:absolute;z-index:1;inset:auto 0 clamp(36px,8vh,80px)}
+.paseo-texto p{margin:18px 0 24px;max-width:32em;font-size:1.15rem}
+.paseo .btn{background:#fff;color:var(--madera)}
+
+.dudas{padding-block:clamp(88px,14vh,160px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:start}
+.visita,.pie{background:var(--tomate);color:#fff;--linea:#ffffff55;--gris:#fff;--foco:#fff}
+.visita{padding-block:clamp(72px,12vh,140px) 48px}
+.visita .acciones{margin-top:28px}
+.visita .btn{background:#fff;color:var(--madera)}
+.visita .btn-2{background:none;color:#fff}
+
+@media (max-width:960px){
+  .nave{background:linear-gradient(#ffc7ae 56%,#fff0e4 0)}
+  .momento{width:auto;right:var(--lado);top:auto;bottom:76px;min-height:min(31svh,250px)}
+  .momento:not(.portada) h2,.portada h1{font-size:min(11vw,7svh,4.6rem)}
+  .momento p{margin-top:12px;font-size:1.08rem}
+  .portada{bottom:84px;min-height:0}
+  .portada .acciones{margin-top:16px;gap:8px}
+  .indice{right:var(--lado);bottom:12px;transition:opacity .2s}
+  .indice ol{justify-content:space-between;gap:4px}
+  .indice a{font-size:15px}
+  .nave[data-paso="0"] .indice{opacity:0;visibility:hidden}
+  h2{font-size:clamp(2rem,9.4vw,4rem)}
+  .cuotas-rejilla,.aulas-rejilla,.dudas-rejilla{grid-template-columns:minmax(0,1fr)}
+  .total{font-size:min(27vw,12rem)}
+  .aulas-foto{order:2;margin-top:0}
+  .aulas-rejilla>div:last-child{padding-bottom:0}
+}
