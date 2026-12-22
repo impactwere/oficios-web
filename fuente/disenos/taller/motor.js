@@ -1,16 +1,16 @@
 // Un motor de cuatro cilindros en línea y una rueda con su freno, hechos con geometría básica. El motor se mueve como uno de
 // verdad: orden de encendido 1-3-4-2, árboles de levas a la mitad de vueltas y válvulas que abren con su leva.
 import {
-  BoxGeometry, CatmullRomCurve3, CircleGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshPhysicalMaterial, Path, Shape, TorusGeometry, TubeGeometry, Vector2, Vector3,
+  BoxGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshPhysicalMaterial, Path, Shape, TorusGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const V = (x, y, z) => new Vector3(x, y, z);
 const M = {
-  naranja: ['#ff5a00', 0.42, 0.15], fundicion: ['#4b4f52', 0.62, 0.55], acero: ['#c9ced1', 0.24, 0.95], aluminio: ['#d5d8d8', 0.42, 0.75], pulido: ['#eef0f0', 0.12, 1], negro: ['#1a1c1e', 0.55, 0.15], goma: ['#17181a', 0.86, 0], cobre: ['#c4712f', 0.32, 0.9], blanco: ['#f3f3ef', 0.4, 0], rojo: ['#d3230f', 0.35, 0.1], disco: ['#b9bdbf', 0.34, 0.9],
+  naranja: ['#ff4e00', 0.55, 0.05], fundicion: ['#4b4f52', 0.62, 0.55], acero: ['#c9ced1', 0.24, 0.95], aluminio: ['#d5d8d8', 0.42, 0.75], pulido: ['#eef0f0', 0.12, 1], negro: ['#1a1c1e', 0.55, 0.15], goma: ['#17181a', 0.86, 0], cobre: ['#c4712f', 0.32, 0.9], blanco: ['#f3f3ef', 0.4, 0], rojo: ['#d3230f', 0.35, 0.1], disco: ['#b9bdbf', 0.34, 0.9],
 };
 export function pieza(nombre) { const g = new Group(); g.name = nombre; g.userData.mats = {}; return g; }
-const mat = (g, t) => (g.userData.mats[t] ||= (() => { const [color, roughness, metalness] = M[t]; const m = new MeshPhysicalMaterial({ color, roughness, metalness, clearcoat: t === 'naranja' || t === 'rojo' ? 0.6 : 0, clearcoatRoughness: 0.25 }); m.userData.base = m.color.clone(); return m; })());
+const mat = (g, t) => (g.userData.mats[t] ||= (() => { const [color, roughness, metalness] = M[t]; const m = new MeshPhysicalMaterial({ color, roughness, metalness, clearcoat: t === 'naranja' || t === 'rojo' ? 0.35 : 0, clearcoatRoughness: 0.4 }); m.userData.base = m.color.clone(); return m; })());
 function pon(g, geo, t, [x, y, z] = [0, 0, 0], [rx, ry, rz] = [0, 0, 0], padre = g) { const m = new Mesh(geo, mat(g, t)); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = m.receiveShadow = true; padre.add(m); return m; }
 const cil = (r, h, n = 40, r2 = r) => new CylinderGeometry(r, r2, h, n);
 const caja = (x, y, z, r = 0.05) => new RoundedBoxGeometry(x, y, z, 3, r);
@@ -72,5 +72,5 @@ export function rueda() {
   for (let i = 0; i < 5; i++) for (const d of [-0.13, 0.13]) { const f = new Shape(); f.moveTo(-0.06, 0.16); f.lineTo(0.06, 0.16); f.lineTo(0.075, 0.92); f.lineTo(-0.075, 0.92); f.closePath(); const g = new ExtrudeGeometry(f, { depth: 0.07, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.03, bevelSegments: 3 }); const x = pon(ll, g, 'aluminio', [0, 0, 0.27], [0, 0, (i / 5) * Math.PI * 2 + d]); x.rotation.order = 'ZXY'; x.rotation.x = -0.09; } pon(ll, cil(0.24, 0.14, 48), 'aluminio', [0, 0, 0.32], [Math.PI / 2, 0, 0]); pon(ll, cil(0.12, 0.04, 36), 'naranja', [0, 0, 0.41], [Math.PI / 2, 0, 0]); for (let i = 0; i < 5; i++) { const a = ((i + 0.5) / 5) * Math.PI * 2; pon(ll, cil(0.032, 0.08, 6), 'negro', [Math.cos(a) * 0.18, Math.sin(a) * 0.18, 0.38], [Math.PI / 2, 0, 0]); }
   const di = (P.disco = pieza('disco')); const aro = new Shape(); aro.absarc(0, 0, 0.8, 0, Math.PI * 2); const ho = new Path(); ho.absarc(0, 0, 0.36, 0, Math.PI * 2, true); aro.holes.push(ho); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, rr = 0.47 + (i % 4) * 0.085; const t = new Path(); t.absarc(Math.cos(a) * rr, Math.sin(a) * rr, 0.022, 0, Math.PI * 2, true); aro.holes.push(t); } for (const z of [-0.1, 0.02]) pon(di, new ExtrudeGeometry(aro, { depth: 0.04, bevelEnabled: false, curveSegments: 72 }), 'disco', [0, 0, z]); pon(di, cil(0.38, 0.22, 48), 'fundicion', [0, 0, 0.03], [Math.PI / 2, 0, 0]); pon(di, cil(0.12, 0.3, 32), 'acero', [0, 0, 0.12], [Math.PI / 2, 0, 0]);
   const pi = (P.pinza = pieza('pinza')); const pz = new Shape(); pz.absarc(0, 0, 0.93, 0.42, -0.42, true); pz.absarc(0, 0, 0.5, -0.36, 0.36, false); pz.closePath(); const pg = new ExtrudeGeometry(pz, { depth: 0.36, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 4, curveSegments: 20 }); pon(pi, pg, 'rojo', [0, 0, -0.22]); for (const y of [-0.17, 0.17]) pon(pi, cil(0.1, 0.05, 32), 'rojo', [0.72, y, 0.21], [Math.PI / 2, 0, 0]); for (const y of [-0.3, 0.3]) pon(pi, cil(0.035, 0.46, 6), 'acero', [0.78, y, -0.03], [Math.PI / 2, 0, 0]); pi.rotation.z = Math.PI * 0.78;
-  const gira = new Group(); gira.add(ne, ll); const giraD = new Group(); giraD.add(di); const grupo = new Group(); grupo.add(gira, giraD, pi); void CircleGeometry; return { grupo, P, gira, giraD };
+  const gira = new Group(); gira.add(ne, ll); const giraD = new Group(); giraD.add(di); const grupo = new Group(); grupo.add(gira, giraD, pi); return { grupo, P, gira, giraD };
 }

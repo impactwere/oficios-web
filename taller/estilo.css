@@ -1,0 +1,75 @@
+/* generado por fuente/generar.mjs desde fuente/disenos/taller/estilo.css: no editar aquí */
+/* Talleres Motor Henares: hormigón, naranja de seguridad y negro de goma. Letra de matrícula de camión. */
+:root{
+  --hormigon:#d2d2cc;--naranja:#ff5a00;--goma:#16181a;
+  --fondo:var(--hormigon);--tinta:var(--goma);--gris:#474b4d;--linea:#16181a33;--acento:var(--goma);--sobre-acento:#fff;
+  --f-tit:"Big Shoulders",Impact,sans-serif;--f-txt:Barlow,system-ui,sans-serif;--menu-fondo:var(--hormigon);--radio:4px;
+}
+body{font-size:18px;font-weight:500}
+h1,h2,h3{font-weight:900;letter-spacing:-.015em;line-height:.86;text-transform:uppercase}
+h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
+.henares .cab{position:absolute;left:0;right:0}
+.henares .marca{font-size:1.9rem;font-weight:900;text-transform:uppercase}
+.henares .menu a{font-weight:600}
+
+/* 1 · la obra: una sola pantalla fija; al bajar cambia el trabajo */
+.obra{height:720svh;position:relative}
+.nave{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 80% at 62% 42%,#dededa,#c6c6bf)}
+.nave .lienzo{position:absolute;inset:0;pointer-events:none}
+.cifra{position:absolute;right:-.02em;top:50%;font:900 min(88svh,46vw)/.74 var(--f-tit);letter-spacing:-.045em;white-space:nowrap;color:var(--naranja);transform:translateY(-50%)}
+.cifra[data-n="4"]{font-size:min(88svh,46vw)}
+@media (prefers-reduced-motion:no-preference){.cifra.entra{animation:cifra .5s var(--curva)}}
+@keyframes cifra{from{transform:translateY(-38%);clip-path:inset(0 0 100% 0)}to{transform:translateY(-50%);clip-path:inset(-10% -10% -10% -10%)}}
+.fichas{position:relative;height:100%;pointer-events:none}
+.trabajo{position:absolute;left:var(--lado);bottom:clamp(92px,13svh,128px);width:min(30rem,40vw);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .18s,transform .4s var(--curva),visibility .18s}
+.trabajo.activa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.08s}
+.trabajo p{margin:20px 0 24px;font-size:1.16rem}
+.trabajo h2{font-size:min(7.6vw,14svh,8.4rem)}
+.trabajo .dato{margin:-8px 0 24px;font-variant-numeric:tabular-nums}
+.trabajo .dato b{font-weight:600;font-size:1.5em;margin-right:.3em}
+.portada h1{font-size:min(8.2vw,14.5svh,10.6rem);width:max-content;max-width:44vw}
+.gas{touch-action:none;user-select:none;-webkit-user-select:none}
+.gas.pisado{background:var(--naranja);box-shadow:none;color:var(--goma)}
+.indice{position:absolute;left:var(--lado);right:104px;bottom:20px}
+.indice ol{display:flex;justify-content:space-between;gap:20px;max-width:1240px}
+.indice li{flex:1}
+.indice a{display:block;padding:12px 0 6px;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;border-top:3px solid #16181a40;transition:border-color .2s}
+.indice a:hover,.indice a[aria-current]{border-color:var(--goma)}
+
+/* 2 · manolo y dani */
+.dos{display:grid;grid-template-columns:1fr 1fr}
+.dos article{position:relative;min-height:min(96svh,900px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c0d0e;--foco:#fff}
+.dos-foto{position:absolute;inset:0}
+.dos-foto img{width:100%;height:100%;object-fit:cover}
+.dos article::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#0c0d0e00,#0c0d0ef0 78%)}
+.dos-texto{position:relative;z-index:1;padding:clamp(24px,3.6vw,56px) var(--lado) clamp(32px,6vh,64px)}
+.dos h3{font-size:clamp(5rem,12vw,13rem);line-height:.78}
+.dos p{margin:20px 0 22px;font-size:1.2rem;max-width:22em}
+.dos .btn{background:var(--naranja);color:var(--goma)}
+
+/* 3 y 4 */
+.dudas{padding-block:clamp(88px,14vh,160px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:start}
+.visita{background:var(--naranja);--linea:#16181a66}
+.visita-foto img{width:100%;height:min(64svh,600px);object-fit:cover;object-position:50% 45%}
+.visita .dudas-rejilla{padding-block:clamp(48px,9vh,104px) 40px}
+.visita .acciones{margin-top:28px}
+.pie{background:var(--naranja)}
+
+@media (max-width:960px){
+  .nave .lienzo{inset:52px 0 auto;height:56svh}
+  .cifra{top:33svh;font-size:min(52svh,64vw);right:auto;left:50%;translate:-50% 0}
+  .trabajo{width:auto;right:var(--lado);bottom:64px}
+  .trabajo p{margin:12px 0 14px;font-size:1.06rem}
+  .trabajo h2,.portada h1{font-size:min(15.5vw,9svh,6rem);width:auto;max-width:none}
+  .trabajo .dato{margin:-4px 0 14px}
+  .trabajo .btn{width:100%}
+  .portada .acciones{gap:8px}
+  .indice{left:var(--lado);right:var(--lado);bottom:8px}
+  .indice ol{gap:6px}
+  .indice a{font-size:0;padding:0;border:0;display:flex;align-items:center}
+  .indice a::before{content:"";flex:1;height:4px;background:#16181a40}
+  .indice a[aria-current]::before{background:var(--goma);height:8px}
+  .dos,.dudas-rejilla{grid-template-columns:1fr}
+  .dos article{min-height:72svh}
+}
