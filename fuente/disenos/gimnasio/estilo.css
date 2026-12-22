@@ -1,0 +1,106 @@
+/* Atalaya Fitness: suelo de goma con motas y los colores de los discos de competición. */
+:root{
+  --rojo:#d4231c;--azul:#1763bd;--amarillo:#f2b705;--verde:#17824a;--goma:#0e0f10;--tiza:#f2f0ea;
+  --fondo:var(--goma);--tinta:var(--tiza);--gris:#b3b5b6;--linea:#f2f0ea2e;--acento:var(--tiza);--sobre-acento:var(--goma);--foco:#f2b705;
+  --f-tit:"Sofia Sans Extra Condensed",Impact,sans-serif;--f-txt:"Sofia Sans",system-ui,sans-serif;--menu-fondo:#16181a;--menu-tinta:var(--tiza);--menu-linea:#f2f0ea2e;--radio:4px;
+}
+body{font-size:18px;background:var(--goma) url(goma-fondo.webp) 0 0/420px}
+h1,h2{font-weight:900;letter-spacing:-.012em;line-height:.82;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(3.8rem,2rem + 6.4vw,9rem)}
+.atalaya .cab{position:absolute;left:0;right:0;background:none;color:var(--tiza)}
+.atalaya .marca{font-size:2.3rem;font-weight:900;text-transform:uppercase}
+
+/* 1 · la barra: portada y cuota comparten la misma pantalla */
+.barra{height:240svh;position:relative}
+.nave{position:sticky;top:0;height:100svh;min-height:580px;overflow:hidden;background:#0e0f10;touch-action:pan-y}
+.nave .lienzo{position:absolute;inset:0;cursor:ew-resize}
+.paso{position:absolute;left:var(--lado);opacity:0;visibility:hidden;transition:opacity .22s,transform .5s var(--curva),visibility .22s;transform:translateY(18px)}
+.paso.activa{opacity:1;visibility:visible;transform:none;transition-delay:.06s}
+.portada{top:clamp(96px,14svh,140px);bottom:clamp(64px,10svh,104px);right:var(--lado);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.portada a,.portada button{pointer-events:auto}
+.nave::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(#0e0f1000,#0e0f10d9);pointer-events:none}
+.paso{z-index:1}
+.portada h1{font-size:min(11.6vw,21svh,13rem);max-width:7em}
+.portada p{margin:0 0 24px;max-width:27em;font-size:1.15rem}
+.gas{touch-action:none;user-select:none;-webkit-user-select:none}
+.gas.pisado{background:var(--amarillo);color:var(--goma);box-shadow:none}
+.baja{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:inherit;text-underline-offset:.25em}
+.cuota{top:50%;translate:0 -48%;width:min(29rem,40vw)}
+.cuota h2{font-size:min(8vw,15svh,8.6rem)}
+.cuota fieldset{border:0;padding:0;margin:18px 0 0;display:flex;gap:8px;min-width:0}
+.opcion{flex:1;position:relative;cursor:pointer;--c:var(--tiza);--t:var(--goma)}
+.opcion.rojo{--c:var(--rojo);--t:#fff}.opcion.azul{--c:var(--azul);--t:#fff}.opcion.amarillo{--c:var(--amarillo)}.opcion.verde{--c:var(--verde);--t:#fff}
+.opcion[hidden]{display:none}
+.opcion input{position:absolute;opacity:0;inset:0}
+.opcion span{display:block;height:100%;min-height:84px;padding:12px 14px 12px;background:#1d1f21e6;border-top:6px solid var(--c);transition:background-color .2s,color .2s}
+.opcion b{display:block;font:800 1.7rem/1 var(--f-tit);letter-spacing:0}
+.opcion small{display:block;margin-top:6px;font-size:.94rem;line-height:1.2;color:var(--gris)}
+.opcion:hover span{background:#2a2d30}
+.opcion input:checked+span{background:var(--c);color:var(--t)}
+.opcion input:checked+span small{color:inherit}
+.opcion input:focus-visible+span{outline:3px solid var(--foco);outline-offset:3px}
+.precio{margin:20px 0 20px}
+.precio b{display:block;font:900 min(11.5vw,21svh,12rem)/.8 var(--f-tit);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio span{display:block;margin-top:14px}
+
+/* 2 · las clases */
+.clases{padding-block:clamp(88px,14vh,160px)}
+.clases-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:36px}
+.dias{display:flex;flex-wrap:wrap;gap:4px}
+.dias button{min-height:48px;padding:0 18px;border:0;background:none;color:var(--gris);font:600 1.05rem/1 var(--f-txt);cursor:pointer}
+.dias button:hover{color:var(--tiza)}
+.dias button[aria-pressed=true]{background:var(--tiza);color:var(--goma)}
+.clases li{border-top:1px solid var(--linea)}
+.clases ul{border-bottom:1px solid var(--linea)}
+.clases li button{display:grid;grid-template-columns:minmax(5.4em,2fr) 7fr auto;align-items:center;gap:20px;width:100%;padding:10px 0 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s,padding .3s var(--curva)}
+.clases .hora{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.clases li b{font:900 clamp(2.8rem,1.6rem + 3.6vw,5.4rem)/.9 var(--f-tit);text-transform:uppercase;letter-spacing:-.01em}
+.reserva-clase{text-decoration:underline;text-underline-offset:.25em}
+.clases li button:hover,.clases li button:focus-visible{background:var(--amarillo);color:var(--goma);padding-inline:20px}
+.nota-clases{margin-top:28px;color:var(--gris)}
+
+/* 3 · sin cuota */
+.sueltos{background:var(--amarillo);color:var(--goma);--linea:#0e0f1055;--foco:#0e0f10;padding-block:clamp(80px,13vh,150px)}
+.sueltos ul{display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(40px,7vh,80px);gap:clamp(32px,6vh,64px) 24px}
+.sueltos li{grid-column:span 2}
+.sueltos li:nth-child(n+4){grid-column:span 3}
+.sueltos button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.sueltos b{display:block;font:900 clamp(4.4rem,2rem + 8.4vw,11rem)/.78 var(--f-tit);letter-spacing:-.02em;white-space:nowrap}
+.sueltos span{display:block;margin-top:14px;font-weight:600;font-size:1.15rem;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .2s}
+.sueltos button:hover span{text-decoration-color:currentColor}
+
+/* 4 · la visita de prueba */
+.prueba{position:relative;background:#0e0f10}
+.prueba-foto img{width:100%;height:min(96svh,900px);object-fit:cover}
+.prueba::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0e0f1000,#0e0f10f0 86%)}
+.prueba-texto{position:absolute;z-index:1;inset:auto 0 clamp(36px,8vh,80px)}
+.prueba-texto p{margin:20px 0 24px;max-width:30em;font-size:1.15rem}
+
+.dudas,.visita{padding-block:clamp(88px,14vh,160px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:start}
+.visita{padding-block:clamp(72px,12vh,130px) 48px;background:var(--rojo);--linea:#ffffff66;--gris:#fff;--foco:#fff;color:#fff}
+.visita .acciones{margin-top:28px}
+.pie{background:var(--rojo);color:#fff;--linea:#ffffff66;--gris:#fff;--foco:#fff}
+
+@media (max-width:960px){
+  .paso{right:var(--lado)}
+  .portada{top:auto;bottom:72px;display:block}
+  .portada h1{font-size:min(21vw,12.5svh,9rem)}
+  .portada p{margin:14px 0 16px;font-size:1.05rem}
+  .nave::after{inset:34% 0 0;background:linear-gradient(#0e0f1000,#0e0f10e6 70%)}
+  .portada .acciones{gap:8px}
+  .baja{display:none}
+  .cuota{width:auto;top:auto;bottom:14px;translate:none}
+  .cuota h2{font-size:min(15vw,8svh,6rem)}
+  .cuota fieldset{margin-top:8px;gap:6px}
+  .opcion span{min-height:66px;padding:8px 10px}
+  .opcion b{font-size:1.45rem}.opcion small{font-size:.86rem;margin-top:3px}
+  .precio{margin:14px 0;display:flex;align-items:center;gap:16px}
+  .precio b{font-size:min(21vw,11svh)}
+  .precio span{margin:0;font-size:.98rem;line-height:1.3}
+  .clases li button{grid-template-columns:4em 1fr auto;gap:10px}
+  .reserva-clase{font-size:0}.reserva-clase::after{content:"Reservar";font-size:1rem}
+  .dias{gap:0;width:100%;justify-content:space-between}.dias button{padding:0 9px;font-size:1rem}
+  .sueltos ul{grid-template-columns:1fr}.sueltos li,.sueltos li:nth-child(n+4){grid-column:auto}
+  .dudas-rejilla{grid-template-columns:minmax(0,1fr)}
+}

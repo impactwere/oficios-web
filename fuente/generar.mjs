@@ -111,7 +111,7 @@ function pagina(o, c, n) {
   const textoFaq = (id) => { const f = (n.faqs || n.faq || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
   const apertura = c.visita.apertura || n.apertura || [];
   for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
-  const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
+  const filas = apertura.map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),?\s+(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
   const fuentes = `../fuentes-web/${c.clave}.css`; // letras servidas desde la web (sin Google); si cambian: python ../Herramientas_comunes/fuentes_locales.py --consulta "<c.fuentes.google>" fuentes-web/<clave>.css
   const h = c.hero;
   return `<!DOCTYPE html>
@@ -378,7 +378,7 @@ function ayudas(o, c, n) {
   const quien = c.equipo ? (c.equipo.lista ? c.equipo.lista(n) : (n.profesionales || []).map((p) => ({ ...p, ...(c.equipo.personas?.[p.id] || {}) }))) : [];
   const textoFaq = (id) => { const f = (n.faqs || n.faq || []).find((x) => x.id === id) || {}; return f.texto || f.respuesta || ''; };
   for (const [, a] of c.faq.items) if (a.startsWith('@') && !textoFaq(a.slice(1))) throw new Error(`${o}: no existe la pregunta ${a} en el negocio.json`);
-  const filas = (c.visita.apertura || n.apertura || []).map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),\s*(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
+  const filas = (c.visita.apertura || n.apertura || []).map((l) => { const i = l.indexOf(':'); if (i > 0 && i < 40) return [l.slice(0, i), l.slice(i + 1).trim()]; const m = l.match(/^(.*?),?\s+(cerrado)$/i); if (m) return [m[1], 'Cerrado']; const d = l.match(/^(.*?)\s+(de \d.*)$/); return d ? [d[1], d[2][0].toUpperCase() + d[2].slice(1)] : [l, '']; });
   const precio = (s) => (s.precioTexto ? s.precioTexto : s.precio === 0 ? 'Gratis' : `${s.desde ? 'desde ' : ''}${euros(s.precio)}`);
   const dura = (s) => (!s.duracion ? '' : s.duracion >= 60 && s.duracion % 60 === 0 ? `${s.duracion / 60} h` : s.duracion > 60 ? `${Math.floor(s.duracion / 60)} h ${s.duracion % 60} min` : `${s.duracion} min`);
   const servicios = c.servicios ? c.servicios(n) : n.servicios;
