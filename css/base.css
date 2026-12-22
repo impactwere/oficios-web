@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .aviso-demo b{color:#ffd479;font-weight:600}
 .aviso-demo a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:6px;display:inline-block;padding:11px 0}
 @media (pointer:fine){.aviso-demo a{padding:2px 0}}
-@media (max-width:600px){.aviso-demo .aviso-largo{display:none}.aviso-demo{padding-block:0}}
+@media (max-width:600px),(max-width:960px) and (max-height:480px){.aviso-demo .aviso-largo{display:none}.aviso-demo{padding-block:0}}
 
 /* cabecera: la mecánica; el aspecto lo da cada web */
 .cab{position:relative;z-index:50}

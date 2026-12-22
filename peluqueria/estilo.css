@@ -116,3 +116,9 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
   .dudas-rejilla,.calle-datos{grid-template-columns:1fr}
   .calle-datos .acciones,.calle-datos h2{grid-column:1;grid-row:auto}
 }
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .melena-texto{max-width:30vw}
+  .melena h1{font-size:1.5rem}
+}

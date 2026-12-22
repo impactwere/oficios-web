@@ -10,7 +10,7 @@ function frase() {
   const sec = $('#frase'), dicho = $('#dicho'), abre = $('.abre', sec), bots = $$('.lenguas button'); const orden = ['en', 'fr', 'de', 'es']; let lengua = 'en', espera = 0, mano = false, W = 1, letras = []; const raton = { x: -1, y: -1, f: 0 };
   // mide cada línea a 100 % de ancho y calcula cuerpo y anchura para que llene la caja
   function monta() {
-    const { l } = FRASES[lengua]; dicho.lang = lengua; dicho.setAttribute('aria-label', l.join(' ')); dicho.textContent = ''; letras = [];
+    const { l } = FRASES[lengua]; dicho.lang = lengua; dicho.setAttribute('role', 'img'); dicho.setAttribute('aria-label', l.join(' ')); dicho.textContent = ''; letras = [];
     for (const t of l) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); const fila = []; for (const ch of t) { const i = document.createElement('i'); i.textContent = ch === ' ' ? '\u00a0' : ch; if (ch === ' ') i.style.paddingRight = '.09em'; s.append(i); fila.push({ i, w: 100 }); } dicho.append(s); letras.push({ s, fila, base: 100 }); }
     // un bloque justificado, como un cartel: con una anchura de letra común, cada línea tiene el cuerpo que la hace llenar la
     // caja; se busca la anchura con la que las cuatro líneas suman justo el alto

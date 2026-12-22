@@ -53,3 +53,10 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
 ## Notas propias
 
 (Apunta aquí lo que aprendas de este repositorio que no esté en el código: decisiones, cuentas, trampas.)
+
+- **Diseño (diciembre de 2026):** cada oficio tiene el suyo en `fuente/disenos/<oficio>/` y el porqué en `fuente/disenos/DIRECCIONES.md`.
+  Los colores del panel salen de `tema` en `fuente/contenido/<oficio>.mjs`: web y panel son la misma marca.
+- **Imágenes que hay que volver a capturar si cambia una portada:** `<oficio>/reserva-*.webp` (lo que se ve sin 3D), `<oficio>/portada.webp`
+  (al compartir) y `assets/muestras/<oficio>.webp` (la galería).
+- **`npm run generar` tarda unos minutos** y, con el equipo sin memoria, esbuild se cae a medias: repetir solo ese oficio.
+- three.js no recompila un material al pasarlo a transparente: hay que poner `needsUpdate = true`.

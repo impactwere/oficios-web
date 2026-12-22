@@ -92,3 +92,11 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem)}
   .ellas b{grid-row:auto}
   .ellas-fotos{height:110vw;margin:48px 0 0 var(--lado)}
 }
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .flor .lienzo{height:calc(100svh - 20px)}
+  .flor-hola{margin-top:calc(84px - 100svh);min-height:calc(100svh - 84px)}
+  .flor h1{font-size:2.4rem;max-width:7em}
+  .flor-hola p{max-width:38vw}
+}

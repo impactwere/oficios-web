@@ -42,7 +42,7 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
 .consulta li button:hover b{color:var(--rojo-texto)}
 
 /* 3 · la primera vez */
-.primera{background:var(--bermellon);color:#fff;padding-block:clamp(72px,12vh,136px);--foco:#fff;overflow:hidden}
+.primera{background:#da3217;color:#fff;padding-block:clamp(72px,12vh,136px);--foco:#fff;overflow:hidden}
 .primera h2{grid-column:1/8;font-size:clamp(3rem,1.6rem + 5.4vw,7rem);letter-spacing:-.055em}
 .primera p{grid-column:9/13;font-size:1.2rem;font-weight:500;line-height:1.42;align-self:end}
 .primera-foto{grid-column:1/9;margin-left:calc(-1*max(var(--lado),(100vw - 1360px)/2));margin-top:40px}
@@ -61,10 +61,11 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
 @media (max-width:960px){
   .rejilla{gap:20px 16px}
   .linea{height:auto;min-height:0;max-height:none}
-  .linea-texto{padding-block:0 32px;gap:24px}
-  .linea h1{font-size:clamp(3rem,15.4vw,6rem)}
+  .linea-texto{padding-block:0 32px;gap:20px}
+  .linea h1{font-size:clamp(2.7rem,min(15.4vw,7svh),6rem)}
   .linea h1 a{min-height:44px}
-  .trazo{position:relative;right:auto;width:100%;height:min(37svh,340px);margin-top:8px}
+  .trazo{position:relative;right:auto;width:100%;height:min(28svh,300px);margin-top:4px}
+  .linea-pie p{font-size:17px;margin-bottom:18px}
   .signo{grid-column:1/5;width:100%}
   .consulta-quien{grid-column:5/13}
   .consulta-quien p{margin-top:8px;font-size:1.02rem}
@@ -74,4 +75,11 @@ h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem)}
   .primera-foto{grid-column:1/-1;margin-right:calc(-1*var(--lado));margin-top:16px}
   .primera-foto2{grid-column:5/13}
   .dudas h2,.visita h2,.dudas .faq,.visita-datos{grid-column:1/-1}
+}
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .linea h1{font-size:15svh}
+  .linea-pie{max-width:44vw}
+  .trazo{position:absolute;right:var(--lado);top:8px;width:46%;height:calc(100svh - 120px)}
 }

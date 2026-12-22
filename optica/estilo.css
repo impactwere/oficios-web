@@ -92,3 +92,8 @@ h2{font-size:clamp(2.4rem,1.5rem + 3.4vw,4.8rem)}
   .ellos-rejilla{grid-template-columns:minmax(0,1fr)}
   .ellos figure:first-of-type,.ellos .aparato{grid-column:1/-1}
 }
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .l1{font-size:15vw}.l2{font-size:7.4vw}.l3{font-size:4.8vw}
+}

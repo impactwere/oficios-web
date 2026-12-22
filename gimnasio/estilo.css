@@ -107,3 +107,18 @@ h2{font-size:clamp(3.8rem,2rem + 6.4vw,9rem)}
   .sueltos ul{grid-template-columns:1fr}.sueltos li,.sueltos li:nth-child(n+4){grid-column:auto}
   .dudas-rejilla{grid-template-columns:minmax(0,1fr)}
 }
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .nave{min-height:0}
+  .portada{top:72px;bottom:20px;display:flex}
+  .portada h1{font-size:3rem}
+  .portada p{max-width:22em;margin:0 0 12px}
+  .cuota{right:auto;width:54vw;bottom:8px}
+  .cuota h2{font-size:1.9rem}
+  .cuota fieldset{margin-top:4px}
+  .opcion span{min-height:52px;padding:6px 10px}
+  .opcion small{display:none}
+  .precio{margin:6px 0}
+  .precio b{font-size:3.2rem}
+}
