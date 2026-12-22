@@ -5,7 +5,7 @@ export default {
   titulo: 'Centro de Salud Integral Alcarria · Podología, psicología, nutrición y logopedia en Guadalajara',
   descripcion: 'Centro de salud en Guadalajara con podología, estudio de la pisada, psicología, nutrición y logopedia. Pide cita por WhatsApp con Andrés, Sonia, Laura o Inés.',
   demoNota: 'el centro, el equipo, los precios y los datos',
-  tema: { marca: '#8f3434', marca2: '#722929', acento: '#F07070' },
+  tema: { marca: '#c92a10', marca2: '#141414', acento: '#ff9a85' },
   fuentes: { google: 'family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600', tit: 'Newsreader,Georgia,serif', txt: '"Public Sans",system-ui,sans-serif' },
   menu: { servicios: 'Consultas y precios' },
   cta: { corto: 'Pedir cita', largo: 'Pedir cita por WhatsApp' },

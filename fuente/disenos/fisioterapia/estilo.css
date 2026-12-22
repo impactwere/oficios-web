@@ -1,0 +1,108 @@
+/* Fisioterapia Henares: azul y fucsia de kinesiotape sobre escayola. Lo importante va escrito en cinta. */
+:root{
+  --azul:#2aa5df;--fucsia:#d62a63;--negra:#0c2230;--escayola:#efece7;
+  --fondo:var(--escayola);--tinta:var(--negra);--gris:#46545d;--linea:#0c223026;--acento:var(--negra);--sobre-acento:#fff;
+  --f-tit:"Bricolage Grotesque",system-ui,sans-serif;--f-txt:Onest,system-ui,sans-serif;
+  --menu-fondo:var(--azul);--radio:12px;
+}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;font-variation-settings:"opsz" 96}
+h2{font-size:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
+.henares .cab{position:absolute;left:0;right:0}
+.henares .marca{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+
+/* un trozo de kinesiotape: trama, esquinas redondas y una pizca de sombra */
+.cinta,.tira{--c:var(--fucsia);background:repeating-linear-gradient(90deg,#0000001c 0 1px,#0000 1px 4px),repeating-linear-gradient(0deg,#ffffff26 0 1px,#0000 1px 4px),var(--c);color:#fff;border-radius:12px;box-shadow:0 2px 3px #1a0a1040}
+.cinta{display:inline-block;padding:.12em .3em .2em;rotate:-1.6deg;clip-path:inset(-10% 100% -10% -2%)}
+.cinta.puesta{clip-path:inset(-10% -2% -10% -2%);transition:clip-path .7s var(--curva)}
+
+/* 1 · la figura: el escenario se queda fijo y el texto pasa por delante */
+.cuerpo{position:relative;background:var(--azul);display:grid;grid-template-columns:minmax(0,1fr)}
+.escena{grid-area:1/1;position:sticky;top:0;height:100svh;overflow:hidden}
+.paradas{grid-area:1/1;min-width:0;pointer-events:none}
+.figura{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;will-change:transform}
+.figura img,.figura>svg{position:absolute;inset:0;width:1024px;height:1536px;max-width:none}
+.figura>svg{mix-blend-mode:multiply}
+.puntos{transition:opacity .25s,visibility .25s}
+.puntos.fuera{opacity:0;visibility:hidden}
+.punto{position:absolute;transform:translate(-50%,-50%) scale(var(--k,1));display:grid;place-items:center;min-height:44px;padding:0 14px;background:var(--fucsia);color:#fff;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 3px #1a0a1055;transition:background-color .15s}
+.punto:hover,.punto:focus-visible{background:var(--negra)}
+.p-cuello{left:470px;top:236px}.p-hombro{left:690px;top:372px}.p-lumbares{left:508px;top:512px}.p-pelvis{left:508px;top:712px}.p-muslo{left:425px;top:930px}.p-pierna{left:618px;top:1130px}
+.portada,.zona{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
+.portada>*,.zona-caja{pointer-events:auto}
+.portada h1{pointer-events:none} /* su caja es más ancha que la letra y tapaba las etiquetas del cuerpo */
+.portada{justify-content:flex-end;padding-bottom:clamp(40px,9svh,96px)}
+.portada h1{font-size:clamp(4rem,1.6rem + 8.6vw,10.5rem);line-height:.86;max-width:4.4em;font-weight:800}
+.abre{margin-right:.06em}
+.portada p{max-width:25em;margin:28px 0;font-size:17px}
+.zona-caja{width:min(27rem,40vw)}
+.zona h2{font-size:clamp(3rem,1.4rem + 4.8vw,6.2rem);white-space:nowrap}
+.zona p{margin-top:28px;font-size:1.2rem}
+.zona .dato{margin:20px 0 26px;font-variant-numeric:tabular-nums}
+.zona .dato b{display:block;font-weight:600}
+.fin .zona-caja{width:min(34rem,46vw);padding-block:96px}
+.fin h2{font-size:clamp(2.4rem,1.4rem + 3.3vw,4.6rem)}
+.lista{margin:28px 0;border-top:1.5px solid var(--negra)}
+.lista li{display:grid;grid-template-columns:1fr 6.5rem 4rem;gap:12px;padding:12px 0;border-bottom:1px solid #0c223055;font-variant-numeric:tabular-nums}
+.lista b{text-align:right;font-weight:600}
+
+/* 2 · el equipo: tres tiras que cruzan la página */
+.equipo{padding-block:clamp(88px,14vh,160px);overflow:hidden}
+.bajada{margin-top:18px;font-size:1.2rem;color:var(--gris)}
+.tiras{margin-top:56px;display:grid;gap:20px}
+.tira{margin-left:-24px;clip-path:inset(-5% 100% -5% 0);border-radius:18px}
+.tira.puesta{clip-path:inset(-5% -2% -10% 0);transition:clip-path 1s var(--curva)}
+.t1{--c:var(--negra);width:92vw;rotate:-1deg}.t2{--c:var(--fucsia);width:80vw;rotate:.8deg}.t3{--c:#1476b2;width:97vw;rotate:-.5deg}
+.t2.puesta{transition-delay:.12s}.t3.puesta{transition-delay:.24s}
+.tira button{width:100%;display:grid;grid-template-columns:minmax(16rem,1fr) 1.2fr;gap:24px;align-items:center;padding:clamp(18px,3vh,32px) clamp(24px,5vw,72px) clamp(18px,3vh,32px) calc(var(--lado) + 24px)}
+.tira b{font:800 clamp(3.4rem,1.4rem + 6.6vw,8rem)/.9 var(--f-tit);letter-spacing:-.05em}
+.tira span{font-size:17px;max-width:26em}
+.tira button:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.tira :focus-visible{outline-color:#fff;outline-offset:-8px}
+
+/* 3 · la carrera */
+.carrera{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;color:#fff;background:#0c1418;--foco:#fff}
+.carrera>picture,.carrera>img,.carrera>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carrera::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0c141800,#0c1418e6)}
+.carrera-texto{position:relative;z-index:1;padding-block:48px clamp(48px,8vh,88px)}
+.carrera p{max-width:30em;margin:24px 0;font-size:1.2rem}
+.carrera .btn{background:#fff;color:var(--negra)}
+
+/* 4 y 5 */
+.dudas{padding-block:clamp(88px,14vh,160px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px)}
+.dudas-foto{margin-top:40px;border-radius:12px;overflow:hidden}
+.dudas-foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.visita{background:var(--azul);padding-block:clamp(72px,12vh,136px) 56px}
+.visita-rejilla{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px clamp(40px,7vw,120px);align-items:start}
+.visita .acciones{margin-top:28px}
+.pie{background:var(--azul)}
+
+@media (max-width:960px){
+  .portada{padding-bottom:16px;min-height:calc(100svh - 61px)}
+  .portada h1{font-size:clamp(3rem,15vw,5rem);max-width:none;line-height:.9}
+  .portada p{margin:10px 0 14px;font-size:17px}
+  .p-pierna{display:none}
+  .portada::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#2aa5df00,var(--azul) 46%);z-index:-1}
+  .portada{isolation:isolate}
+  .punto{font-size:14px;padding:0 11px}
+  .zona{justify-content:flex-end;padding-bottom:20px}
+  .zona-caja,.fin .zona-caja{width:100%;background:var(--escayola);border-radius:16px;padding:0 20px 20px}
+  .zona h2{font-size:clamp(2.4rem,11vw,3.6rem);margin-top:-.6em;white-space:normal}
+  .zona p{margin-top:16px;font-size:17px}
+  .zona .dato{margin:12px 0 16px}
+  .zona .btn{width:100%}
+  .fin{padding-top:46svh}
+  .lista{margin:16px 0}
+  .lista li{grid-template-columns:1fr auto 3.4rem;padding:9px 0;font-size:16px}
+  .tira{width:calc(100vw + 4px)!important}
+  .tira button{grid-template-columns:1fr;gap:8px}
+  .dudas-rejilla,.visita-rejilla{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.cinta,.tira{clip-path:none}}
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .portada h1{font-size:3.2rem;max-width:4.4em}
+  .portada p{max-width:19em}
+  .portada::before{content:none}
+}

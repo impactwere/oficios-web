@@ -10,269 +10,173 @@
 <meta name="description" content="Clínica de fisioterapia en Guadalajara: valoración, sesiones, osteopatía, punción seca, drenaje linfático, suelo pélvico y masaje deportivo. Pide cita por WhatsApp con Javier, Marta o Pablo.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#175855">
+<meta name="theme-color" content="#2aa5df">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Fisioterapia Henares · Guadalajara">
 <meta property="og:description" content="Clínica de fisioterapia en Guadalajara: valoración, sesiones, osteopatía, punción seca, drenaje linfático, suelo pélvico y masaje deportivo. Pide cita por WhatsApp con Javier, Marta o Pablo.">
-<meta property="og:image" content="assets/img/photo-f99935587-960.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/fisioterapia/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/fisio.css">
-<link rel="stylesheet" href="../css/sitio.css">
-<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
 <script src="chat.js"></script>
 </head>
-<body>
-<!-- Plantilla «Fisioterapia» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/fisioterapia.mjs,
-     servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
+<body class="henares">
+<!-- Plantilla «Fisioterapia» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/fisioterapia/,
+     textos en fuente/contenido/fisioterapia.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica de fisioterapia, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
-<header class="cab" id="cab">
+<header class="cab " id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="3.2" rx="1.4"/><rect x="7.4" y="6.2" width="9.2" height="3.2" rx="1.4"/><rect x="7" y="10.4" width="10" height="3.2" rx="1.4"/><rect x="7.4" y="14.6" width="9.2" height="3.2" rx="1.4"/><path d="M9 18.8h6l-1.4 3.2h-3.2z"/></svg>
-      <span>Henares<small>Fisioterapia</small></span>
-    </a>
+    <a class="marca" href="#principal"><span>Henares</span></a>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#servicios">Tratamientos y precios</a>
-      <a href="#cita">Cita por WhatsApp</a>
+      <a href="#z-cuello">Tratamientos</a>
       <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la clínica</a>
     </nav>
-    <button class="btn btn-p cab-cita" data-chat>Pedir cita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero pedir cita">Pedir cita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
-    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="principal">
+<main id="principal" tabindex="-1">
 
-<!-- 1 · Portada -->
-<section class="hero" data-enter>
-  <div class="wrap hero-rejilla">
-    <div class="hero-texto">
-      <p class="antetitulo">Fisioterapia en Guadalajara · Avenida del Ejército</p>
-      <h1>Fisioterapia en Guadalajara, con cita por WhatsApp</h1>
-      <p class="entrada">Espalda, cuello, rodilla o una lesión deportiva. Escribe qué te pasa y qué día te viene bien, y te damos las horas libres al momento.</p>
-      <div class="acciones">
-        <button class="btn btn-p btn-g" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>Pedir cita por WhatsApp</button>
-        <a class="btn btn-s btn-g" href="#servicios">Ver tratamientos</a>
-      </div>
-      <ul class="hechos">
-        <li><b>45 €</b> primera valoración</li>
-        <li><b>3</b> fisioterapeutas</li>
-        <li><b>Lun a vie</b> mañana y tarde</li>
-      </ul>
+<section class="cuerpo" id="cuerpo" aria-label="Tratamientos y precios, por zona del cuerpo">
+  <div class="escena" id="escena">
+    <div class="figura" id="figura">
+      <img src="figura-espalda.webp" alt="Escultura de escayola de una persona de espaldas" width="1024" height="1536" fetchpriority="high">
+      <svg id="cintas" viewBox="0 0 1024 1536" aria-hidden="true"><defs><pattern id="tejido" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(4)"><path d="M0 1.2h7M0 4.7h7" stroke="#fff" stroke-opacity=".2" stroke-width="1"/><path d="M1.7 0v7M5.2 0v7" stroke="#000" stroke-opacity=".12" stroke-width=".8"/></pattern></defs></svg>
+      <div class="puntos"><a class="punto p-cuello" href="#z-cuello" data-ver="cuello">Cuello</a><a class="punto p-hombro" href="#z-hombro" data-ver="hombro">Hombro</a><a class="punto p-lumbares" href="#z-lumbares" data-ver="lumbares">Lumbares</a><a class="punto p-pelvis" href="#z-pelvis" data-ver="pelvis">Suelo pélvico</a><a class="punto p-muslo" href="#z-muslo" data-ver="muslo">Muslos</a><a class="punto p-pierna" href="#z-pierna" data-ver="pierna">Piernas</a></div>
     </div>
-    <div class="hero-foto">
-      <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f99935587-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f99935587.webp" srcset="assets/img/photo-f99935587-500.webp 500w, assets/img/photo-f99935587-960.webp 960w, assets/img/photo-f99935587-1280.webp 1280w, assets/img/photo-f99935587.webp 1920w" sizes="(max-width: 899px) 100vw, 44vw" width="1920" height="1282" alt="El fisioterapeuta trata la espalda de un paciente tumbado de lado en la camilla" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="fisio"></picture>
-      <div class="charla" id="charla" aria-label="Ejemplo de conversación con el asistente">
-        <div class="charla-cab"><span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="3.2" rx="1.4"/><rect x="7.4" y="6.2" width="9.2" height="3.2" rx="1.4"/><rect x="7" y="10.4" width="10" height="3.2" rx="1.4"/><rect x="7.4" y="14.6" width="9.2" height="3.2" rx="1.4"/><path d="M9 18.8h6l-1.4 3.2h-3.2z"/></svg></span><span><b>Henares</b><small>en línea</small></span></div>
-        <div class="charla-cuerpo" id="charlaCuerpo">
-          <p class="cm yo">me duele la espalda, cita el lunes</p>
-          <p class="cm el">Para empezar te propongo la <b>primera valoración</b> (60 min, 45 €). El lunes tengo libre a las 9:30, 12:00 y 17:30.</p>
-          <p class="cm yo">17:30</p>
-          <p class="cm el">✅ Hecho. Lunes a las 17:30. Ven con ropa cómoda y trae tus informes si los tienes.</p>
-        </div>
-      </div>
+  </div>
+  <div class="paradas">
+  <div class="portada wrap" data-parada>
+    <h1><span class="abre">¿</span>Dónde te duele?</h1>
+    <p>Fisioterapia Henares, en la avenida del Ejército de Guadalajara. Señálalo en la figura o baja despacio.</p>
+    <button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button>
+  </div>
+  <article class="zona wrap" id="z-cuello" data-parada="cuello">
+    <div class="zona-caja">
+      <h2><span class="cinta">Cuello</span></h2>
+      <p>Dolor de cuello, de cabeza o de espalda. Pablo lo trata con osteopatía, en sesiones de 50 minutos.</p>
+      <p class="dato"><b>Osteopatía</b> 50 € · 50 min</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para osteopatía"><span data-rotulo>Pedir esta cita</span></button>
     </div>
+  </article>
+  <article class="zona wrap" id="z-hombro" data-parada="hombro">
+    <div class="zona-caja">
+      <h2><span class="cinta">Hombro</span></h2>
+      <p>Cuando hay un punto que tira y no suelta, una aguja fina en el sitio exacto. La hacen Javier y Pablo.</p>
+      <p class="dato"><b>Punción seca</b> 35 € · 30 min</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para punción seca"><span data-rotulo>Pedir esta cita</span></button>
+    </div>
+  </article>
+  <article class="zona wrap" id="z-lumbares" data-parada="lumbares">
+    <div class="zona-caja">
+      <h2><span class="cinta">Lumbares</span></h2>
+      <p>La sesión de siempre: espalda, cuello, rodilla o una lesión. Con el primero de los tres que tenga hueco.</p>
+      <p class="dato"><b>Sesión de fisioterapia</b> 40 € · 45 min</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para sesión de fisioterapia"><span data-rotulo>Pedir esta cita</span></button>
+    </div>
+  </article>
+  <article class="zona wrap" id="z-pelvis" data-parada="pelvis">
+    <div class="zona-caja">
+      <h2><span class="cinta">Suelo pélvico</span></h2>
+      <p>Embarazo, posparto o incontinencia. Marta hace la valoración y el tratamiento.</p>
+      <p class="dato"><b>Suelo pélvico</b> 45 € · 45 min</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para suelo pélvico"><span data-rotulo>Pedir esta cita</span></button>
+    </div>
+  </article>
+  <article class="zona wrap" id="z-muslo" data-parada="muslo">
+    <div class="zona-caja">
+      <h2><span class="cinta">Muslos</span></h2>
+      <p>Descarga muscular antes o después de competir. Javier sabe si te conviene hoy o pasado mañana.</p>
+      <p class="dato"><b>Masaje deportivo</b> 38 € · 45 min</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para masaje deportivo"><span data-rotulo>Pedir esta cita</span></button>
+    </div>
+  </article>
+  <article class="zona wrap" id="z-pierna" data-parada="pierna">
+    <div class="zona-caja">
+      <h2><span class="cinta">Piernas</span></h2>
+      <p>Drenaje manual para la retención de líquidos o después de una operación. Con Marta, una hora entera.</p>
+      <p class="dato"><b>Drenaje linfático</b> 45 € · 1 h</p>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para drenaje linfático"><span data-rotulo>Pedir esta cita</span></button>
+    </div>
+  </article>
+  <article class="zona fin wrap" data-parada="todo">
+    <div class="zona-caja">
+      <h2><span class="cinta">¿No sabes qué es?</span></h2>
+      <p>Lo normal. Ven a una primera valoración: exploramos, te decimos qué tienes y cuántas sesiones calculamos, y ya te llevas el primer tratamiento.</p>
+      <ul class="lista"><li><span>Primera valoración</span><span>1 h</span><b>45 €</b></li><li><span>Sesión de fisioterapia</span><span>45 min</span><b>40 €</b></li><li><span>Osteopatía</span><span>50 min</span><b>50 €</b></li><li><span>Punción seca</span><span>30 min</span><b>35 €</b></li><li><span>Drenaje linfático</span><span>1 h</span><b>45 €</b></li><li><span>Suelo pélvico</span><span>45 min</span><b>45 €</b></li><li><span>Masaje deportivo</span><span>45 min</span><b>38 €</b></li></ul>
+      <button type="button" class="btn" data-chat data-texto="Quiero cita para primera valoración"><span data-rotulo>Pedir la primera valoración</span></button>
+    </div>
+  </article>
   </div>
 </section>
 
-<!-- 2 · Servicios y precios -->
-<section class="bloque" id="servicios">
+<section class="equipo" id="equipo" aria-labelledby="t2">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Tratamientos y precios, con lo que dura cada sesión</h2>
-      <p>Si es tu primera vez, empieza por la valoración: exploramos, te decimos qué tienes y cuántas sesiones calculamos, y ya te llevas el primer tratamiento.</p>
-    </div>
-    <div class="trat-rejilla">
-      <ul class="tarifa" role="list">
-        <li><button data-chat data-texto="Quiero cita para primera valoración"><span class="t-n">Primera valoración<small>Primera visita: exploración, diagnóstico de fisioterapia y primer tratamiento · 1 h</small></span><span class="t-p">45 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para sesión de fisioterapia"><span class="t-n">Sesión de fisioterapia<small>Tratamiento de 45 minutos (espalda, cuello, rodilla, lesiones deportivas…) · 45 min</small></span><span class="t-p">40 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para osteopatía"><span class="t-n">Osteopatía<small>Sesión de osteopatía estructural y visceral · 50 min</small></span><span class="t-p">50 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para punción seca"><span class="t-n">Punción seca<small>Tratamiento de puntos gatillo con aguja (dentro de una sesión corta) · 30 min</small></span><span class="t-p">35 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para drenaje linfático"><span class="t-n">Drenaje linfático<small>Drenaje manual para retención de líquidos o tras una operación · 1 h</small></span><span class="t-p">45 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para suelo pélvico"><span class="t-n">Suelo pélvico<small>Valoración y tratamiento de suelo pélvico (embarazo, posparto, incontinencia) · 45 min</small></span><span class="t-p">45 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para masaje deportivo"><span class="t-n">Masaje deportivo<small>Descarga muscular antes o después de competir · 45 min</small></span><span class="t-p">38 €</span></button></li>
-      </ul>
-      <div class="trat-fotos">
-        <figure class="marco alto"><img src="assets/img/photo-f25937607.webp" srcset="assets/img/photo-f25937607-500.webp 500w, assets/img/photo-f25937607-960.webp 960w, assets/img/photo-f25937607.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="966" alt="La fisioterapeuta coloca un vendaje neuromuscular en el tobillo de un paciente" loading="lazy" decoding="async" data-source="stand-in" data-subject="vendaje"></figure>
-        <figure class="marco"><img src="assets/img/photo-f8302184-960.webp" srcset="assets/img/photo-f8302184-500.webp 500w, assets/img/photo-f8302184-960.webp 960w" sizes="(max-width: 899px) 50vw, 20vw" width="960" height="1280" alt="Vendaje neuromuscular azul en el cuello y la espalda" loading="lazy" decoding="async" data-source="stand-in" data-subject="vendaje"></figure>
-        <figure class="marco"><img src="assets/img/photo-f97181179.webp" srcset="assets/img/photo-f97181179-500.webp 500w, assets/img/photo-f97181179-960.webp 960w, assets/img/photo-f97181179.webp 1280w" sizes="(max-width: 899px) 50vw, 20vw" width="1280" height="806" alt="La fisioterapeuta venda la rodilla de una paciente sentada" loading="lazy" decoding="async" data-source="stand-in" data-subject="vendaje"></figure>
-      </div>
-    </div>
+    <h2 id="t2">Tres pares de manos</h2>
+    <p class="bajada">Los tres hacen la primera valoración. Después, cada uno lo suyo.</p>
+  </div>
+  <ul class="tiras">
+    <li class="tira t1"><button type="button" data-chat data-texto="Quiero cita con Javier"><b>Javier</b><span>Lesiones deportivas, punción seca y masaje deportivo.</span></button></li>
+    <li class="tira t2"><button type="button" data-chat data-texto="Quiero cita con Marta"><b>Marta</b><span>Suelo pélvico en embarazo y posparto, y drenaje linfático manual.</span></button></li>
+    <li class="tira t3"><button type="button" data-chat data-texto="Quiero cita con Pablo"><b>Pablo</b><span>Osteopatía, dolor de espalda y cuello, y punción seca.</span></button></li>
+  </ul>
+</section>
+
+<section class="carrera" id="deporte" aria-labelledby="t3">
+  <img src="assets/img/photo-f170138638.webp" srcset="assets/img/photo-f170138638-500.webp 500w, assets/img/photo-f170138638-960.webp 960w, assets/img/photo-f170138638.webp 1280w" sizes="100vw" width="1280" height="853" alt="Corredores en la salida con vendajes neuromusculares en las rodillas" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto">
+  <div class="wrap carrera-texto">
+    <h2 id="t3"><span class="cinta">¿Corres el domingo?</span></h2>
+    <p>Pide la descarga con margen. Y si vas a venir a menudo, el bono de cinco sesiones sale por 180&nbsp;€.</p>
+    <button type="button" class="btn" data-chat data-texto="¿Hacéis bonos?"><span data-rotulo>Preguntar por el bono</span></button>
   </div>
 </section>
 
-<!-- 3 · Cita por WhatsApp (el asistente) -->
-<section class="bloque oscuro" id="cita">
-  <div class="wrap cita-rejilla">
-    <div>
-      <h2>Tu cita por WhatsApp, aunque la clínica esté cerrada</h2>
-      <p class="entrada">El asistente contesta al momento, sabe qué hace cada fisioterapeuta y cuánto dura cada tratamiento, y solo ofrece huecos libres de verdad.</p>
-      <ol class="pasos">
-        <li><b>Cuéntale qué te pasa.</b> «Me duele la rodilla», «punción seca con Javier» o «mis citas».</li>
-        <li><b>Elige hora.</b> Ves los huecos que caben y reservas con un toque. Cambiar o anular es igual de fácil.</li>
-        <li><b>Ven preparado.</b> El día antes te llega un aviso con lo que conviene traer: ropa cómoda e informes.</li>
-      </ol>
-      <button class="btn btn-claro btn-g" data-chat>Probar el asistente ahora</button>
-    </div>
-    <div class="movil" aria-hidden="true">
-      <div class="movil-pantalla">
-        <div class="charla-cab"><span class="charla-av"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="3.2" rx="1.4"/><rect x="7.4" y="6.2" width="9.2" height="3.2" rx="1.4"/><rect x="7" y="10.4" width="10" height="3.2" rx="1.4"/><rect x="7.4" y="14.6" width="9.2" height="3.2" rx="1.4"/><path d="M9 18.8h6l-1.4 3.2h-3.2z"/></svg></span><span><b>Henares</b><small>en línea</small></span></div>
-        <div class="movil-chat">
-          <p class="cm yo">¿trabajáis con mutuas?</p>
-          <p class="cm el">Trabajamos con <b>Asisa, DKV y Sanitas</b>. Si tu seguro no cubre fisioterapia, te damos factura para que la presentes.</p>
-          <p class="cm yo">vale, sesión con marta el jueves</p>
-          <p class="cm el"><b>Sesión de fisioterapia</b> con Marta, jueves. Estas horas están libres:</p>
-          <div class="cm-botones"><span>10:15</span><span>18:00</span></div>
-          <p class="cm yo">18:00</p>
-          <p class="cm el">✅ Hecho. Jueves a las 18:00 con Marta. Te lo recuerdo el día antes.</p>
-        </div>
-      </div>
-    </div>
+<section class="dudas" id="preguntas" aria-labelledby="t4">
+  <div class="wrap dudas-rejilla">
+    <div><h2 id="t4">Antes de la primera sesión</h2><div class="dudas-foto"><img src="assets/img/recorte-tobillo.webp" alt="Unas manos colocan un vendaje neuromuscular en el tobillo de un paciente" width="680" height="510" loading="lazy" decoding="async"></div></div>
+    <div class="faq"><details><summary>¿Trabajáis con mutuas?</summary><p>Trabajamos con Asisa, DKV y Sanitas (consulta con tu póliza si cubre fisioterapia). Si no, te damos factura para que la reclames a tu seguro.</p></details>
+<details><summary>¿Necesito volante o receta?</summary><p>No hace falta volante ni receta para venir a fisioterapia. Si tu seguro te lo pide, eso sí, tráelo.</p></details>
+<details><summary>¿Qué llevo a la primera sesión?</summary><p>Ven con ropa cómoda. Si tienes informes, resonancias o radiografías, tráelos a la primera visita.</p></details>
+<details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de la lesión: en la primera valoración te decimos cuántas sesiones calculamos y cada cuánto.</p></details>
+<details><summary>¿Hacéis bonos?</summary><p>Bono de 5 sesiones: 180 € (36 € la sesión). Bono de 10: 340 €. Caducan a los 6 meses.</p></details>
+<details><summary>¿Venís a domicilio?</summary><p>Hacemos fisioterapia a domicilio en Guadalajara capital para personas que no pueden desplazarse: 55 € la sesión. Pídela hablando con nosotros.</p></details></div>
   </div>
 </section>
 
-<!-- 4 · Lesiones deportivas y descarga muscular -->
-<section class="bloque" id="deporte">
-  <div class="wrap dos">
-    <figure class="marco grande"><img src="assets/img/photo-f170138638.webp" srcset="assets/img/photo-f170138638-500.webp 500w, assets/img/photo-f170138638-960.webp 960w, assets/img/photo-f170138638.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="Corredores en la salida con vendajes neuromusculares en las rodillas" loading="lazy" decoding="async" data-source="stand-in" data-subject="deporte"></figure>
-    <div>
-      <h2>Lesiones deportivas y descarga muscular</h2>
-      <p class="entrada">Si corres, juegas o entrenas, Javier trata la lesión y te ayuda a volver sin recaer. Antes o después de competir, un masaje deportivo de 45 minutos.</p>
-      <ul class="lista-ok">
-        <li>Masaje deportivo: <b>38 €</b>, 45 minutos</li>
-        <li>Punción seca de puntos gatillo: <b>35 €</b></li>
-        <li>Bono de 5 sesiones: <b>180 €</b></li>
-      </ul>
-      <figure class="marco mini"><img src="assets/img/photo-f26094942-960.webp" srcset="assets/img/photo-f26094942-500.webp 500w, assets/img/photo-f26094942-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="1445" alt="Una fisioterapeuta da un masaje de hombros a un deportista en una prueba" loading="lazy" decoding="async" data-source="stand-in" data-subject="deporte"></figure>
-    </div>
+<section class="visita" id="visita" aria-labelledby="t5">
+  <div class="wrap visita-rejilla">
+    <h2 id="t5"><span class="cinta">Avenida del Ejército</span></h2>
+    <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>8:30 a 14:00 y 16:00 a 21:00</td></tr><tr><th scope="row">Sábados y domingos</th><td>Cerrado</td></tr></tbody></table>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+del+Ej%C3%A9rcito+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
   </div>
 </section>
-
-<!-- 5 · Osteopatía con Pablo y suelo pélvico con Marta -->
-<section class="bloque suave" id="especialidades">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2>Osteopatía con Pablo y suelo pélvico con Marta</h2>
-      <p>Cada uno con su agenda y su especialidad. Pide con quien quieras o con el primero que esté libre.</p>
-    </div>
-    <div class="par">
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f68933920-960.webp" srcset="assets/img/photo-f68933920-500.webp 500w, assets/img/photo-f68933920-960.webp 960w" sizes="(max-width: 899px) 100vw, 45vw" width="960" height="1463" alt="El osteópata trata la espalda de un paciente tumbado boca abajo" loading="lazy" decoding="async" data-source="stand-in" data-subject="osteopatia"></figure>
-        <h3>Osteopatía y espalda</h3>
-        <p>Sesión de osteopatía estructural y visceral de 50 minutos por 50 €, para dolor de espalda, cuello o cabeza.</p>
-        <button class="enlace" data-chat data-texto="Quiero cita de osteopatía con Pablo">Pedir cita con Pablo →</button>
-      </article>
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f97036893.webp" srcset="assets/img/photo-f97036893-500.webp 500w, assets/img/photo-f97036893-960.webp 960w, assets/img/photo-f97036893.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="853" alt="El fisioterapeuta trabaja con un paciente sobre una pelota de ejercicio" loading="lazy" decoding="async" data-source="stand-in" data-subject="ejercicio"></figure>
-        <h3>Suelo pélvico y drenaje</h3>
-        <p>Valoración y tratamiento de suelo pélvico en embarazo, posparto o incontinencia por 45 €, y drenaje linfático manual.</p>
-        <button class="enlace" data-chat data-texto="Quiero cita de suelo pélvico con Marta">Pedir cita con Marta →</button>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · Equipo -->
-<section class="bloque" id="equipo">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2>Javier, Marta y Pablo, cada uno con su agenda</h2>
-      <p>Cuando pides cita eliges con quién, o con cualquiera. Los tres hacen la primera valoración.</p>
-    </div>
-    <div class="equipo n3">
-      <article class="persona"><span class="ini" aria-hidden="true">J</span><h3>Javier</h3><p class="rol">Fisioterapia deportiva y punción seca</p><p>Lesiones deportivas, punción seca y masaje deportivo.</p><button class="enlace" data-chat data-texto="Quiero cita con Javier">Cita con Javier →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">M</span><h3>Marta</h3><p class="rol">Suelo pélvico y drenaje</p><p>Suelo pélvico en embarazo y posparto, y drenaje linfático manual.</p><button class="enlace" data-chat data-texto="Quiero cita con Marta">Cita con Marta →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">P</span><h3>Pablo</h3><p class="rol">Osteopatía y espalda</p><p>Osteopatía, dolor de espalda y cuello, y punción seca.</p><button class="enlace" data-chat data-texto="Quiero cita con Pablo">Cita con Pablo →</button></article>
-    </div>
-  </div>
-</section>
-
-<!-- 7 · Preguntas -->
-<section class="bloque suave" id="preguntas">
-  <div class="wrap dos dos-texto">
-    <div>
-      <h2>Lo que nos preguntáis antes de la primera sesión</h2>
-      <p class="entrada">Si la tuya no está, escríbela en el chat: el asistente la contesta o se la pasa a la clínica.</p>
-      <button class="btn btn-s" data-chat>Preguntar por WhatsApp</button>
-    </div>
-    <div class="faq">
-      <details><summary>¿Trabajáis con mutuas?</summary><p>Trabajamos con Asisa, DKV y Sanitas (consulta con tu póliza si cubre fisioterapia). Si no, te damos factura para que la reclames a tu seguro.</p></details>
-      <details><summary>¿Necesito volante o receta?</summary><p>No hace falta volante ni receta para venir a fisioterapia. Si tu seguro te lo pide, eso sí, tráelo.</p></details>
-      <details><summary>¿Qué llevo a la primera sesión?</summary><p>Ven con ropa cómoda. Si tienes informes, resonancias o radiografías, tráelos a la primera visita.</p></details>
-      <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de la lesión: en la primera valoración te decimos cuántas sesiones calculamos y cada cuánto.</p></details>
-      <details><summary>¿Hacéis bonos?</summary><p>Bono de 5 sesiones: 180 € (36 € la sesión). Bono de 10: 340 €. Caducan a los 6 meses.</p></details>
-      <details><summary>¿Venís a domicilio?</summary><p>Hacemos fisioterapia a domicilio en Guadalajara capital para personas que no pueden desplazarse: 55 € la sesión. Pídela hablando con nosotros.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · Visita -->
-<section class="bloque" id="visita">
-  <div class="wrap dos">
-    <div>
-      <h2>Ven a la clínica, en la avenida del Ejército</h2>
-      <p class="direccion">Avenida del Ejército<span>Guadalajara</span></p>
-      <table class="horario">
-        <caption>Horario</caption>
-        <tbody>
-          <tr><th scope="row">De lunes a viernes</th><td>8:30 a 14:00 y 16:00 a 21:00</td></tr>
-          <tr><th scope="row">Sábados y domingos</th><td>Cerrado</td></tr>
-        </tbody>
-      </table>
-      <div class="acciones">
-        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+del+Ej%C3%A9rcito+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
-        <button class="btn btn-s" data-chat>Escribir por WhatsApp</button>
-      </div>
-    </div>
-    <figure class="marco grande"><img src="assets/img/photo-f180110031.webp" srcset="assets/img/photo-f180110031-500.webp 500w, assets/img/photo-f180110031-960.webp 960w, assets/img/photo-f180110031.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="Sala de la clínica con camillas, cajones de ejercicio y material de rehabilitación" loading="lazy" decoding="async" data-source="stand-in" data-subject="clinica"></figure>
-  </div>
-</section>
-
-<!-- 9 · Cierre -->
-<section class="cierre">
-  <div class="wrap">
-    <p class="cierre-grande">Que el dolor no se quede a vivir.</p>
-    <p>Tu primera valoración, esta semana y sin llamar.</p>
-    <button class="btn btn-claro btn-g" data-chat data-texto="Quiero una primera valoración">Pedir mi cita ahora</button>
-  </div>
-</section>
-
 </main>
 
 <footer class="pie">
-  <div class="wrap pie-rejilla">
-    <div>
-      <p class="pie-marca">Fisioterapia Henares</p>
-      <p>Avenida del Ejército · Guadalajara</p>
-    </div>
-    <nav aria-label="Legal y equipo">
-      <a href="legal.html#aviso">Aviso legal</a>
-      <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#almacenamiento">Almacenamiento</a>
-      <a href="panel/">Acceso del equipo</a>
-    </nav>
-    <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
-  </div>
-  <div class="wrap pie-legal">
-    <p>Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Ugo_demaria-osteopata_asti-centro-riabilitazione-medico-hastafisio-15.jpg">Ugo Demaria</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kinesio_taping.jpg">U.S. Air Force photo by Airman 1st Class Alystria Maurer</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Kineziologinis_teipavimas.jpg">Jackfruitlove</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:%EC%9E%A5%EC%88%98%ED%8A%B8%EB%A0%88%EC%9D%BC%ED%88%AC%EC%96%B4_-_2025_-_P1247103.jpg">deok rae jo</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Physiotherapy_Centre.jpg">Kalyanamkaroti</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:MEDIMAX_Physiotherapy_Clinic_Tel_Aviv.jpg">Hilahalumit</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Retired_U.S._Navy_Chief_Gunner%27s_Mate_Hector_Varela,_left,_a_Navy-Coast_Guard_team_member,_receives_a_massage_from_Laura_Ryan,_a_staff_member_with_Adaptive_Athletic_Reconditioning,_before_he_participates_in_130512-N-DT940-055.jpg">MC1 Erica R. Gardner</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:%D0%AE%D1%80%D1%96%D0%B9_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B8%D1%87_%D0%B7%D0%B0_%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%BE%D1%8E.jpg">Білявина</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kinesio_taping_on_neck.jpg">Tilia</a> (Public domain). Más ejemplos: <a href="../">webs de los oficios</a>.</p>
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Kinesio_taping.jpg">U.S. Air Force photo by Airman 1st Class Alystria Maurer</a> (dominio público), <a href="https://commons.wikimedia.org/wiki/File:%EC%9E%A5%EC%88%98%ED%8A%B8%EB%A0%88%EC%9D%BC%ED%88%AC%EC%96%B4_-_2025_-_P1247103.jpg">deok rae jo</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). La figura de escayola es una imagen ilustrativa hecha con IA. Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 
-<!-- Chat de WhatsApp de la web: es el bot real del oficio funcionando en el navegador (bot.js) -->
 <div class="chat" id="chat" hidden>
   <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
     <div class="chat-cab">
       <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="3.2" rx="1.4"/><rect x="7.4" y="6.2" width="9.2" height="3.2" rx="1.4"/><rect x="7" y="10.4" width="10" height="3.2" rx="1.4"/><rect x="7.4" y="14.6" width="9.2" height="3.2" rx="1.4"/><path d="M9 18.8h6l-1.4 3.2h-3.2z"/></svg></span>
-      <span class="chat-quien"><b id="chatTitulo">Henares</b><small id="chatEstado">contesta al momento</small></span>
+      <span class="chat-quien"><b id="chatTitulo">Henares</b><small id="chatEstado">asistente automático</small></span>
       <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
-      <button class="chat-cerrar" id="chatCerrar" aria-label="Cerrar el chat">✕</button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
     <div class="chat-sug" id="chatSug"></div>
@@ -283,9 +187,10 @@
     <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de la clínica</a></p>
   </div>
 </div>
-<button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la clínica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la clínica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
 
 <link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
 <script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
 </body>
 </html>

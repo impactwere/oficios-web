@@ -7,11 +7,10 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const equipo = ['Recepción', ...((window.BOT?.negocio?.profesionales) || []).map((p) => p.nombre)];
   const n = window.BOT?.negocio || {};
-  const icono = n.marca?.icono || '';
   const f = document.createElement('div');
   f.className = 'acceso';
   f.innerHTML = `<form class="acceso-caja" aria-labelledby="accTit">
-    <div class="acceso-marca"><svg viewBox="0 0 24 24" aria-hidden="true">${icono}</svg><span>${esc(n.nombre || 'Negocio')}</span></div>
+    <div class="acceso-marca"><img src="../icono.svg" alt="" width="28" height="28"><span>${esc(n.nombre || 'Negocio')}</span></div>
     <h1 id="accTit">${esc(window.PANEL_DE || 'Panel del negocio')}</h1>
     <p>Citas, recordatorios y conversaciones del asistente de WhatsApp, en un solo sitio.</p>
     <fieldset><legend>¿Quién entra?</legend><div class="acceso-quien">${equipo.map((q, i) => `<label><input type="radio" name="quien" value="${esc(q)}" ${i === 0 ? 'checked' : ''}><span>${esc(q)}</span></label>`).join('')}</div></fieldset>

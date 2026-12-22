@@ -10,266 +10,133 @@
 <meta name="description" content="Escuela infantil en Guadalajara para peques de 16 semanas a 3 años: cocina propia, inglés cada día y cheque guardería. Pide tu visita por WhatsApp.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#66530e">
+<meta name="theme-color" content="#ffc7ae">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Escuela Infantil Pequeñines · Guadalajara">
 <meta property="og:description" content="Escuela infantil en Guadalajara para peques de 16 semanas a 3 años: cocina propia, inglés cada día y cheque guardería. Pide tu visita por WhatsApp.">
-<meta property="og:image" content="assets/img/photo-f12602136-960.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/escuela-infantil/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/escuela.css">
-<link rel="stylesheet" href="../css/sitio.css">
-<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
 <script src="chat.js"></script>
 </head>
-<body>
-<!-- Plantilla «Escuela infantil» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/escuela-infantil.mjs,
-     servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
+<body class="pequenines">
+<!-- Plantilla «Escuela infantil» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/escuela-infantil/,
+     textos en fuente/contenido/escuela-infantil.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu escuela infantil, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
-<header class="cab" id="cab">
+<header class="cab " id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="11" r="7"/><ellipse cx="12" cy="20" rx="6" ry="3.5"/></svg>
-      <span>Pequeñines<small>Escuela infantil</small></span>
-    </a>
+    <a class="marca" href="#principal"><span>Pequeñines</span></a>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#servicios">Visitas y cuotas</a>
-      <a href="#cita">Cita por WhatsApp</a>
-      <a href="#equipo">Equipo</a>
+      <a href="#dia">Un día aquí</a>
+      <a href="#cuotas">Cuotas</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la escuela</a>
     </nav>
-    <button class="btn btn-p cab-cita" data-chat>Pedir visita</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero visitar la escuela">Pedir visita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
-    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="principal">
+<main id="principal" tabindex="-1">
 
-<!-- 1 · Portada -->
-<section class="hero" data-enter>
-  <div class="wrap hero-rejilla">
-    <div class="hero-texto">
-      <p class="antetitulo">Escuela infantil en Guadalajara · Calle Juan Diges</p>
-      <h1>Escuela infantil de 0 a 3 años en Guadalajara, con visita por WhatsApp</h1>
-      <p class="entrada">Ven a conocer las aulas, la cocina y a las educadoras antes de decidir. Escribe qué día te viene bien y te damos las horas de visita libres.</p>
-      <div class="acciones">
-        <button class="btn btn-p btn-g" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>Pedir visita por WhatsApp</button>
-        <a class="btn btn-s btn-g" href="#servicios">Ver visitas y cuotas</a>
-      </div>
-      <ul class="hechos">
-        <li><b>16 semanas</b> a 3 años</li>
-        <li><b>7:30</b> a 17:30</li>
-        <li><b>Cocina</b> propia</li>
-      </ul>
-    </div>
-    <div class="hero-foto">
-      <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f12602136-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f12602136.webp" srcset="assets/img/photo-f12602136-500.webp 500w, assets/img/photo-f12602136-960.webp 960w, assets/img/photo-f12602136-1280.webp 1280w, assets/img/photo-f12602136.webp 1920w" sizes="(max-width: 899px) 100vw, 44vw" width="1920" height="1259" alt="La educadora con un grupo de niños en el rincón de juego del aula" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="aula"></picture>
-      <div class="charla" id="charla" aria-label="Ejemplo de conversación con el asistente">
-        <div class="charla-cab"><span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="11" r="7"/><ellipse cx="12" cy="20" rx="6" ry="3.5"/></svg></span><span><b>Pequeñines</b><small>en línea</small></span></div>
-        <div class="charla-cuerpo" id="charlaCuerpo">
-          <p class="cm yo">quiero visitar la escuela el jueves por la mañana</p>
-          <p class="cm el"><b>Visita a la escuela</b> (45 min) con María, la directora. El jueves tengo libre a las 10:00 y a las 11:30.</p>
-          <p class="cm yo">10:00</p>
-          <p class="cm el">✅ Hecho. Jueves a las 10:00. Podéis venir con el peque.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 2 · Servicios y precios -->
-<section class="bloque" id="servicios">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2>Visitas y cuotas, sin letra pequeña</h2>
-      <p>Jornada completa (hasta 8 horas): 380 € al mes. Media jornada: 260 €. Comedor: 95 €. Matrícula: 90 € al año. La visita, la reunión de matrícula y las tutorías no cuestan nada.</p>
-    </div>
-    <div class="trat-rejilla">
-      <ul class="tarifa" role="list">
-        <li><button data-chat data-texto="Quiero cita para visita a la escuela"><span class="t-n">Visita a la escuela<small>Visita guiada con la directora para conocer las aulas y resolver dudas · 45 min</small></span><span class="t-p">Gratis</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para reunión de matrícula"><span class="t-n">Reunión de matrícula<small>Para formalizar la plaza: documentos, cuotas y periodo de adaptación · 30 min</small></span><span class="t-p">Gratis</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para tutoría con la educadora"><span class="t-n">Tutoría con la educadora<small>Para familias de la escuela: cómo va el peque · 20 min</small></span><span class="t-p">Gratis</span></button></li>
-      </ul>
-      <div class="trat-fotos">
-        <figure class="marco alto"><img src="assets/img/photo-f156308880-960.webp" srcset="assets/img/photo-f156308880-500.webp 500w, assets/img/photo-f156308880-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="720" alt="Niños sentados en sus mesas de colores en un aula luminosa" loading="lazy" decoding="async" data-source="stand-in" data-subject="aula"></figure>
-        <figure class="marco"><img src="assets/img/photo-f146807361-500.webp" srcset="assets/img/photo-f146807361-500.webp 500w" sizes="(max-width: 899px) 50vw, 20vw" width="500" height="375" alt="Parque infantil con toboganes verdes rodeado de césped" loading="lazy" decoding="async" data-source="stand-in" data-subject="patio"></figure>
-        <figure class="marco"><img src="assets/img/photo-f138308724-960.webp" srcset="assets/img/photo-f138308724-500.webp 500w, assets/img/photo-f138308724-960.webp 960w" sizes="(max-width: 899px) 50vw, 20vw" width="960" height="723" alt="Edificio blanco de la escuela con ventanas de colores y zona de juegos" loading="lazy" decoding="async" data-source="stand-in" data-subject="escuela"></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · Cita por WhatsApp (el asistente) -->
-<section class="bloque oscuro" id="cita">
-  <div class="wrap cita-rejilla">
-    <div>
-      <h2>Tu visita por WhatsApp, aunque la escuela esté cerrada</h2>
-      <p class="entrada">El asistente contesta al momento, conoce las aulas, las cuotas y las ayudas, y solo ofrece horas de visita libres de verdad.</p>
-      <ol class="pasos">
-        <li><b>Cuéntale qué buscas.</b> «Plaza para un bebé de 8 meses», «visitar la escuela» o «mis citas».</li>
-        <li><b>Elige hora.</b> Ves los huecos de visita libres y reservas con un toque. Cambiar o anular es igual de fácil.</li>
-        <li><b>Ven a conocernos.</b> El día antes te llega un aviso. Podéis venir con el peque.</li>
-      </ol>
-      <button class="btn btn-claro btn-g" data-chat>Probar el asistente ahora</button>
-    </div>
-    <div class="movil" aria-hidden="true">
-      <div class="movil-pantalla">
-        <div class="charla-cab"><span class="charla-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="11" r="7"/><ellipse cx="12" cy="20" rx="6" ry="3.5"/></svg></span><span><b>Pequeñines</b><small>en línea</small></span></div>
-        <div class="movil-chat">
-          <p class="cm yo">¿aceptáis el cheque guardería?</p>
-          <p class="cm el">Sí. Somos <b>centro autorizado</b>: puedes usar el cheque guardería de tu empresa y la deducción por guardería en la renta.</p>
-          <p class="cm yo">vale, tutoría con silvia el martes</p>
-          <p class="cm el"><b>Tutoría con la educadora</b> con Silvia, martes. Estas horas están libres:</p>
-          <div class="cm-botones"><span>10:20</span><span>16:00</span></div>
-          <p class="cm yo">16:00</p>
-          <p class="cm el">✅ Hecho. Martes a las 16:00 con Silvia. Te lo recuerdo el día antes.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · Adaptación tranquila, cocina propia e inglés cada día -->
-<section class="bloque" id="adaptacion">
-  <div class="wrap dos">
-    <figure class="marco grande"><img src="assets/img/photo-f73006091.webp" srcset="assets/img/photo-f73006091-500.webp 500w, assets/img/photo-f73006091-960.webp 960w, assets/img/photo-f73006091.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="890" alt="Tres educadoras de paseo de la mano de los peques con gorros naranjas" loading="lazy" decoding="async" data-source="stand-in" data-subject="paseo"></figure>
-    <div>
-      <h2>Adaptación tranquila, cocina propia e inglés cada día</h2>
-      <p class="entrada">Los primeros días empiezan con una o dos horas y podéis quedaros en el aula. Comen lo que cocinamos aquí, con menús para alergias, y juegan en inglés con una educadora bilingüe.</p>
-      <ul class="lista-ok">
-        <li>Aulas de <b>0-1, 1-2 y 2-3</b> años</li>
-        <li>Menús para <b>alergias e intolerancias</b></li>
-        <li>Entrada flexible hasta las <b>9:30</b></li>
-      </ul>
-      <figure class="marco mini"><img src="assets/img/photo-f136889353-960.webp" srcset="assets/img/photo-f136889353-500.webp 500w, assets/img/photo-f136889353-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="540" alt="Edificio bajo de la escuela entre setos y árboles" loading="lazy" decoding="async" data-source="stand-in" data-subject="escuela"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · El aula de Silvia y el aula de Eva -->
-<section class="bloque suave" id="aulas">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2>El aula de Silvia y el aula de Eva</h2>
-      <p>Cada educadora con su grupo y su agenda de tutorías. Pide la tuya cuando quieras saber cómo va tu peque.</p>
-    </div>
-    <div class="par">
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f64204180.webp" srcset="assets/img/photo-f64204180-500.webp 500w, assets/img/photo-f64204180-960.webp 960w, assets/img/photo-f64204180.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="850" alt="Una educadora da de comer a un grupo de niños pequeños en el aula" loading="lazy" decoding="async" data-source="stand-in" data-subject="comedor"></figure>
-        <h3>Aula de 1 a 2 años</h3>
-        <p>Silvia acompaña los primeros pasos, las primeras palabras y la hora de comer.</p>
-        <button class="enlace" data-chat data-texto="Quiero una tutoría con Silvia">Pedir tutoría con Silvia →</button>
+<section class="dia" id="dia" aria-label="Un día en la escuela">
+  <div class="nave" data-paso="0">
+    <div class="lienzo" id="aula"><picture><source media="(max-width: 760px)" srcset="reserva-aula-m.webp"><img class="reserva" src="reserva-aula.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
+    <div class="wrap fichas">
+      <article class="momento activa portada">
+        <h1>Aquí se viene a jugar</h1>
+        <p>Escuela infantil en Guadalajara, desde las 16 semanas hasta los 3 años. Baja y te enseñamos un día entero.</p>
+        <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero visitar la escuela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir visita por WhatsApp</span></button><button type="button" class="btn btn-2" id="tirar">Tirar los bloques</button></div>
       </article>
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f22816801-960.webp" srcset="assets/img/photo-f22816801-500.webp 500w, assets/img/photo-f22816801-960.webp 960w" sizes="(max-width: 899px) 100vw, 45vw" width="960" height="1445" alt="Dos niños juegan a la rayuela pintada con tiza en la acera" loading="lazy" decoding="async" data-source="stand-in" data-subject="juego"></figure>
-        <h3>Aula de 2 a 3 años</h3>
-        <p>Eva prepara el paso al cole con juego, cuentos y canciones en inglés. Quedan plazas en esta aula.</p>
-        <button class="enlace" data-chat data-texto="Quiero una tutoría con Eva">Pedir tutoría con Eva →</button>
-      </article>
+      <article class="momento" id="m-1"><h2>Entráis sin prisa</h2><p>Abrimos a las 7:30 y podéis llegar hasta las 9:30. Los primeros días son de una o dos horas, y os quedáis en el aula.</p></article>
+      <article class="momento" id="m-2"><h2>Aquí se llama giraffe</h2><p>Inglés cada día con una educadora bilingüe, a base de canciones y juegos.</p></article>
+      <article class="momento" id="m-3"><h2>Comen lo que cocinamos</h2><p>Cocina propia, menús para cada edad y dietas para alergias e intolerancias.</p></article>
+      <article class="momento" id="m-4"><h2>Silencio, que duermen</h2><p>Cada día os contamos qué ha comido, cuánto ha dormido y a qué ha jugado.</p></article>
+      <article class="momento" id="m-5"><h2>Y a casa</h2><p>La media jornada sale desde las 12:30. La completa, hasta las 17:30.</p></article>
     </div>
+    <nav class="indice" aria-label="Momentos del día"><ol><li><a href="#m-1" data-paso-a="1">Entrada</a></li><li><a href="#m-2" data-paso-a="2">Inglés</a></li><li><a href="#m-3" data-paso-a="3">Comedor</a></li><li><a href="#m-4" data-paso-a="4">Siesta</a></li><li><a href="#m-5" data-paso-a="5">Salida</a></li></ol></nav>
   </div>
 </section>
 
-<!-- 6 · Equipo -->
-<section class="bloque" id="equipo">
-  <div class="wrap">
-    <div class="cabeza">
-      <h2>María, Silvia y Eva, el equipo de la escuela</h2>
-      <p>María os enseña la escuela y lleva la matrícula. Silvia y Eva hacen las tutorías de su aula.</p>
+<section class="cuotas" id="cuotas" aria-labelledby="t2">
+  <form class="wrap cuotas-rejilla" id="cuota" data-precios='{"completa":380,"media":260,"comedor":95,"matricula":90}'>
+    <div class="cuotas-elige">
+      <h2 id="t2">¿Cuánto es al mes?</h2>
+      <fieldset><legend class="oculto">Jornada</legend>
+        <label class="ficha-opcion"><input type="radio" name="jornada" value="media"><span>Media jornada</span></label>
+        <label class="ficha-opcion"><input type="radio" name="jornada" value="completa" checked><span>Jornada completa</span></label>
+      </fieldset>
+      <label class="ficha-opcion comedor"><input type="checkbox" name="comedor" checked><span>Con comedor</span></label>
     </div>
-    <div class="equipo n3">
-      <article class="persona"><span class="ini" aria-hidden="true">M</span><h3>María</h3><p class="rol">Directora</p><p>Visitas a la escuela y reuniones de matrícula.</p><button class="enlace" data-chat data-texto="Quiero cita con María">Cita con María →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">S</span><h3>Silvia</h3><p class="rol">Educadora del aula de 1-2 años</p><p>Tutorías de su aula y visitas.</p><button class="enlace" data-chat data-texto="Quiero cita con Silvia">Cita con Silvia →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">E</span><h3>Eva</h3><p class="rol">Educadora del aula de 2-3 años</p><p>Tutorías de su aula.</p><button class="enlace" data-chat data-texto="Quiero cita con Eva">Cita con Eva →</button></article>
+    <div class="cuotas-total">
+      <p class="total" aria-live="polite"><span id="total">475</span>&nbsp;€</p>
+      <p>Matrícula de 90&nbsp;€ una vez al año. Aceptamos cheque guardería, y venir a vernos no cuesta nada.</p>
+      <button id="pedir-cuota" type="button" class="btn" data-chat data-texto="¿Cuánto cuesta al mes?"><span data-rotulo>Preguntar por esta plaza</span></button>
     </div>
-  </div>
+  </form>
 </section>
 
-<!-- 7 · Preguntas -->
-<section class="bloque suave" id="preguntas">
-  <div class="wrap dos dos-texto">
+<section class="aulas" id="aulas" aria-labelledby="t3">
+  <div class="wrap aulas-rejilla">
+    <div class="aulas-foto"><img src="assets/img/photo-f22816801-960.webp" srcset="assets/img/photo-f22816801-500.webp 500w, assets/img/photo-f22816801-960.webp 960w" sizes="(max-width: 899px) 100vw, 42vw" width="960" height="1445" alt="Dos niños de espaldas juegan a la rayuela pintada con tiza en la acera" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"></div>
     <div>
-      <h2>Lo que nos preguntáis antes de la visita</h2>
-      <p class="entrada">Si la tuya no está, escríbela en el chat: el asistente la contesta o se la pasa a la escuela.</p>
-      <button class="btn btn-s" data-chat>Preguntar por WhatsApp</button>
-    </div>
-    <div class="faq">
-      <details><summary>¿Quedan plazas?</summary><p>Para el curso que viene abrimos la reserva en marzo. Ahora mismo quedan plazas en el aula de 2-3 años y lista de espera en la de bebés. En la visita te decimos la situación exacta para la edad de tu peque.</p></details>
-      <details><summary>¿Hay ayudas o cheque guardería?</summary><p>Somos centro autorizado: puedes usar el cheque guardería de tu empresa y la deducción por guardería en la renta. El aula de 2-3 años tiene ayuda de la Junta: te explicamos cómo pedirla.</p></details>
-      <details><summary>¿Desde qué edad?</summary><p>Aceptamos peques desde las 16 semanas hasta los 3 años, en aulas de 0-1, 1-2 y 2-3 años.</p></details>
-      <details><summary>¿Cómo es el comedor?</summary><p>Tenemos cocina propia y menús adaptados a cada edad, con dietas para alergias e intolerancias (con informe médico).</p></details>
-      <details><summary>¿Cómo es la adaptación?</summary><p>Los primeros días hacemos un periodo de adaptación progresivo (empezando con 1-2 horas) y podéis quedaros con el peque en el aula al principio.</p></details>
-      <details><summary>¿Qué tengo que llevar?</summary><p>Pañales, toallitas, una muda completa marcada con su nombre y, para los más pequeños, chupete y biberón si los usan.</p></details>
+      <h2 id="t3">Tres aulas</h2>
+      <ul class="aulas-lista">
+        <li><b>0 a 1</b><span>Bebés desde las 16 semanas. Ahora hay lista de espera.</span></li>
+        <li><b>1 a 2</b><span>Con Silvia. Primeros pasos y primeras palabras.</span></li>
+        <li><b>2 a 3</b><span>Con Eva. Quedan plazas, y tiene ayuda de la Junta.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- 8 · Visita -->
-<section class="bloque" id="visita">
-  <div class="wrap dos">
-    <div>
-      <h2>Ven a conocernos, en la calle Juan Diges</h2>
-      <p class="direccion">Calle Juan Diges<span>Guadalajara</span></p>
-      <table class="horario">
-        <caption>Horario</caption>
-        <tbody>
-          <tr><th scope="row">De lunes a viernes</th><td>7:30 a 17:30</td></tr>
-          <tr><th scope="row">Visitas</th><td>de 10:00 a 12:30 y de 15:30 a 17:00</td></tr>
-          <tr><th scope="row">Agosto</th><td>Cerrado</td></tr>
-        </tbody>
-      </table>
-      <div class="acciones">
-        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Juan+Diges+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
-        <button class="btn btn-s" data-chat>Escribir por WhatsApp</button>
-      </div>
-    </div>
-    <figure class="marco grande"><img src="assets/img/photo-f155565589-960.webp" srcset="assets/img/photo-f155565589-500.webp 500w, assets/img/photo-f155565589-960.webp 960w" sizes="(max-width: 899px) 100vw, 50vw" width="960" height="636" alt="Fachada de la escuela con jardín y árboles en otoño" loading="lazy" decoding="async" data-source="stand-in" data-subject="escuela"></figure>
-  </div>
+<section class="paseo" aria-labelledby="t4">
+  <div class="paseo-foto"><img src="assets/img/photo-f73006091.webp" srcset="assets/img/photo-f73006091-500.webp 500w, assets/img/photo-f73006091-960.webp 960w, assets/img/photo-f73006091.webp 1280w" sizes="100vw" width="1280" height="890" alt="Tres educadoras de paseo de la mano de los peques con gorros naranjas" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"></div>
+  <div class="wrap paseo-texto"><h2 id="t4">Ven con el peque</h2><p>María, la directora, os enseña la escuela en 45 minutos. De lunes a viernes, de 10:00 a 12:30 y de 15:30 a 17:00.</p><button type="button" class="btn" data-chat data-texto="Quiero visitar la escuela"><span data-rotulo>Elegir día de visita</span></button></div>
 </section>
 
-<!-- 9 · Cierre -->
-<section class="cierre">
-  <div class="wrap">
-    <p class="cierre-grande">Conócenos antes de decidir.</p>
-    <p>Pide tu visita esta semana, sin llamar.</p>
-    <button class="btn btn-claro btn-g" data-chat data-texto="Quiero visitar la escuela">Pedir mi visita</button>
-  </div>
+<section class="dudas" id="preguntas" aria-labelledby="t5">
+  <div class="wrap dudas-rejilla"><h2 id="t5">Lo que pregunta todo el mundo</h2><div class="faq"><details><summary>¿Quedan plazas?</summary><p>Para el curso que viene abrimos la reserva en marzo. Ahora mismo quedan plazas en el aula de 2-3 años y lista de espera en la de bebés. En la visita te decimos la situación exacta para la edad de tu peque.</p></details>
+<details><summary>¿Hay ayudas o cheque guardería?</summary><p>Somos centro autorizado: puedes usar el cheque guardería de tu empresa y la deducción por guardería en la renta. El aula de 2-3 años tiene ayuda de la Junta: te explicamos cómo pedirla.</p></details>
+<details><summary>¿Desde qué edad?</summary><p>Aceptamos peques desde las 16 semanas hasta los 3 años, en aulas de 0-1, 1-2 y 2-3 años.</p></details>
+<details><summary>¿Cómo es el comedor?</summary><p>Tenemos cocina propia y menús adaptados a cada edad, con dietas para alergias e intolerancias (con informe médico).</p></details>
+<details><summary>¿Cómo es la adaptación?</summary><p>Los primeros días hacemos un periodo de adaptación progresivo (empezando con 1-2 horas) y podéis quedaros con el peque en el aula al principio.</p></details>
+<details><summary>¿Qué tengo que llevar?</summary><p>Pañales, toallitas, una muda completa marcada con su nombre y, para los más pequeños, chupete y biberón si los usan.</p></details></div></div>
 </section>
 
+<section class="visita" id="visita" aria-labelledby="t6">
+  <div class="wrap dudas-rejilla">
+    <h2 id="t6">Calle Juan Diges</h2>
+    <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>7:30 a 17:30</td></tr><tr><th scope="row">Visitas</th><td>de 10:00 a 12:30 y de 15:30 a 17:00</td></tr><tr><th scope="row">Agosto</th><td>Cerrado</td></tr></tbody></table>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero visitar la escuela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir visita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Juan+Diges+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="pie">
-  <div class="wrap pie-rejilla">
-    <div>
-      <p class="pie-marca">Escuela Infantil Pequeñines</p>
-      <p>Calle Juan Diges · Guadalajara</p>
-    </div>
-    <nav aria-label="Legal y equipo">
-      <a href="legal.html#aviso">Aviso legal</a>
-      <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#almacenamiento">Almacenamiento</a>
-      <a href="panel/">Acceso del equipo</a>
-    </nav>
-    <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
-  </div>
-  <div class="wrap pie-legal">
-    <p>Web de demostración: la escuela, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:ADO_5721.jpg">user:ozgurmulazimoglu</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Bacabal,_Franciscan_school,_preschool_class.jpg">Gerda Arendt</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Daycare_Attendee.jpg">Shadowguy97</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toddler_hopscotch.jpg">Ilya Haykinson</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Nursery_school,_Higashi_Honganji,_Kyoto.jpg">MichaelMaggs</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kindergarten_%E2%80%9CAln%C4%ABtis%E2%80%9D_in_Jelgava.jpg">Андрей Романенко</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Playground_at_William_Henry_Harrison_Park.jpg">SnugPancake</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Kindergarten_Manzen.jpg">Ursman83</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:D-5-64-000-4439_Adam-Kraft-Stra%C3%9Fe_8_a_N%C3%BCrnberg_20241027_0005.jpg">Tilman2007</a> (CC BY-SA 4.0). Más ejemplos: <a href="../">webs de los oficios</a>.</p>
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: la escuela, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Toddler_hopscotch.jpg">Ilya Haykinson</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Nursery_school,_Higashi_Honganji,_Kyoto.jpg">MichaelMaggs</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 
-<!-- Chat de WhatsApp de la web: es el bot real del oficio funcionando en el navegador (bot.js) -->
 <div class="chat" id="chat" hidden>
   <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
     <div class="chat-cab">
       <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="11" r="7"/><ellipse cx="12" cy="20" rx="6" ry="3.5"/></svg></span>
-      <span class="chat-quien"><b id="chatTitulo">Pequeñines</b><small id="chatEstado">contesta al momento</small></span>
+      <span class="chat-quien"><b id="chatTitulo">Pequeñines</b><small id="chatEstado">asistente automático</small></span>
       <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
-      <button class="chat-cerrar" id="chatCerrar" aria-label="Cerrar el chat">✕</button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
     <div class="chat-sug" id="chatSug"></div>
@@ -280,9 +147,10 @@
     <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de la escuela</a></p>
   </div>
 </div>
-<button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la escuela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la escuela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
 
 <link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
 <script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
 </body>
 </html>

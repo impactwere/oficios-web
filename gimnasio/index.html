@@ -10,260 +10,121 @@
 <meta name="description" content="Gimnasio en Cuenca con sala de musculación, cardio y clases colectivas. Date de alta, reserva tus clases y pide una visita de prueba por WhatsApp.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#165a38">
+<meta name="theme-color" content="#0e0f10">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Atalaya Fitness · Cuenca">
 <meta property="og:description" content="Gimnasio en Cuenca con sala de musculación, cardio y clases colectivas. Date de alta, reserva tus clases y pide una visita de prueba por WhatsApp.">
-<meta property="og:image" content="assets/img/photo-f65498798-960.webp">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/gimnasio/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/gimnasio.css">
-<link rel="stylesheet" href="../css/sitio.css">
-<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
 <script src="chat.js"></script>
 </head>
-<body>
-<!-- Plantilla «Gimnasio» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/gimnasio.mjs,
-     servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
+<body class="atalaya">
+<!-- Plantilla «Gimnasio» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/gimnasio/,
+     textos en fuente/contenido/gimnasio.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu gimnasio, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
-<header class="cab" id="cab">
+<header class="cab " id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg>
-      <span>Atalaya<small>Gimnasio</small></span>
-    </a>
+    <a class="marca" href="#principal"><span>Atalaya</span></a>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#servicios">Cuotas</a>
-      <a href="#cita">Clases por WhatsApp</a>
+      <a href="#barra">Tu cuota</a>
+      <a href="#clases">Clases</a>
+      <a href="#sueltos">Pases</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de recepción</a>
     </nav>
-    <button class="btn btn-p cab-cita" data-chat>Apuntarme</button>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero darme de alta">Apuntarme</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
-    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="principal">
+<main id="principal" tabindex="-1">
 
-<!-- 1 · Portada -->
-<section class="hero" data-enter>
-  <div class="wrap hero-rejilla">
-    <div class="hero-texto">
-      <p class="antetitulo">Gimnasio en Cuenca · Calle del Olmo</p>
-      <h1>Gimnasio en Cuenca con sala, clases y alta por WhatsApp</h1>
-      <p class="entrada">Pregunta precios, reserva tu plaza en las clases o pide una visita de prueba: el asistente contesta al momento, también a las once de la noche.</p>
-      <div class="acciones">
-        <button class="btn btn-p btn-g" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>Apuntarme por WhatsApp</button>
-        <a class="btn btn-s btn-g" href="#servicios">Ver las cuotas</a>
-      </div>
-      <ul class="hechos">
-        <li><b>29,90 €</b> al mes, solo sala</li>
-        <li><b>36,90 €</b> con clases ilimitadas</li>
-        <li><b>7</b> tipos de clase</li>
-      </ul>
+<section class="barra" id="barra" aria-label="Tu cuota">
+  <div class="nave">
+    <div class="lienzo" id="hierro"><picture><source media="(max-width: 760px)" srcset="reserva-hierro-m.webp"><img class="reserva" src="reserva-hierro.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
+    <div class="paso portada activa">
+      <h1>Nadie empieza con cien kilos</h1>
+      <div class="portada-pie"><p>Gimnasio en Cuenca, en la calle del Olmo: 800&nbsp;m² de sala y siete tipos de clase. La visita de prueba es gratis.</p>
+      <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero probar el gimnasio gratis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Visita de prueba gratis</span></button><button type="button" class="btn btn-2 gas" id="levanta">Mantén para levantar</button><a class="baja" href="#cuota" data-a-cuota>Ver las cuotas</a></div></div>
     </div>
-    <div class="hero-foto">
-      <img src="assets/img/photo-f65498798-960.webp" srcset="assets/img/photo-f65498798-500.webp 500w, assets/img/photo-f65498798-960.webp 960w" sizes="(max-width: 899px) 100vw, 44vw" width="960" height="721" alt="Discos de colores y bancos en la sala de musculación" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="sala">
-      <div class="charla" id="charla" aria-label="Ejemplo de conversación con el asistente">
-        <div class="charla-cab"><span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg></span><span><b>Atalaya</b><small>en línea</small></span></div>
-        <div class="charla-cuerpo" id="charlaCuerpo">
-          <p class="cm yo">¿qué clases hay el martes por la tarde?</p>
-          <p class="cm el">El martes por la tarde: <b>Small-Group 17:00</b>, <b>Combo 18:00</b>, <b>Gap 19:00</b> y <b>Pilates 20:00</b>. ¿Te reservo plaza en alguna?</p>
-          <p class="cm yo">pilates</p>
-          <p class="cm el">✅ Plaza reservada en <b>Pilates</b> el martes a las 20:00. Si no puedes venir, cancélala desde aquí y la plaza pasa al siguiente.</p>
-        </div>
-      </div>
-    </div>
+    <form class="paso cuota" id="cuota" data-cuotas='{"matricula":15,"basico":{"nombre":"Plan Básico","mes":29.9,"trimestre":84},"medio":{"nombre":"Plan Medio","mes":36.9,"trimestre":99,"anual":29}}'>
+      <h2>Carga tu cuota</h2>
+      <fieldset><legend class="oculto">Qué incluye</legend><label class="opcion rojo"><input type="radio" name="plan" value="basico"><span><b>Solo sala</b><small>Peso libre, máquinas y cardio</small></span></label><label class="opcion azul"><input type="radio" name="plan" value="medio" checked><span><b>Sala y clases</b><small>Todas las que quieras</small></span></label></fieldset>
+      <fieldset><legend class="oculto">Cómo se paga</legend><label class="opcion acero"><input type="radio" name="pago" value="mensual" checked><span><b>Mes a mes</b><small>Matrícula de 15 €</small></span></label><label class="opcion amarillo"><input type="radio" name="pago" value="trimestral"><span><b>Trimestre</b><small>Matrícula gratis</small></span></label><label class="opcion verde" id="op-anual"><input type="radio" name="pago" value="anual"><span><b>Un año</b><small>Pagando cada mes</small></span></label></fieldset>
+      <p class="precio" aria-live="polite"><b id="cifra">36,90 €</b><span id="nota">Al mes. Y 15 € de matrícula, una sola vez.</span></p>
+      <button id="pedir-cuota" type="button" class="btn" data-chat data-texto="Quiero darme de alta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Apuntarme así</span></button>
+    </form>
   </div>
 </section>
 
-<!-- 2 · Servicios y precios -->
-<section class="bloque" id="servicios">
+<section class="clases" id="clases" aria-labelledby="t2">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Cuotas claras, sin letra pequeña</h2>
-      <p>Elige solo sala o sala con todas las clases. Con el pago trimestral o anual, la matrícula es gratis.</p>
-    </div>
-    <div class="trat-rejilla">
-      <ul class="tarifa" role="list">
-        <li><button data-chat data-texto="Quiero saber más de plan básico"><span class="t-n">Plan Básico<small>Sala fitness: musculación, maquinaria guiada, peso libre y cardio. Trimestral: 84 €</small></span><span class="t-p">29,90 €/mes</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de plan medio"><span class="t-n">Plan Medio<small>Sala + clases colectivas ilimitadas. Trimestral: 99 €</small></span><span class="t-p">36,90 €/mes</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de plan medio anual"><span class="t-n">Plan Medio anual<small>Pago anual fraccionado, sin matrícula</small></span><span class="t-p">29 €/mes</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de matrícula"><span class="t-n">Matrícula<small>Una sola vez, con el pago mensual (gratis con el trimestral o el anual)</small></span><span class="t-p">15 €</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de entrada de un día"><span class="t-n">Entrada de un día<small>Para entrenar un día sin cuota</small></span><span class="t-p">8 €</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de bono de una semana"><span class="t-n">Bono de una semana<small>7 días seguidos</small></span><span class="t-p">22 €</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de bono de 10 clases"><span class="t-n">Bono de 10 clases<small>Caduca a los 3 meses</small></span><span class="t-p">42 €</span></button></li>
-        <li><button data-chat data-texto="Quiero saber más de entrenamiento personal"><span class="t-n">Entrenamiento personal<small>Bono de 5 sesiones (10 sesiones: 260 €)</small></span><span class="t-p">140 €</span></button></li>
-      </ul>
-      <div class="trat-fotos">
-        <figure class="marco alto"><img src="assets/img/photo-f194319963.webp" srcset="assets/img/photo-f194319963-500.webp 500w, assets/img/photo-f194319963-960.webp 960w, assets/img/photo-f194319963.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="854" alt="Mancuernas en su estante junto a una persona entrenando" loading="lazy" decoding="async" data-source="stand-in" data-subject="mancuernas"></figure>
-        <figure class="marco"><img src="assets/img/photo-f194512735.webp" srcset="assets/img/photo-f194512735-500.webp 500w, assets/img/photo-f194512735-960.webp 960w, assets/img/photo-f194512735.webp 1280w" sizes="(max-width: 899px) 50vw, 20vw" width="1280" height="854" alt="Cintas de correr en la zona de cardio" loading="lazy" decoding="async" data-source="stand-in" data-subject="cardio"></figure>
-        <figure class="marco"><img src="assets/img/photo-f65498190.webp" srcset="assets/img/photo-f65498190-500.webp 500w, assets/img/photo-f65498190-960.webp 960w, assets/img/photo-f65498190.webp 1280w" sizes="(max-width: 899px) 50vw, 20vw" width="1280" height="961" alt="Estantería de mancuernas de varios pesos" loading="lazy" decoding="async" data-source="stand-in" data-subject="pesos"></figure>
-      </div>
-    </div>
+    <div class="clases-cab"><h2 id="t2">Clases</h2><div class="dias" role="group" aria-label="Día"><button type="button" data-dia="1" aria-pressed="false">Lunes</button><button type="button" data-dia="2" aria-pressed="false">Martes</button><button type="button" data-dia="3" aria-pressed="false">Miércoles</button><button type="button" data-dia="4" aria-pressed="false">Jueves</button><button type="button" data-dia="5" aria-pressed="false">Viernes</button></div></div>
+    <ul data-clases="1"><li><button type="button" data-chat data-texto="Quiero reservar Fitness el lunes a las 10:00"><span class="hora">10:00</span><b>Fitness</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el lunes a las 11:00"><span class="hora">11:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el lunes a las 12:00"><span class="hora">12:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el lunes a las 17:00"><span class="hora">17:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Fitness el lunes a las 18:00"><span class="hora">18:00</span><b>Fitness</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Abdomen el lunes a las 18:45"><span class="hora">18:45</span><b>Abdomen</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el lunes a las 19:15"><span class="hora">19:15</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li></ul>
+    <ul data-clases="2" hidden><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el martes a las 09:00"><span class="hora">09:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Step el martes a las 10:00"><span class="hora">10:00</span><b>Step</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el martes a las 11:00"><span class="hora">11:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el martes a las 17:00"><span class="hora">17:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Combo el martes a las 18:00"><span class="hora">18:00</span><b>Combo</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Gap el martes a las 19:00"><span class="hora">19:00</span><b>Gap</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el martes a las 20:00"><span class="hora">20:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li></ul>
+    <ul data-clases="3" hidden><li><button type="button" data-chat data-texto="Quiero reservar Combo el miércoles a las 10:00"><span class="hora">10:00</span><b>Combo</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Fitness el miércoles a las 11:00"><span class="hora">11:00</span><b>Fitness</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el miércoles a las 12:00"><span class="hora">12:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el miércoles a las 17:00"><span class="hora">17:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Fitness el miércoles a las 18:00"><span class="hora">18:00</span><b>Fitness</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Abdomen el miércoles a las 18:45"><span class="hora">18:45</span><b>Abdomen</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el miércoles a las 19:15"><span class="hora">19:15</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li></ul>
+    <ul data-clases="4" hidden><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el jueves a las 09:00"><span class="hora">09:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Step el jueves a las 10:00"><span class="hora">10:00</span><b>Step</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el jueves a las 11:00"><span class="hora">11:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el jueves a las 17:00"><span class="hora">17:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Combo el jueves a las 18:00"><span class="hora">18:00</span><b>Combo</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Gap el jueves a las 19:00"><span class="hora">19:00</span><b>Gap</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el jueves a las 20:00"><span class="hora">20:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li></ul>
+    <ul data-clases="5" hidden><li><button type="button" data-chat data-texto="Quiero reservar Small-Group el viernes a las 09:00"><span class="hora">09:00</span><b>Small-Group</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Combo el viernes a las 10:00"><span class="hora">10:00</span><b>Combo</b><span class="reserva-clase">Reservar plaza</span></button></li><li><button type="button" data-chat data-texto="Quiero reservar Pilates el viernes a las 11:00"><span class="hora">11:00</span><b>Pilates</b><span class="reserva-clase">Reservar plaza</span></button></li></ul>
+    <p class="nota-clases">Con el Plan Medio son ilimitadas. Hay 25 plazas por clase y lista de espera.</p>
   </div>
 </section>
 
-<!-- 3 · Cita por WhatsApp (el asistente) -->
-<section class="bloque oscuro" id="cita">
-  <div class="wrap cita-rejilla">
-    <div>
-      <h2>Tus clases y tu cuota, desde el mismo chat</h2>
-      <p class="entrada">El asistente reserva plaza en las clases, te apunta a la lista de espera si está completa y te manda el enlace de pago al darte de alta. Recepción lo ve todo en su panel.</p>
-      <ol class="pasos">
-        <li><b>Pregunta lo que quieras.</b> «¿Cuánto cuesta?», «¿qué clases hay mañana?» o «quiero probar el gimnasio».</li>
-        <li><b>Reserva o date de alta.</b> Eliges clase y hora con un toque. Para el alta, el asistente te pide tus datos y te manda el enlace de pago.</li>
-        <li><b>Recepción lo confirma.</b> El pago y las reservas aparecen en el panel del gimnasio, y te llega la confirmación por el chat.</li>
-      </ol>
-      <button class="btn btn-claro btn-g" data-chat>Probar el asistente ahora</button>
-    </div>
-    <div class="movil" aria-hidden="true">
-      <div class="movil-pantalla">
-        <div class="charla-cab"><span class="charla-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg></span><span><b>Atalaya</b><small>en línea</small></span></div>
-        <div class="movil-chat">
-          <p class="cm yo">quiero darme de alta</p>
-          <p class="cm el">¡Genial! 💪 ¿Qué plan quieres? <b>Plan Básico</b> (solo sala) o <b>Plan Medio</b> (sala + clases ilimitadas).</p>
-          <div class="cm-botones"><span>Plan Básico</span><span>Plan Medio</span></div>
-          <p class="cm yo">Plan Medio</p>
-          <p class="cm el">Perfecto. ¿Pago <b>mensual</b> o <b>trimestral</b>? Con el trimestral la matrícula es gratis.</p>
-          <p class="cm yo">trimestral</p>
-          <p class="cm el">Te mando el <b>enlace de pago seguro</b>. En cuanto recepción lo confirme, ya eres socio ✅</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · Clases colectivas con plaza reservada -->
-<section class="bloque" id="clases">
-  <div class="wrap dos">
-    <figure class="marco grande"><img src="assets/img/photo-f66129852.webp" srcset="assets/img/photo-f66129852-500.webp 500w, assets/img/photo-f66129852-960.webp 960w, assets/img/photo-f66129852.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="Entrenador levantando una pesa rusa en la sala de entrenamiento" loading="lazy" decoding="async" data-source="stand-in" data-subject="clase"></figure>
-    <div>
-      <h2>Clases colectivas con plaza reservada</h2>
-      <p class="entrada">Fitness, Step, Pilates, Combo, Gap, Abdomen y Small-Group, de lunes a viernes. Con el Plan Medio son ilimitadas: solo hay que reservar la plaza.</p>
-      <ul class="lista-ok">
-        <li><b>7 tipos de clase</b> para empezar suave o ir a tope</li>
-        <li>Aforo de <b>25 plazas</b>, con lista de espera</li>
-        <li>Pregunta «¿qué clases hay hoy?» en el chat</li>
-      </ul>
-      <figure class="marco mini"><img src="assets/img/photo-f590288-960.webp" srcset="assets/img/photo-f590288-500.webp 500w, assets/img/photo-f590288-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="720" alt="Pesa rusa negra apoyada en el suelo" loading="lazy" decoding="async" data-source="stand-in" data-subject="pesa"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · Pruébalo antes de apuntarte -->
-<section class="bloque suave" id="prueba">
+<section class="sueltos" id="sueltos" aria-labelledby="t3">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Pruébalo antes de apuntarte</h2>
-      <p>Una visita de prueba gratis para ver la sala y las clases, o un pase de día si quieres entrenar sin cuota.</p>
-    </div>
-    <div class="par">
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f177355807.webp" srcset="assets/img/photo-f177355807-500.webp 500w, assets/img/photo-f177355807-960.webp 960w, assets/img/photo-f177355807.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="853" alt="Persona haciendo press de banca en el rack con discos de colores" loading="lazy" decoding="async" data-source="stand-in" data-subject="fuerza"></figure>
-        <h3>Visita de prueba gratis</h3>
-        <p>Eliges día y hora en el chat y recepción te enseña el gimnasio. Sin compromiso.</p>
-        <button class="enlace" data-chat data-texto="Quiero probar el gimnasio gratis">Pedir mi visita de prueba →</button>
-      </article>
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f154402502.webp" srcset="assets/img/photo-f154402502-500.webp 500w, assets/img/photo-f154402502-960.webp 960w, assets/img/photo-f154402502.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="853" alt="Persona atándose las zapatillas en el banco del vestuario" loading="lazy" decoding="async" data-source="stand-in" data-subject="vestuario"></figure>
-        <h3>Vestuarios y taquillas</h3>
-        <p>Taquillas gratis con tu candado o de alquiler por meses. Pregunta en el chat qué llevar el primer día.</p>
-        <button class="enlace" data-chat data-texto="¿Qué tengo que llevar?">Qué llevar el primer día →</button>
-      </article>
-    </div>
+    <h2 id="t3">Sin cuota también se entrena</h2>
+    <ul><li><button type="button" data-chat data-texto="Quiero un pase de un día"><b>8 €</b><span>Un día</span></button></li><li><button type="button" data-chat data-texto="Quiero el bono de una semana"><b>22 €</b><span>Siete días seguidos</span></button></li><li><button type="button" data-chat data-texto="Quiero el bono de 10 clases"><b>42 €</b><span>Diez clases, en tres meses</span></button></li><li><button type="button" data-chat data-texto="Quiero información del entrenamiento personal"><b>140 €</b><span>Cinco sesiones con entrenador</span></button></li><li><button type="button" data-chat data-texto="Quiero información del entrenamiento personal"><b>260 €</b><span>Diez sesiones con entrenador</span></button></li></ul>
   </div>
 </section>
 
-
-
-<!-- 7 · Preguntas -->
-<section class="bloque suave" id="preguntas">
-  <div class="wrap dos dos-texto">
-    <div>
-      <h2>Lo que nos preguntáis antes de apuntaros</h2>
-      <p class="entrada">Si la tuya no está, escríbela en el chat: el asistente la contesta o se la pasa a recepción.</p>
-      <button class="btn btn-s" data-chat>Preguntar por WhatsApp</button>
-    </div>
-    <div class="faq">
-      <details><summary>¿Hay que reservar las clases?</summary><p>Sí: las clases colectivas y la Sala Small-Group son *con reserva previa*. La reserva se abre *72 horas antes* de cada clase y la puedes hacer por aquí mismo o en la app *Atalaya Fitness*. Si no vas a poder ir, cancélala con tiempo para que otra persona aproveche la plaza. Para la sala fitness no hace falta reservar.</p></details>
-      <details><summary>¿Cuánto es la matrícula?</summary><p>La matrícula son *15 €* y se paga una sola vez, con la primera cuota mensual. *Es gratis* si te apuntas con el pago trimestral, anual o anual fraccionado.</p></details>
-      <details><summary>¿Puedo probar antes de apuntarme?</summary><p>¡Sí! Puedes *probar gratis* nuestras instalaciones y servicios antes de apuntarte: reserva tu visita aquí mismo. Y si quieres entrenar unos días sin cuota mensual, tienes la *entrada de un día* por 8 € o el *bono de 1 semana* por 22 € (7 días seguidos).</p></details>
-      <details><summary>¿Qué tengo que llevar?</summary><p>Ropa y calzado deportivo, una toalla y algo de agua. Si quieres taquilla, las hay gratuitas (trae tu candado) o de alquiler desde 2 €/mes. En la app tienes tu plan de entrenamiento personalizado gratis.</p></details>
-      <details><summary>Tengo una lesión, ¿puedo apuntarme?</summary><p>Puede venir gente de cualquier edad y forma física: las clases de intensidad media (Pilates, Fitness, Gap, Abdomen) son un buen comienzo y en la app tienes un plan adaptado a ti. Si tienes una lesión, un embarazo o algún problema de salud, consúltalo antes con tu médico y coméntalo en recepción.</p></details>
-      <details><summary>¿Cómo me doy de baja?</summary><p>La baja se pide por email a *hola@atalaya.example* o firmando el documento de baja en recepción, y siempre *antes del día 1* del mes en que quieres que sea efectiva. Por ejemplo, para no pagar abril, tramítala antes de que acabe marzo.
-
-Si tienes cualquier duda con el trámite, recepción te ayuda.</p></details>
-    </div>
-  </div>
+<section class="prueba" aria-labelledby="t4">
+  <div class="prueba-foto"><img src="assets/img/photo-f110616913-960.webp" srcset="assets/img/photo-f110616913-500.webp 500w, assets/img/photo-f110616913-960.webp 960w" sizes="100vw" width="960" height="720" alt="Sala de musculación con racks rojos, bancos y discos" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"></div>
+  <div class="wrap prueba-texto"><h2 id="t4">Ven a verlo antes</h2><p>Eliges día y hora en el chat y recepción te enseña la sala. Sin compromiso.</p><button type="button" class="btn" data-chat data-texto="Quiero probar el gimnasio gratis"><span data-rotulo>Pedir mi visita gratis</span></button></div>
 </section>
 
-<!-- 8 · Visita -->
-<section class="bloque" id="visita">
-  <div class="wrap dos">
-    <div>
-      <h2>Ven a entrenar a la Calle del Olmo</h2>
-      <p class="direccion">Calle del Olmo<span>Cuenca</span></p>
-      <table class="horario">
-        <caption>Horario</caption>
-        <tbody>
-          <tr><th scope="row">Lunes a viernes</th><td>07:30–22:00</td></tr>
-          <tr><th scope="row">Sábados</th><td>09:00–14:00</td></tr>
-          <tr><th scope="row">Domingos y festivos</th><td>09:00–13:00</td></tr>
-        </tbody>
-      </table>
-      <div class="acciones">
-        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Olmo+Cuenca" target="_blank" rel="noopener">Cómo llegar</a>
-        <button class="btn btn-s" data-chat>Escribir por WhatsApp</button>
-      </div>
-    </div>
-    <figure class="marco grande"><img src="assets/img/photo-f110616913-960.webp" srcset="assets/img/photo-f110616913-500.webp 500w, assets/img/photo-f110616913-960.webp 960w" sizes="(max-width: 899px) 100vw, 50vw" width="960" height="720" alt="Sala de musculación con racks rojos, bancos y discos" loading="lazy" decoding="async" data-source="stand-in" data-subject="sala"></figure>
-  </div>
+<section class="dudas" id="preguntas" aria-labelledby="t5">
+  <div class="wrap dudas-rejilla"><h2 id="t5">Antes de apuntarte</h2><div class="faq"><details><summary>¿Hay que reservar las clases?</summary><p>Sí: las clases colectivas y la Sala Small-Group son *con reserva previa*. La reserva se abre *72 horas antes* de cada clase y la puedes hacer por aquí mismo o en la app *Atalaya Fitness*. Si no vas a poder ir, cancélala con tiempo para que otra persona aproveche la plaza. Para la sala fitness no hace falta reservar.</p></details>
+<details><summary>¿Cuánto es la matrícula?</summary><p>La matrícula son *15 €* y se paga una sola vez, con la primera cuota mensual. *Es gratis* si te apuntas con el pago trimestral, anual o anual fraccionado.</p></details>
+<details><summary>¿Puedo probar antes de apuntarme?</summary><p>¡Sí! Puedes *probar gratis* nuestras instalaciones y servicios antes de apuntarte: reserva tu visita aquí mismo. Y si quieres entrenar unos días sin cuota mensual, tienes la *entrada de un día* por 8 € o el *bono de 1 semana* por 22 € (7 días seguidos).</p></details>
+<details><summary>¿Qué tengo que llevar?</summary><p>Ropa y calzado deportivo, una toalla y algo de agua. Si quieres taquilla, las hay gratuitas (trae tu candado) o de alquiler desde 2 €/mes. En la app tienes tu plan de entrenamiento personalizado gratis.</p></details>
+<details><summary>Tengo una lesión, ¿puedo apuntarme?</summary><p>Puede venir gente de cualquier edad y forma física: las clases de intensidad media (Pilates, Fitness, Gap, Abdomen) son un buen comienzo y en la app tienes un plan adaptado a ti. Si tienes una lesión, un embarazo o algún problema de salud, consúltalo antes con tu médico y coméntalo en recepción.</p></details>
+<details><summary>¿Cómo me doy de baja?</summary><p>La baja se pide por email a *hola@atalaya.example* o firmando el documento de baja en recepción, y siempre *antes del día 1* del mes en que quieres que sea efectiva. Por ejemplo, para no pagar abril, tramítala antes de que acabe marzo.
+
+Si tienes cualquier duda con el trámite, recepción te ayuda.</p></details></div></div>
 </section>
 
-<!-- 9 · Cierre -->
-<section class="cierre">
-  <div class="wrap">
-    <p class="cierre-grande">Empieza esta semana.</p>
-    <p>Pide tu visita de prueba o date de alta en un minuto.</p>
-    <button class="btn btn-claro btn-g" data-chat data-texto="Quiero darme de alta">Quiero apuntarme</button>
+<section class="visita" id="visita" aria-labelledby="t6">
+  <div class="wrap dudas-rejilla">
+    <h2 id="t6">Calle del Olmo, Cuenca</h2>
+    <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">Lunes a viernes</th><td>07:30–22:00</td></tr><tr><th scope="row">Sábados</th><td>09:00–14:00</td></tr><tr><th scope="row">Domingos y festivos</th><td>09:00–13:00</td></tr></tbody></table>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero darme de alta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Darme de alta por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Olmo+Cuenca" target="_blank" rel="noopener">Cómo llegar</a></div></div>
   </div>
 </section>
-
 </main>
 
 <footer class="pie">
-  <div class="wrap pie-rejilla">
-    <div>
-      <p class="pie-marca">Atalaya Fitness</p>
-      <p>Calle del Olmo · Cuenca</p>
-    </div>
-    <nav aria-label="Legal y equipo">
-      <a href="legal.html#aviso">Aviso legal</a>
-      <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#almacenamiento">Almacenamiento</a>
-      <a href="panel/">Acceso del equipo</a>
-    </nav>
-    <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
-  </div>
-  <div class="wrap pie-legal">
-    <p>Web de demostración: el gimnasio, las cuotas, el horario y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Kettlebell_workout.jpg">Rafaelqcn</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kettlebell_truebalance_romeike.jpg">Detlef Romeike</a> (CC BY-SA 2.5), <a href="https://commons.wikimedia.org/wiki/File:Young_blonde_woman_running_on_a_treadmill_in_the_gym_closeup.jpg">Shixart1985</a> (CC BY 2.0, 2 fotos), <a href="https://commons.wikimedia.org/wiki/File:MCAS_Iwakuni_Women%E2%80%99s_Power_Lifting_(9352356).jpg">U.S. Marine Corps photo by Lance Cpl. Siwan Lewis</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Fit_to_fight-_NSFC_locker_installation_completion_(7540317).jpg">U.S. Air Force photo by Airman 1st Class Jordan Lazaro</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg">Santeri Viinamäki</a> (CC BY-SA 4.0, 2 fotos), <a href="https://commons.wikimedia.org/wiki/File:Turner_Hall_Milwaukee_weights_room.jpg">James Steakley</a> (CC BY-SA 4.0). Más ejemplos: <a href="../">webs de los oficios</a>.</p>
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: el gimnasio, las cuotas, el horario y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Turner_Hall_Milwaukee_weights_room.jpg">James Steakley</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 
-<!-- Chat de WhatsApp de la web: es el bot real del oficio funcionando en el navegador (bot.js) -->
 <div class="chat" id="chat" hidden>
   <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
     <div class="chat-cab">
       <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg></span>
-      <span class="chat-quien"><b id="chatTitulo">Atalaya</b><small id="chatEstado">contesta al momento</small></span>
+      <span class="chat-quien"><b id="chatTitulo">Atalaya</b><small id="chatEstado">asistente automático</small></span>
       <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
-      <button class="chat-cerrar" id="chatCerrar" aria-label="Cerrar el chat">✕</button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
     <div class="chat-sug" id="chatSug"></div>
@@ -274,9 +135,10 @@ Si tienes cualquier duda con el trámite, recepción te ayuda.</p></details>
     <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de recepción</a></p>
   </div>
 </div>
-<button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de el gimnasio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de el gimnasio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
 
 <link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
 <script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
 </body>
 </html>

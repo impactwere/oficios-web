@@ -5,10 +5,10 @@ export default {
   titulo: 'Academia Alcázar Idiomas · Inglés, francés y alemán en Guadalajara, con prueba de nivel gratis',
   descripcion: 'Academia de idiomas en Guadalajara: inglés, francés y alemán desde los 4 años, preparación de Cambridge y refuerzo escolar. Prueba de nivel y clase de prueba gratis por WhatsApp.',
   demoNota: 'la academia, el profesorado, los precios y los datos',
-  tema: { marca: '#5f7420', marca2: '#4c5c19', acento: '#C9E26A' },
+  tema: { marca: '#c8102e', marca2: '#17130f', acento: '#ffc61a' },
   fuentes: { google: 'family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600', tit: '"Space Grotesk",system-ui,sans-serif', txt: '"IBM Plex Sans",system-ui,sans-serif' },
   menu: { servicios: 'Clases y precios' },
-  cta: { corto: 'Reservar prueba', largo: 'Reservar prueba por WhatsApp' },
+  cta: { corto: 'Reservar prueba', frase: 'Quiero la prueba de nivel', largo: 'Reservar prueba por WhatsApp' },
   chat: {
     saludo: 'Hola 👋 Soy el asistente de Alcázar Idiomas. Reserva tu prueba de nivel, pregunta precios o escribe «mis citas».',
     sugerencias: ['Prueba de nivel el martes por la tarde', 'Clase de prueba con Claire', '¿Preparáis el B2 de Cambridge?', 'Mis citas', '¿Desde qué edad tenéis grupos?'],

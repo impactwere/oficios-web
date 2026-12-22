@@ -1,0 +1,124 @@
+/* generado por fuente/generar.mjs desde fuente/disenos/peluqueria/estilo.css: no editar aquí */
+/* Peluquería Malva: rosa malva, ciruela y cobre. Letra altísima y estrecha, como un mechón. */
+:root{
+  --malva:#e3b0cb;--ciruela:#3a0d26;--cobre:#a83d0c;--piel:#fbf1f6;
+  --fondo:var(--piel);--tinta:var(--ciruela);--gris:#6b4459;--linea:#3a0d2633;--acento:var(--ciruela);--sobre-acento:#fff;
+  --f-tit:"Six Caps","Arial Narrow",sans-serif;--f-txt:"Instrument Sans",system-ui,sans-serif;
+  --menu-fondo:var(--malva);--radio:0;
+}
+h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04;text-transform:uppercase;letter-spacing:.005em}
+.abre{display:inline-block;margin-right:.13em}
+
+/* la barra va sobre la melena */
+.malva .cab{position:absolute;left:0;right:0;color:var(--ciruela)}
+.malva .marca{font-size:2.4rem;text-transform:uppercase;letter-spacing:.02em}
+.malva .menu,.malva .cab-panel{background:var(--malva)}
+.malva .menu{padding-inline:6px}
+.malva .menu-boton{background:var(--malva)}
+@media (max-width:960px){.malva .menu{padding-inline:var(--lado)}.malva .marca{background:var(--malva);padding:0 12px;min-height:44px}}
+
+/* 1 · la melena */
+.melena{position:relative;height:calc(100svh - 34px);min-height:620px;max-height:1100px;background:var(--malva);overflow:hidden;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M6 6h32v9H6zM8 15v22M12 15v22M16 15v22M20 15v22M24 15v22M28 15v22M32 15v22M36 15v22' fill='%233a0d26' stroke='%233a0d26' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 22 30,grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gigante{position:absolute;left:36.5%;right:0;bottom:0;text-align:center;font:400 min(98svh,53vw)/.79 var(--f-tit);color:var(--ciruela);letter-spacing:.012em;white-space:nowrap}
+.melena .lienzo{position:absolute;inset:0;pointer-events:none}
+.melena-pie{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;padding-bottom:32px;pointer-events:none}
+.melena-pie>*{pointer-events:auto}
+.melena-texto{max-width:min(30rem,31vw)}
+.melena h1{font:600 clamp(1.7rem,1.2rem + 1.5vw,2.6rem)/1.06 var(--f-txt);letter-spacing:-.025em}
+.melena-texto p{margin-top:14px;font-size:17px}
+.mesa{background:var(--piel);padding:16px;display:grid;grid-template-columns:auto auto;gap:14px 20px;align-items:center;cursor:default}
+.tijeras{grid-column:1/-1;display:flex;gap:4px}
+.tijera{min-height:46px;padding:0 16px;font-weight:600;transition:background-color .15s,color .15s}
+.tijera:hover{background:#3a0d2614}
+.tijera[aria-pressed="true"]{background:var(--ciruela);color:#fff}
+.tonos{display:flex;gap:2px}
+.tono{width:44px;height:44px;display:grid;place-items:center}
+.tono::before{content:"";width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--piel),0 0 0 2px var(--piel);transition:box-shadow .15s}
+.tono[aria-pressed="true"]::before{box-shadow:0 0 0 3px var(--piel),0 0 0 5px var(--ciruela)}
+.tono-castano::before{background:linear-gradient(105deg,#24110a,#5b3018 45%,#a36a3d)}.tono-cobre::before{background:linear-gradient(105deg,#4a1505,#b2430f 45%,#f08c45)}
+.tono-rubio::before{background:linear-gradient(105deg,#8a5a20,#d09a45 45%,#fff0b8)}.tono-negro::before{background:linear-gradient(105deg,#07060a,#1d1a22 45%,#5d5b70)}
+.tono-malva::before{background:linear-gradient(105deg,#3d0f2e,#9a3472 45%,#ffb0dc)}
+.ficha{display:flex;flex-direction:column;line-height:1.3}
+.ficha b{font-weight:600}.ficha span{color:var(--gris);font-variant-numeric:tabular-nums}
+.mesa .btn{grid-column:1/-1}
+
+/* 2 · los largos */
+.largos{padding-block:clamp(88px,14vh,160px)}
+.bajada{max-width:46ch;margin-top:20px;font-size:17px;color:var(--gris)}
+.mechones{margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--linea)}
+.mechones li{border-bottom:1px solid var(--linea)}
+.mechones button{width:100%;display:grid;grid-template-columns:minmax(12rem,1.1fr) 3fr 6.5rem 7.5rem;gap:8px 24px;align-items:center;min-height:62px;transition:background-color .15s}
+.mechones button:hover{background:#fff}
+.mechones .n{grid-column:1;grid-row:1;font-weight:600;font-size:17px;padding-left:4px}
+.mechones .d{color:var(--gris);text-align:right}
+.mechones .p{font-weight:600;font-size:17px;text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
+.mechon{grid-column:2;height:26px;justify-self:start;width:calc(var(--m)/150*100%);clip-path:polygon(0 6%,calc(100% - 90px) 0,calc(100% - 30px) 26%,100% 62%,calc(100% - 26px) 66%,calc(100% - 100px) 100%,0 94%);background:repeating-linear-gradient(180deg,#c9561b 0 1.4px,#7c2706 1.4px 2.2px,#e98a4b 2.2px 2.9px,#8f3009 2.9px 4.1px);transform-origin:0 50%;transition:transform .5s var(--curva)}
+.mechones button:hover .mechon{transform:scaleY(1.25) skewX(-6deg)}
+.m-15{--m:15}.m-30{--m:30}.m-45{--m:45}.m-60{--m:60}.m-90{--m:90}.m-120{--m:120}.m-150{--m:150}
+
+/* 3 · el tinte: la foto entera, y el texto en su mitad negra */
+.espejo{position:relative;min-height:min(92svh,860px);background:#101010;color:#fff;display:grid;align-items:end}
+.espejo-foto,.espejo-foto img{position:absolute;inset:0;width:100%;height:100%}
+.espejo-foto img{object-fit:cover;object-position:30% 50%}
+.espejo-texto{position:relative;margin-left:auto;width:min(36rem,46vw);padding:clamp(32px,6vw,88px) var(--lado) clamp(48px,8vh,88px) 0}
+.espejo-texto h2{font-size:clamp(4rem,2.4rem + 5.6vw,8rem)}
+.espejo-texto p{margin:24px 0 28px;font-size:17px}
+
+/* 4 · los tres */
+.tres{background:var(--cobre);color:#fff;padding-block:clamp(80px,12vh,136px) 0;--foco:#fff}
+.sillones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+.sillones li+li{border-left:1px solid #ffffff55}
+.sillones button{width:100%;height:100%;display:flex;flex-direction:column;gap:16px;padding:24px 24px 0;overflow:hidden}
+.sillones li:first-child button{padding-left:0}
+.sillones span{order:-1;font-size:17px;max-width:28ch;min-height:5.2em}
+.sillones b{font:400 min(25vw,25rem)/1 var(--f-tit);text-transform:uppercase;margin-bottom:.05em;transition:transform .45s var(--curva)}
+.sillones button:hover b,.sillones button:focus-visible b{transform:translateY(-4%)}
+
+/* 5 · dudas */
+.dudas{padding-block:clamp(88px,14vh,160px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px)}
+
+/* 6 · la calle */
+.calle{background:var(--malva)}
+.calle-foto{height:min(64svh,620px)}
+.calle-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.calle-datos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(40px,7vw,120px);padding-block:clamp(48px,8vh,88px);align-items:end}
+.calle-datos .acciones{grid-column:2}
+.calle-datos h2{grid-row:1/3}
+.pie{background:var(--malva)}
+
+@media (max-width:960px){
+  .melena-texto{max-width:26rem}
+  .melena-texto p{margin-top:8px}
+  .gigante{left:0;font-size:min(62svh,80vw);bottom:auto;top:min(11svh,96px)}
+  .melena{height:auto;min-height:0;max-height:none;overflow:hidden}
+  .melena-pie{height:auto;padding-top:min(47svh,430px);padding-bottom:24px;gap:16px}
+  .melena h1{font-size:1.7rem}
+  .melena .lienzo{inset:0 0 auto;height:min(74svh,640px)}
+  .mesa{width:100%;padding:12px;grid-template-columns:minmax(0,1fr);gap:12px}
+  .ficha{flex-direction:row;justify-content:space-between;gap:12px;order:3}
+  .mesa .btn{order:4}
+  .tonos{justify-content:space-between}
+  .tijeras{justify-content:space-between;gap:0}
+  .tijera{padding:0 7px;font-size:16px;min-width:44px}
+  .mechones button{grid-template-columns:1fr auto;padding-block:14px;gap:6px 16px}
+  .mechones .n{grid-column:1}.mechones .p{grid-column:2;grid-row:1}
+  .mechon{grid-column:1/-1;grid-row:2;height:18px;width:calc((100% - 5.5rem)*var(--m)/150)}
+  .mechones .d{grid-column:2;grid-row:2;font-size:14px}
+  .mechones .mechon{grid-column:1}
+  .espejo-texto{width:auto;margin:0;padding:52svh var(--lado) 48px;background:linear-gradient(#10101000 30%,#101010 62%)}
+  .espejo-foto img{object-position:62% 50%;height:70%}
+  .sillones{grid-template-columns:1fr}
+  .sillones li+li{border-left:0;border-top:1px solid #ffffff55}
+  .sillones button{padding:24px 0 0;gap:0}
+  .sillones span{min-height:0}
+  .sillones b{font-size:14rem}
+  .dudas-rejilla,.calle-datos{grid-template-columns:1fr}
+  .calle-datos .acciones,.calle-datos h2{grid-column:1;grid-row:auto}
+}
+
+/* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
+@media (max-width:960px) and (max-height:480px){
+  .melena-texto{max-width:30vw}
+  .melena h1{font-size:1.5rem}
+}

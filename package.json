@@ -9,6 +9,8 @@
     "ver": "npx --yes http-server -p 8080 -c-1 ."
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.12",
+    "matter-js": "^0.20.0",
+    "three": "^0.188.0"
   }
 }

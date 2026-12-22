@@ -17,6 +17,10 @@
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) ponMenu(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (menu.classList.contains('abierto')) ponMenu(false); else if (!$('chat').hidden) cerrar(); } });
 
+  // en el móvil, el botón flotante espera a que se pase la portada (css/base.css)
+  const portada = document.querySelector('main > section');
+  if (portada) new IntersectionObserver(([e]) => document.body.classList.toggle('en-portada', e.isIntersecting && e.boundingClientRect.bottom > innerHeight * 0.55), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(portada);
+
   // ---- chat
   const CLAVE_TEL = `${document.documentElement.dataset.oficio || 'oficio'}-web-tel`;
   const SUG = window.SUGERENCIAS || ['Quiero pedir cita', 'Mis citas', '¿Qué horario tenéis?'];

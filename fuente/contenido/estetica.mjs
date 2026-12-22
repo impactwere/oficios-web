@@ -5,7 +5,7 @@ export default {
   titulo: 'Centro de Estética Lirio · Faciales, uñas, láser y masajes en Guadalajara con cita por WhatsApp',
   descripcion: 'Centro de estética en Guadalajara: limpieza facial, manicura semipermanente, depilación láser y con cera, pestañas, cejas y masajes. Pide cita por WhatsApp y elige hora al momento.',
   demoNota: 'el centro, el equipo, los precios y los datos',
-  tema: { marca: '#9a4a3a', marca2: '#7b3b2e', acento: '#F4A38C' },
+  tema: { marca: '#1f3d30', marca2: '#163026', acento: '#f0a07c' },
   fuentes: { google: 'family=Cormorant:wght@500;600;700&family=Jost:wght@400;500;600', tit: 'Cormorant,Georgia,serif', txt: 'Jost,system-ui,sans-serif' },
   menu: { servicios: 'Tratamientos y precios' },
   cta: { corto: 'Pedir cita', largo: 'Pedir cita por WhatsApp' },
