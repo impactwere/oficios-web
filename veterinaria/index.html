@@ -10,270 +10,139 @@
 <meta name="description" content="Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños: consultas, vacunas, desparasitación, microchip, revisión geriátrica y peluquería canina. Pide cita por WhatsApp.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#6e4e1c">
+<meta name="theme-color" content="#2f7a3f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · Clínica Veterinaria Huellas · Guadalajara">
 <meta property="og:description" content="Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños: consultas, vacunas, desparasitación, microchip, revisión geriátrica y peluquería canina. Pide cita por WhatsApp.">
-<meta property="og:image" content="assets/img/photo-f112242866-960.webp">
+<meta property="og:image" content="portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/vet.css">
-<link rel="stylesheet" href="../css/sitio.css">
-<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
 <script src="chat.js"></script>
 </head>
-<body>
-<!-- Plantilla «Clínica veterinaria» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí (textos en fuente/contenido/veterinaria.mjs,
-     servicios, equipo y horario en el negocio.json del bot). Datos de demostración inventados. Fotos provisionales con licencia libre. -->
+<body class="huellas">
+<!-- Plantilla «Clínica veterinaria» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/veterinaria/,
+     textos en fuente/contenido/veterinaria.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu clínica veterinaria, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
 
-<header class="cab" id="cab">
+<header class="cab " id="cab">
   <div class="wrap cab-fila">
-    <a class="marca" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg>
-      <span>Huellas<small>Clínica veterinaria</small></span>
-    </a>
+    <a class="marca" href="#principal"><span>Huellas</span></a>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#servicios">Servicios y precios</a>
-      <a href="#cita">Cita por WhatsApp</a>
+      <a href="#etapas">Por edad</a>
       <a href="#equipo">Equipo</a>
       <a href="#visita">Cómo llegar</a>
       <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la clínica</a>
     </nav>
-    <button class="btn btn-p cab-cita" data-chat>Pedir cita</button>
+    <button type="button" class="btn cab-cita" data-chat>Pedir cita</button>
     <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
-    <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="principal">
+<main id="principal" tabindex="-1">
 
-<!-- 1 · Portada -->
-<section class="hero" data-enter>
-  <div class="wrap hero-rejilla">
-    <div class="hero-texto">
-      <p class="antetitulo">Veterinario en Guadalajara · Calle Francisco Aritio</p>
-      <h1>Clínica veterinaria en Guadalajara, con cita por WhatsApp</h1>
-      <p class="entrada">Consulta, vacunas, desparasitación o un baño en la peluquería. Escribe qué necesita tu mascota y te damos las horas libres al momento.</p>
-      <div class="acciones">
-        <button class="btn btn-p btn-g" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>Pedir cita por WhatsApp</button>
-        <a class="btn btn-s btn-g" href="#servicios">Ver servicios</a>
-      </div>
-      <ul class="hechos">
-        <li><b>35 €</b> consulta general</li>
-        <li><b>Perros</b> gatos y exóticos</li>
-        <li><b>Lun a sáb</b> con cita</li>
-      </ul>
-    </div>
-    <div class="hero-foto">
-      <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f112242866-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f112242866.webp" srcset="assets/img/photo-f112242866-500.webp 500w, assets/img/photo-f112242866-960.webp 960w, assets/img/photo-f112242866-1280.webp 1280w, assets/img/photo-f112242866.webp 1920w" sizes="(max-width: 899px) 100vw, 44vw" width="1920" height="1282" alt="Un perrito blanco contento en la consulta junto a la veterinaria con el fonendo" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="consulta" class="pos-f112242866"></picture>
-      <div class="charla" id="charla" aria-label="Ejemplo de conversación con el asistente">
-        <div class="charla-cab"><span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg></span><span><b>Huellas</b><small>en línea</small></span></div>
-        <div class="charla-cuerpo" id="charlaCuerpo">
-          <p class="cm yo">vacuna para mi perro el viernes</p>
-          <p class="cm el"><b>Vacunación</b>, viernes. Tengo libre a las 10:20, 12:00 y 18:40 (20 min, desde 30 €).</p>
-          <p class="cm yo">18:40</p>
-          <p class="cm el">✅ Hecho. Viernes a las 18:40. Trae su cartilla, por favor 🐾</p>
-        </div>
-      </div>
-    </div>
+<section class="prado" aria-labelledby="t1">
+  <div class="lienzo" id="prado"></div>
+  <div class="wrap prado-texto">
+    <h1 id="t1">Alguien tiene que pedirles la cita</h1>
+    <p>Clínica veterinaria en Guadalajara para perros, gatos y exóticos pequeños. Escribe qué le pasa y te damos las horas libres.</p>
+    <button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button>
+    <p class="pista">Toca la hierba y lánzales la pelota.</p>
   </div>
 </section>
 
-<!-- 2 · Servicios y precios -->
-<section class="bloque" id="servicios">
+<section class="servicios" id="servicios" aria-labelledby="t2">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Servicios y precios, con lo que dura cada visita</h2>
-      <p>El asistente sabe cuánto dura cada cosa y qué veterinario la hace. Las vacunas, la desparasitación y la peluquería dependen del tamaño y de lo que necesite.</p>
+    <h2 id="t2">¿A quién traes?</h2>
+    <div class="quien-viene" role="group" aria-label="Elige tu animal">
+      <button type="button" data-para="perro" aria-pressed="true" data-nota="Con Sergio o con Paula, y la peluquería con Rocío.">Un perro</button>
+      <button type="button" data-para="gato" aria-pressed="false" data-nota="Paula es la de los gatos. Si lo prefieres, también te ve Sergio.">Un gato</button>
+      <button type="button" data-para="conejo" aria-pressed="false" data-nota="Paula atiende conejos, hurones, cobayas y aves pequeñas. Para reptiles, pregúntanos antes.">Un conejo o parecido</button>
     </div>
-    <div class="trat-rejilla">
-      <ul class="tarifa" role="list">
-        <li><button data-chat data-texto="Quiero cita para consulta general"><span class="t-n">Consulta general<small>Exploración y diagnóstico (perros, gatos y exóticos pequeños) · 30 min</small></span><span class="t-p">35 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para vacunación"><span class="t-n">Vacunación<small>Vacuna anual o de cachorro, con revisión · 20 min</small></span><span class="t-p">desde 30 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para desparasitación"><span class="t-n">Desparasitación<small>Interna y externa, con revisión de peso · 15 min</small></span><span class="t-p">desde 15 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para microchip y pasaporte"><span class="t-n">Microchip y pasaporte<small>Identificación con microchip y pasaporte europeo · 20 min</small></span><span class="t-p">45 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para peluquería canina"><span class="t-n">Peluquería canina<small>Baño, corte y uñas (según tamaño) · 90 min</small></span><span class="t-p">desde 30 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para revisión geriátrica"><span class="t-n">Revisión geriátrica<small>Chequeo completo con analítica para mascotas mayores de 8 años · 45 min</small></span><span class="t-p">75 €</span></button></li>
-        <li><button data-chat data-texto="Quiero cita para consulta de esterilización"><span class="t-n">Consulta de esterilización<small>Valoración y presupuesto de castración o esterilización · 20 min</small></span><span class="t-p">Gratis</span></button></li>
-      </ul>
-      <div class="trat-fotos">
-        <figure class="marco alto"><img src="assets/img/photo-f51698583.webp" srcset="assets/img/photo-f51698583-500.webp 500w, assets/img/photo-f51698583-960.webp 960w, assets/img/photo-f51698583.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="852" alt="Dos veterinarias auscultan a un bulldog en la mesa de la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="consulta"></figure>
-        <figure class="marco"><img src="assets/img/photo-f15441443.webp" srcset="assets/img/photo-f15441443-500.webp 500w, assets/img/photo-f15441443-960.webp 960w, assets/img/photo-f15441443.webp 1280w" sizes="(max-width: 899px) 50vw, 20vw" width="1280" height="914" alt="Auscultan a un cachorro muy pequeño con el fonendo" loading="lazy" decoding="async" data-source="stand-in" data-subject="cachorro"></figure>
-        <figure class="marco"><img src="assets/img/photo-f220818.webp" srcset="assets/img/photo-f220818-500.webp 500w, assets/img/photo-f220818-960.webp 960w, assets/img/photo-f220818.webp 1200w" sizes="(max-width: 899px) 50vw, 20vw" width="1200" height="826" alt="El veterinario revisa a un gato negro en la mesa de la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="gato"></figure>
-      </div>
-    </div>
+    <p class="nota" id="quienNota" aria-live="polite">Con Sergio o con Paula, y la peluquería con Rocío.</p>
+    <ul class="lista" data-para="perro">
+      <li data-para="perro gato conejo"><button type="button" data-chat data-texto="Quiero cita para consulta general"><b>Consulta general</b><span>Exploración y diagnóstico (perros, gatos y exóticos pequeños)</span><span class="t">30 min</span><span class="p">35 €</span></button></li>
+      <li data-para="perro gato"><button type="button" data-chat data-texto="Quiero cita para vacunación"><b>Vacunación</b><span>Vacuna anual o de cachorro, con revisión</span><span class="t">20 min</span><span class="p">desde 30 €</span></button></li>
+      <li data-para="perro gato conejo"><button type="button" data-chat data-texto="Quiero cita para desparasitación"><b>Desparasitación</b><span>Interna y externa, con revisión de peso</span><span class="t">15 min</span><span class="p">desde 15 €</span></button></li>
+      <li data-para="perro gato"><button type="button" data-chat data-texto="Quiero cita para microchip y pasaporte"><b>Microchip y pasaporte</b><span>Identificación con microchip y pasaporte europeo</span><span class="t">20 min</span><span class="p">45 €</span></button></li>
+      <li data-para="perro"><button type="button" data-chat data-texto="Quiero cita para peluquería canina"><b>Peluquería canina</b><span>Baño, corte y uñas (según tamaño)</span><span class="t">1 h 30 min</span><span class="p">desde 30 €</span></button></li>
+      <li data-para="perro gato"><button type="button" data-chat data-texto="Quiero cita para revisión geriátrica"><b>Revisión geriátrica</b><span>Chequeo completo con analítica para mascotas mayores de 8 años</span><span class="t">45 min</span><span class="p">75 €</span></button></li>
+      <li data-para="perro gato conejo"><button type="button" data-chat data-texto="Quiero cita para consulta de esterilización"><b>Consulta de esterilización</b><span>Valoración y presupuesto de castración o esterilización</span><span class="t">20 min</span><span class="p">Gratis</span></button></li>
+    </ul>
+  </div>
+  <div class="rastro" data-pasos="15" aria-hidden="true"></div>
+</section>
+
+<section class="etapas" id="etapas" aria-labelledby="t3">
+  <div class="lienzo" id="abuelo"></div>
+  <div class="wrap etapas-texto">
+    <h2 id="t3">Lo que necesita según cumple años</h2>
+    <label for="edad">Tu perro tiene <output id="edadDice" for="edad">2 meses</output></label>
+    <input type="range" id="edad" min="0.16" max="15" step="0.02" value="0.16">
+    <div class="edad-dice" aria-live="polite"><h3 id="edadTitulo">Cachorro</h3><p id="edadTexto">Primera consulta, desparasitación, plan de vacunas y microchip con su pasaporte.</p></div>
+    <button type="button" class="btn" id="edadPide" data-chat data-texto="Tengo un cachorro nuevo">Pedir cita para mi cachorro</button>
   </div>
 </section>
 
-<!-- 3 · Cita por WhatsApp (el asistente) -->
-<section class="bloque oscuro" id="cita">
-  <div class="wrap cita-rejilla">
-    <div>
-      <h2>Cita para tu mascota por WhatsApp, a cualquier hora</h2>
-      <p class="entrada">El asistente contesta al momento, conoce la agenda de Sergio, Paula y Rocío y te recuerda la cita el día antes. Si es algo urgente, te dice qué hacer.</p>
-      <ol class="pasos">
-        <li><b>Escribe como hablas.</b> «Vacuna para mi gata», «baño para Toby el sábado» o «mis citas».</li>
-        <li><b>Elige hora.</b> Ves los huecos libres y reservas con un toque. Cambiar o anular es igual de fácil.</li>
-        <li><b>Te lo recordamos.</b> El día antes te llega un aviso. Si hay analítica, te recuerda que venga en ayunas.</li>
-      </ol>
-      <button class="btn btn-claro btn-g" data-chat>Probar el asistente ahora</button>
-    </div>
-    <div class="movil" aria-hidden="true">
-      <div class="movil-pantalla">
-        <div class="charla-cab"><span class="charla-av"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg></span><span><b>Huellas</b><small>en línea</small></span></div>
-        <div class="movil-chat">
-          <p class="cm yo">tengo un cachorro nuevo</p>
-          <p class="cm el">¡Enhorabuena! 🐾 Para un cachorro hacemos primera consulta, desparasitación, plan de vacunas y microchip. ¿Te doy cita?</p>
-          <p class="cm yo">sí, el martes</p>
-          <p class="cm el"><b>Consulta general</b>, martes. Estas horas están libres:</p>
-          <div class="cm-botones"><span>10:30</span><span>17:30</span></div>
-          <p class="cm yo">17:30</p>
-          <p class="cm el">✅ Hecho. Martes a las 17:30. Si ya tiene cartilla, tráela.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · De cachorro a mayor, en cada etapa -->
-<section class="bloque" id="etapas">
-  <div class="wrap dos">
-    <figure class="marco grande"><img src="assets/img/photo-f85626006.webp" srcset="assets/img/photo-f85626006-500.webp 500w, assets/img/photo-f85626006-960.webp 960w, assets/img/photo-f85626006.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="960" alt="Un perro mayor descansa en su cama con su juguete" loading="lazy" decoding="async" data-source="stand-in" data-subject="mayor"></figure>
-    <div>
-      <h2>De cachorro a mayor, en cada etapa</h2>
-      <p class="entrada">Para un cachorro: primera consulta, desparasitación, vacunas y microchip con pasaporte. A partir de los 8 años, una revisión geriátrica completa con analítica.</p>
-      <ul class="lista-ok">
-        <li>Microchip y pasaporte europeo: <b>45 €</b></li>
-        <li>Revisión geriátrica con analítica: <b>75 €</b></li>
-        <li>Consulta de esterilización: <b>gratis</b></li>
-      </ul>
-      <figure class="marco mini"><img src="assets/img/photo-f203239522-500.webp" srcset="assets/img/photo-f203239522-500.webp 500w" sizes="(max-width: 899px) 100vw, 40vw" width="500" height="655" alt="Un perro de pelo largo gris y blanco mira a la cámara en el jardín" loading="lazy" decoding="async" data-source="stand-in" data-subject="perro"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · Peluquería canina con Rocío y gatos con Paula -->
-<section class="bloque suave" id="cuidados">
+<section class="equipo" id="equipo" aria-labelledby="t4">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Peluquería canina con Rocío y gatos con Paula</h2>
-      <p>Cada una con su agenda. El asistente sabe qué hace cada una, así que no te ofrece un baño en hora de quirófano.</p>
-    </div>
-    <div class="par">
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f199649588.webp" srcset="assets/img/photo-f199649588-500.webp 500w, assets/img/photo-f199649588-960.webp 960w, assets/img/photo-f199649588.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="1707" alt="Un yorkshire recién peinado sobre la mesa de la peluquería" loading="lazy" decoding="async" data-source="stand-in" data-subject="peluqueria"></figure>
-        <h3>Peluquería canina</h3>
-        <p>Baño, corte y uñas desde 30 €, según el tamaño. Hora y media para que salga como nuevo.</p>
-        <button class="enlace" data-chat data-texto="Quiero cita de peluquería canina">Pedir cita con Rocío →</button>
-      </article>
-      <article class="tarjeta">
-        <figure class="marco"><img src="assets/img/photo-f41688981.webp" srcset="assets/img/photo-f41688981-500.webp 500w, assets/img/photo-f41688981-960.webp 960w, assets/img/photo-f41688981.webp 1280w" sizes="(max-width: 899px) 100vw, 45vw" width="1280" height="874" alt="Una veterinaria sujeta con cuidado a un gatito negro en la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="gato"></figure>
-        <h3>Gatos y exóticos</h3>
-        <p>Paula atiende gatos, conejos, hurones, cobayas y aves pequeñas. Para reptiles, pregúntanos antes.</p>
-        <button class="enlace" data-chat data-texto="Quiero cita con Paula para mi gato">Pedir cita con Paula →</button>
-      </article>
-    </div>
+    <h2 id="t4">Paula, Sergio y Rocío</h2>
+    <ul class="ellos">
+      <li class="e1"><img src="assets/img/photo-f41688981.webp" srcset="assets/img/photo-f41688981-500.webp 500w, assets/img/photo-f41688981-960.webp 960w, assets/img/photo-f41688981.webp 1280w" sizes="(max-width: 899px) 90vw, 44vw" width="1280" height="874" alt="Una veterinaria sujeta con cuidado a un gatito negro en la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Paula</b> ve gatos, conejos, hurones y aves pequeñas. Y pone todas las vacunas.</p></li>
+      <li class="e2"><img src="assets/img/photo-f51698583.webp" srcset="assets/img/photo-f51698583-500.webp 500w, assets/img/photo-f51698583-960.webp 960w, assets/img/photo-f51698583.webp 1280w" sizes="(max-width: 899px) 90vw, 30vw" width="1280" height="852" alt="Dos veterinarias auscultan a un bulldog en la mesa de la consulta" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Sergio</b> pasa consulta, revisa a los mayores y opera.</p></li>
+      <li class="e3"><img src="assets/img/photo-f199649588.webp" srcset="assets/img/photo-f199649588-500.webp 500w, assets/img/photo-f199649588-960.webp 960w, assets/img/photo-f199649588.webp 1280w" sizes="(max-width: 899px) 90vw, 30vw" width="1280" height="1707" alt="Un yorkshire recién peinado sobre la mesa de la peluquería" loading="lazy" decoding="async" data-source="stand-in" data-subject="foto"><p><b>Rocío</b> baña, corta y lima. Hora y media, sin prisas.</p></li>
+    </ul>
   </div>
+  <div class="rastro" data-pasos="13" data-dir="izq" aria-hidden="true"></div>
 </section>
 
-<!-- 6 · Equipo -->
-<section class="bloque" id="equipo">
+<section class="urgente" aria-labelledby="t5">
   <div class="wrap">
-    <div class="cabeza">
-      <h2>Sergio, Paula y Rocío</h2>
-      <p>Cuando pides cita eliges con quién, o con cualquiera. El asistente sabe qué hace cada uno.</p>
-    </div>
-    <div class="equipo n3">
-      <article class="persona"><span class="ini" aria-hidden="true">S</span><h3>Sergio</h3><p class="rol">Veterinario · medicina general y cirugía</p><p>Consultas, vacunas, revisiones de mayores y valoración de esterilización.</p><button class="enlace" data-chat data-texto="Quiero cita con Sergio">Cita con Sergio →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">P</span><h3>Paula</h3><p class="rol">Veterinaria · gatos y exóticos</p><p>Consultas de gatos, conejos, hurones y aves pequeñas, y todas las vacunas.</p><button class="enlace" data-chat data-texto="Quiero cita con Paula">Cita con Paula →</button></article>
-      <article class="persona"><span class="ini" aria-hidden="true">R</span><h3>Rocío</h3><p class="rol">Peluquera canina</p><p>Baño, corte y uñas, con tiempo para que tu perro esté tranquilo.</p><button class="enlace" data-chat data-texto="Quiero cita con Rocío">Cita con Rocío →</button></article>
-    </div>
+    <h2 id="t5">Si le cuesta respirar, no escribas. Llama.</h2>
+    <p>Hay urgencias las 24 horas, por teléfono. Si solo lleva un día raro o sin comer, pide consulta para hoy o para mañana.</p>
+    <button type="button" class="btn" data-chat data-texto="¿Cuándo tengo que preocuparme?"><span data-rotulo>Pedir consulta</span></button>
   </div>
 </section>
 
-<!-- 7 · Preguntas -->
-<section class="bloque suave" id="preguntas">
-  <div class="wrap dos dos-texto">
-    <div>
-      <h2>Lo que nos preguntáis en la consulta</h2>
-      <p class="entrada">Si la tuya no está, escríbela en el chat: el asistente la contesta o se la pasa a la clínica.</p>
-      <button class="btn btn-s" data-chat>Preguntar por WhatsApp</button>
-    </div>
-    <div class="faq">
-      <details><summary>¿Atendéis animales exóticos?</summary><p>Sí, atendemos conejos, hurones, cobayas y aves pequeñas. Para reptiles, pregúntanos antes.</p></details>
-      <details><summary>¿Cada cuánto hay que desparasitar?</summary><p>La desparasitación interna (pastilla), cada 3 meses en perros y gatos adultos y cada mes en cachorros. La externa (pulgas y garrapatas) depende del producto: pipeta mensual o collar de varios meses. Te avisamos por aquí cuando le toque 🐾</p></details>
-      <details><summary>¿Qué vacunas necesita?</summary><p>Los perros llevan la rabia una vez al año y la polivalente según edad; los gatos, la trivalente anual. Te avisamos por aquí cuando le toque a tu mascota.</p></details>
-      <details><summary>¿Tiene que venir en ayunas?</summary><p>Para la analítica o una operación, tu mascota tiene que venir en ayunas de 8 a 12 horas (agua sí puede beber).</p></details>
-      <details><summary>¿Trabajáis con seguros de mascotas?</summary><p>Trabajamos con los principales seguros de mascotas: te damos factura detallada para que lo reclames.</p></details>
-      <details><summary>¿Cuándo tengo que preocuparme?</summary><p>Si lleva más de un día sin comer, decaído, vomitando o con diarrea, conviene que lo vea un veterinario hoy o mañana: pide una consulta general aquí. Si empeora (no bebe, vomita mucho o le cuesta respirar), llama a urgencias 24 h: 600 000 304.</p></details>
-    </div>
-  </div>
+<section class="dudas" id="preguntas" aria-labelledby="t6">
+  <div class="wrap dudas-rejilla"><h2 id="t6">Preguntas de sala de espera</h2><div class="faq"><details><summary>¿Atendéis animales exóticos?</summary><p>Sí, atendemos conejos, hurones, cobayas y aves pequeñas. Para reptiles, pregúntanos antes.</p></details>
+<details><summary>¿Cada cuánto hay que desparasitar?</summary><p>La desparasitación interna (pastilla), cada 3 meses en perros y gatos adultos y cada mes en cachorros. La externa (pulgas y garrapatas) depende del producto: pipeta mensual o collar de varios meses. Te avisamos por aquí cuando le toque 🐾</p></details>
+<details><summary>¿Qué vacunas necesita?</summary><p>Los perros llevan la rabia una vez al año y la polivalente según edad; los gatos, la trivalente anual. Te avisamos por aquí cuando le toque a tu mascota.</p></details>
+<details><summary>¿Tiene que venir en ayunas?</summary><p>Para la analítica o una operación, tu mascota tiene que venir en ayunas de 8 a 12 horas (agua sí puede beber).</p></details>
+<details><summary>¿Trabajáis con seguros de mascotas?</summary><p>Trabajamos con los principales seguros de mascotas: te damos factura detallada para que lo reclames.</p></details>
+<details><summary>¿Cuándo tengo que preocuparme?</summary><p>Si lleva más de un día sin comer, decaído, vomitando o con diarrea, conviene que lo vea un veterinario hoy o mañana: pide una consulta general aquí. Si empeora (no bebe, vomita mucho o le cuesta respirar), llama a urgencias 24 h: 600 000 304.</p></details></div></div>
 </section>
 
-<!-- 8 · Visita -->
-<section class="bloque" id="visita">
-  <div class="wrap dos">
-    <div>
-      <h2>Ven a la clínica, en la calle Francisco Aritio</h2>
-      <p class="direccion">Calle Francisco Aritio<span>Guadalajara</span></p>
-      <table class="horario">
-        <caption>Horario</caption>
-        <tbody>
-          <tr><th scope="row">De lunes a viernes</th><td>10:00 a 14:00 y 17:00 a 20:30</td></tr>
-          <tr><th scope="row">Sábados</th><td>10:00 a 13:30</td></tr>
-          <tr><th scope="row">Urgencias</th><td>24 horas, por teléfono</td></tr>
-        </tbody>
-      </table>
-      <div class="acciones">
-        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Francisco+Aritio+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
-        <button class="btn btn-s" data-chat>Escribir por WhatsApp</button>
-      </div>
-    </div>
-    <figure class="marco grande"><img src="assets/img/photo-f199649577.webp" srcset="assets/img/photo-f199649577-500.webp 500w, assets/img/photo-f199649577-960.webp 960w, assets/img/photo-f199649577.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="960" alt="Sala de exploración de la clínica con la mesa y la lámpara" loading="lazy" decoding="async" data-source="stand-in" data-subject="clinica"></figure>
+<section class="visita" id="visita" aria-labelledby="t7">
+  <div class="wrap visita-rejilla">
+    <h2 id="t7">Calle Francisco Aritio</h2>
+    <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>10:00 a 14:00 y 17:00 a 20:30</td></tr><tr><th scope="row">Sábados</th><td>10:00 a 13:30</td></tr><tr><th scope="row">Urgencias</th><td>24 horas, por teléfono</td></tr></tbody></table>
+    <div class="acciones"><button type="button" class="btn" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita por WhatsApp</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Francisco+Aritio+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
   </div>
 </section>
-
-<!-- 9 · Cierre -->
-<section class="cierre">
-  <div class="wrap">
-    <p class="cierre-grande">Su revisión, sin esperas al teléfono.</p>
-    <p>Se pide en un minuto, también de noche.</p>
-    <button class="btn btn-claro btn-g" data-chat>Pedir cita para mi mascota</button>
-  </div>
-</section>
-
 </main>
 
 <footer class="pie">
-  <div class="wrap pie-rejilla">
-    <div>
-      <p class="pie-marca">Clínica Veterinaria Huellas</p>
-      <p>Calle Francisco Aritio · Guadalajara</p>
-    </div>
-    <nav aria-label="Legal y equipo">
-      <a href="legal.html#aviso">Aviso legal</a>
-      <a href="legal.html#privacidad">Privacidad</a>
-      <a href="legal.html#almacenamiento">Almacenamiento</a>
-      <a href="panel/">Acceso del equipo</a>
-    </nav>
-    <p class="pie-hecho">Web y asistente de WhatsApp: <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a></p>
-  </div>
-  <div class="wrap pie-legal">
-    <p>Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg">Nenad Stojkovic</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:US_Navy_110605-N-NY820-339_Dr._Helle_Hydeskov,_from_Denmark,_examines_a_puppy_at_a_temporary_veterinary_clinic_during_a_Continuing_Promise_2011_com.jpg">U.S. Navy photo by Mass Communication Specialist 2nd Class Eric C. Tretter</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Langley_Veterinary_Clinic,_Keeping_our_furry_friends_healthy_160317-F-TM985-051.jpg">Senior Airman Brittany Murphy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Veterinary_Surgeon.jpg">Andrew Dunn</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Little_dog_and_toy.jpg">KarinaHolosko</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Small_dog_watching_a_hand-held_treat_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg">Veterinarian Pet Alliance</a> (CC BY 4.0, 2 fotos), <a href="https://commons.wikimedia.org/wiki/File:Veterinary_Clinic_130506-F-VJ706-001.jpg">Senior Airman Jared Duhon</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Smithfield_dog,_NZ.jpg">Jdfraser86</a> (CC0). Más ejemplos: <a href="../">webs de los oficios</a>.</p>
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: la clínica, el equipo, los precios y los datos son inventados. Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Langley_Veterinary_Clinic,_Keeping_our_furry_friends_healthy_160317-F-TM985-051.jpg">Senior Airman Brittany Murphy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Small_dog_watching_a_hand-held_treat_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg">Veterinarian Pet Alliance</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Veterinary_Clinic_130506-F-VJ706-001.jpg">Senior Airman Jared Duhon</a> (Public domain). Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
   </div>
 </footer>
 
-<!-- Chat de WhatsApp de la web: es el bot real del oficio funcionando en el navegador (bot.js) -->
 <div class="chat" id="chat" hidden>
   <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
     <div class="chat-cab">
       <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.3"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.9"/></svg></span>
-      <span class="chat-quien"><b id="chatTitulo">Huellas</b><small id="chatEstado">contesta al momento</small></span>
+      <span class="chat-quien"><b id="chatTitulo">Huellas</b><small id="chatEstado">asistente automático</small></span>
       <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
-      <button class="chat-cerrar" id="chatCerrar" aria-label="Cerrar el chat">✕</button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
     <div class="chat-sug" id="chatSug"></div>
@@ -284,9 +153,10 @@
     <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de la clínica</a></p>
   </div>
 </div>
-<button class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la clínica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la clínica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
 
 <link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
 <script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
 </body>
 </html>

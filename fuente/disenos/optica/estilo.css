@@ -1,0 +1,92 @@
+/* Óptica Mirada Clara: blanco de optotipo, negro, y el rojo y el verde del duocromo. Lexend, una letra hecha para leer bien. */
+:root{
+  --rojo:#e0252b;--verde:#1f9d55;--verde-osc:#0f6b39;--negro:#0b0d0c;--gabinete:#e7ebe8;
+  --fondo:#fff;--tinta:var(--negro);--gris:#525955;--linea:#0b0d0c24;--acento:var(--verde-osc);--sobre-acento:#fff;
+  --f-tit:Lexend,system-ui,sans-serif;--f-txt:Lexend,system-ui,sans-serif;--menu-fondo:#fff;--radio:999px;
+}
+body{font-weight:350}
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:1.02}
+h2{font-size:clamp(2.4rem,1.5rem + 3.4vw,4.8rem)}
+.mirada .cab{position:absolute;left:0;right:0}
+.mirada .marca{font-size:1.35rem;font-weight:600;letter-spacing:-.04em}
+
+/* 1 · el gabinete */
+.gabinete{position:relative;height:calc(100svh - 34px);min-height:600px;max-height:1050px;overflow:hidden;background:#fff}
+.proyeccion{position:absolute;inset:-30px;display:grid;place-items:center;padding:70px 30px 190px;will-change:filter}
+.gabinete h1{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;font-weight:600}
+.gabinete h1 span{display:block;white-space:nowrap}
+.l1{font-size:min(21vw,33svh);letter-spacing:-.07em;line-height:.92}
+.l2{font-size:min(8vw,12.4svh);margin-top:.12em}
+.l3{font-size:min(5.1vw,8.4svh);margin-top:.3em;letter-spacing:-.04em}
+.l4{font-size:clamp(1rem,1.7vw,1.6rem);margin-top:.9em;letter-spacing:-.01em;font-weight:400}
+.rojo,.verde{position:absolute;top:0;bottom:0;width:50%;opacity:0;transition:opacity .4s}
+.rojo{left:0;background:var(--rojo)}.verde{right:0;background:#25b566}
+.duo .rojo,.duo .verde{opacity:1}
+.mando,.listo{position:absolute;left:0;right:0;bottom:clamp(20px,4svh,44px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.mando{width:max-content;max-width:calc(100% - 32px);margin-inline:auto;background:#fff;padding:14px 24px 6px;border-radius:32px;box-shadow:0 0 0 2px var(--negro)}
+.mando p{font-size:1.2rem;font-weight:500}
+.lentes{display:flex;gap:12px}
+.lentes button{min-width:84px;height:84px;padding:0 20px;border-radius:999px;border:2px solid var(--negro);display:grid;place-items:center;font-size:1.9rem;transition:background-color .15s,color .15s}
+.lentes button:hover,.lentes button:focus-visible{background:var(--negro);color:#fff}
+.lentes b{font-weight:600}
+.lentes .b-rojo,.lentes .b-verde{font-size:1.2rem;min-width:120px;height:64px;color:#fff;border-color:transparent}
+.lentes .b-rojo{background:#c81a20}.lentes .b-verde{background:var(--verde-osc)}
+.ya,.otra{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.listo p{max-width:35em;font-size:1.12rem}
+.listo{gap:14px}
+
+/* 2 · el optotipo de precios */
+.optotipo{border-top:2px solid var(--negro);padding-block:clamp(64px,10vh,120px)}
+.optotipo button{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(10px,2vh,24px) 0}
+.optotipo b{font-weight:600;letter-spacing:-.06em;line-height:1}
+.optotipo span{color:var(--gris);max-width:36em}
+.optotipo .p{color:var(--negro);font-weight:500;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.f1 b{font-size:min(25vw,24rem);line-height:.9}.f2 b{font-size:min(12.4vw,12.4rem)}.f3 b{font-size:min(9vw,8.6rem)}.f4 b{font-size:min(6.6vw,6rem)}.f5 b{font-size:clamp(1.8rem,4.4vw,4rem)}
+.optotipo li{transition:filter .3s,opacity .3s}
+@media (hover:hover){.mirando li:not(.foco){filter:blur(5px);opacity:.55}}
+.foco b{color:var(--verde-osc)}
+
+/* 3 · las gafas */
+.gafas{position:relative;background:#f2f2f0;overflow:hidden}
+.mesa-gafas{position:relative;height:min(86svh,820px);cursor:none;touch-action:pan-y;overflow:hidden}
+.mesa-gafas img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.lupa{position:absolute;left:0;top:0;width:min(40vw,250px);aspect-ratio:1;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 5px var(--negro),0 24px 40px -16px #0006;opacity:0;transition:opacity .15s;pointer-events:none}
+.con-lupa .lupa{opacity:1}
+.gafas-texto{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px clamp(40px,7vw,120px);padding-block:clamp(40px,7vh,72px) clamp(56px,9vh,104px);align-items:start}
+.gafas-texto h2{grid-row:1/3}
+.gafas-texto p{font-size:1.16rem}
+.gafas-texto .btn{justify-self:start}
+
+/* 4 · ellos */
+.ellos{padding-block:clamp(80px,13vh,144px)}
+.ellos-rejilla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 28px;align-items:end}
+.ellos h2{grid-column:1/-1}
+.ellos figure:first-of-type{grid-column:1/8}
+.ellos .nina{grid-column:8/13}
+.ellos img{width:100%;object-fit:cover;border-radius:24px}
+.ellos figure:first-of-type img{aspect-ratio:4/3}.nina img{aspect-ratio:1}
+.ellos figcaption{margin-top:16px;font-size:1.08rem}
+.enlace{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+
+/* 5 y 6 */
+.dudas{background:var(--gabinete);padding-block:clamp(80px,13vh,144px)}
+.dudas-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px)}
+.visita{background:var(--verde-osc);color:#fff;padding-block:clamp(72px,12vh,128px) 40px;--linea:#ffffff4d;--foco:#fff}
+.visita .btn{background:#fff;color:var(--verde-osc)}.visita .btn-2{background:none;color:#fff}
+.visita .acciones{margin-top:28px}
+.pie{background:var(--verde-osc);color:#fff;--foco:#fff}
+
+@media (max-width:960px){
+  .gabinete{height:calc(100svh - 61px);max-height:860px}
+  .proyeccion{padding:60px 30px 230px}
+  .l1{font-size:27vw}.l2{font-size:13vw}.l3{font-size:11.4vw}.l4{white-space:normal!important;max-width:17em;font-size:1.05rem;line-height:1.3!important}
+  .mando{width:calc(100% - 32px)}
+  .mando p{font-size:1.1rem}
+  .lentes button{height:72px;min-width:104px}
+  .f2 b{font-size:12.4vw}.f3 b{font-size:14vw}.f4 b{font-size:13vw}.f5 b{font-size:9.4vw}
+  .optotipo button{padding-block:20px}
+  .mesa-gafas{height:62svh}
+  .gafas-texto,.dudas-rejilla{grid-template-columns:1fr}
+  .gafas-texto h2{grid-row:auto}
+  .ellos figure:first-of-type,.ellos .nina{grid-column:1/-1}
+}
