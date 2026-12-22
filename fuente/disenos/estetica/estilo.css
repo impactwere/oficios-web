@@ -1,0 +1,93 @@
+/* Centro de Estética Lirio: celadón, blanco de pétalo y naranja de polen. Todo en torno a un eje, como la flor. */
+:root{
+  --celadon:#cbd9c7;--hoja:#1f3d30;--polen:#b83c0c;--petalo:#fdfaf5;
+  --fondo:var(--petalo);--tinta:var(--hoja);--gris:#4a6356;--linea:#1f3d3026;--acento:var(--polen);--sobre-acento:#fff;
+  --f-tit:"Tenor Sans",Optima,sans-serif;--f-txt:Mulish,system-ui,sans-serif;
+  --menu-fondo:var(--celadon);--radio:0 27px 0 27px;
+}
+h1,h2{font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem)}
+.lirio .cab{position:absolute;left:0;right:0}
+.lirio .marca{font-size:1.9rem;letter-spacing:-.01em}
+.lirio .menu a{font-size:16px}
+
+/* 1 · la flor: la sección es alta y su contenido se queda fijo mientras se abre */
+.flor{position:relative;height:290svh;background:var(--celadon)}
+.flor-fija{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+.flor .lienzo{position:absolute;inset:0;pointer-events:none}
+.flor-hola{position:absolute;left:0;right:0;bottom:clamp(40px,11svh,120px);transition:opacity .45s,transform .6s var(--curva),visibility .45s}
+.flor h1{font-size:clamp(2.7rem,1.4rem + 4.6vw,6rem);max-width:9.2em;line-height:1.02}
+.flor-hola p{max-width:25em;margin:22px 0 28px;font-size:1.14rem}
+.abierta .flor-hola{opacity:0;visibility:hidden;transform:translateY(-32px)}
+.corona{position:absolute;inset:0;max-width:1500px;margin-inline:auto}
+.cuidado{position:absolute;width:clamp(180px,19vw,290px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,transform .7s var(--curva)}
+.abierta .cuidado{opacity:1;visibility:visible;transform:none}
+.cuidado:focus-within{opacity:1;visibility:visible;transform:none}
+.cuidado button{width:100%;padding:12px 0;min-height:76px;display:block}
+.cuidado b{display:block;font:400 clamp(1.25rem,.9rem + .95vw,1.85rem)/1.14 var(--f-tit);letter-spacing:-.01em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--curva);display:inline}
+.cuidado button:hover b,.cuidado button:focus-visible b{background-size:100% 1.5px}
+.cuidado span{display:block;margin-top:6px;font-variant-numeric:tabular-nums;color:#30503f}
+.c1{right:19%;top:11%;transform:translate(-40px,40px)}.c2{right:4%;top:32%;transform:translate(-60px,14px)}.c3{right:4%;top:56%;transform:translate(-60px,-14px)}.c4{right:19%;top:78%;transform:translate(-40px,-40px)}
+.c5{left:19%;top:78%;transform:translate(40px,-40px)}.c6{left:4%;top:56%;transform:translate(60px,-14px)}.c7{left:4%;top:32%;transform:translate(60px,14px)}.c8{left:19%;top:11%;transform:translate(40px,40px)}
+.c5 button,.c6 button,.c7 button,.c8 button{text-align:right}
+.c3{transition-delay:.05s}.c4{transition-delay:.1s}.c5{transition-delay:.15s}.c6{transition-delay:.2s}.c7{transition-delay:.25s}.c8{transition-delay:.3s}
+
+/* las fotos tienen forma de pétalo */
+.petalo{overflow:hidden;border-radius:0 62% 0 62%}
+.petalo img{width:100%;height:100%;object-fit:cover}
+
+/* 2 · la calma */
+.calma{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center;padding:clamp(88px,15vh,176px) max(var(--lado),calc((100vw - 1360px)/2))}
+.petalo-1{aspect-ratio:1/1.06}
+.calma p{margin-top:28px;font-size:1.2rem;max-width:32em;color:var(--gris)}
+
+/* 3 · los bonos: dos cifras y nada más */
+.bonos{background:var(--hoja);color:var(--petalo);text-align:center;padding-block:clamp(88px,14vh,160px);--foco:#fff}
+.bonos-dos{display:flex;justify-content:center;gap:clamp(32px,10vw,180px);margin:clamp(32px,6vh,64px) 0}
+.bono{display:flex;flex-direction:column;align-items:center;max-width:15em;font-size:1.12rem}
+.bono b{font:400 clamp(8rem,3rem + 20vw,20rem)/.86 var(--f-tit);letter-spacing:-.05em;color:var(--celadon)}
+.bono span{margin-top:24px}
+.bonos-pie{margin-bottom:28px;font-size:1.12rem}
+
+/* 4 · ellas */
+.ellas{padding-block:clamp(88px,14vh,160px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+.ellas ul{margin-top:40px;border-top:1px solid var(--linea)}
+.ellas li{border-bottom:1px solid var(--linea)}
+.ellas li button{width:100%;display:grid;grid-template-columns:minmax(7rem,.8fr) 2fr;gap:2px 24px;padding:24px 0;align-items:baseline}
+.ellas b{font:400 2rem/1 var(--f-tit);grid-row:1/3;transition:color .15s}
+.ellas em{font-style:normal;font-weight:700}
+.ellas span{color:var(--gris)}
+.ellas li button:hover b{color:var(--polen)}
+.ellas-fotos{position:relative;height:min(74svh,680px)}
+.petalo-2{position:absolute;right:0;top:0;width:82%;height:62%;border-radius:62% 0 0 62%}
+.petalo-3{position:absolute;left:0;bottom:0;width:52%;height:50%;border-radius:62% 0 62% 0;box-shadow:0 0 0 14px var(--fondo)}
+
+/* 5 y 6 */
+.dudas .wrap,.puerta .wrap{max-width:calc(820px + 2*var(--lado))}
+.dudas h2{text-align:center;margin-bottom:32px}
+.dudas{padding-bottom:clamp(88px,14vh,160px)}
+.puerta{background:var(--celadon);padding-block:clamp(80px,13vh,144px) 48px;text-align:center}
+.puerta .horario{margin:40px 0;font-size:1.08rem}
+.puerta .horario td{text-align:right}
+.puerta .acciones{justify-content:center}
+.pie{background:var(--celadon)}
+
+@media (max-width:960px){
+  .flor{height:auto}
+  .flor-fija{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;padding-top:64px}
+  .flor .lienzo{position:sticky;top:0;inset:auto;height:50svh;width:100%;order:1}
+  .flor-hola{position:relative;bottom:auto;order:2;padding-bottom:40px;margin-top:-8px}
+  .abierta .flor-hola{opacity:1;visibility:visible;transform:none}
+  .flor-hola p{margin:16px 0 22px}
+  .corona{position:relative;inset:auto;order:3;padding:0 var(--lado) 56px;width:100%}
+  .cuidado{position:static;width:auto;opacity:1;visibility:visible;transform:none!important;border-top:1px solid var(--linea)}
+  .cuidado button,.c5 button,.c6 button,.c7 button,.c8 button{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;min-height:64px}
+  .cuidado span{margin:0;white-space:nowrap}
+  .calma,.ellas{grid-template-columns:1fr}
+  .petalo-1{aspect-ratio:1}
+  .bonos-dos{gap:20px}
+  .bono{font-size:1rem}
+  .ellas li button{grid-template-columns:1fr;gap:6px}
+  .ellas b{grid-row:auto}
+  .ellas-fotos{height:110vw;margin:48px 0 0 var(--lado)}
+}

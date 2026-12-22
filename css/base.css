@@ -103,6 +103,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .chat-flotante svg{width:30px;height:30px;fill:currentColor}
 .chat-flotante:hover{transform:scale(1.05)}.chat-flotante:active{transform:scale(.95)}
 .chat-abierto .chat-flotante{display:none}
+/* W0058: en el móvil, mientras se ve la portada (que ya tiene su botón), el flotante no tapa nada */
+@media (max-width:640px){.chat-flotante{transition:transform .25s var(--curva),visibility .25s}.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
 .chat{position:fixed;right:20px;bottom:20px;z-index:90;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100svh - 80px));color:#13232b}
 .chat-caja{position:relative;height:100%;display:flex;flex-direction:column;background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 32px 72px -24px #000a,0 0 0 1px #0000001a;font:400 15px/1.45 var(--f-txt)}
 @media (prefers-reduced-motion:no-preference){.chat:not([hidden]) .chat-caja{animation:chat-sube .35s var(--curva)}}
