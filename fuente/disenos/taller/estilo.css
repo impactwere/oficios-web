@@ -64,6 +64,9 @@ h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
   .trabajo .dato{margin:-4px 0 14px}
   .trabajo .btn{width:100%}
   .portada .acciones{gap:8px}
+  /* en la portada el titular va en dos líneas y, en pantallas bajas, el motor se encoge: así ninguno pisa al otro */
+  .portada h1{font-size:min(12.4vw,7.4svh,5rem);text-wrap:balance}
+  .nave .lienzo{transition:transform .5s var(--curva);transform-origin:50% 8%}
   .indice{left:var(--lado);right:var(--lado);bottom:8px}
   .indice ol{gap:6px}
   .indice a{font-size:0;padding:0;border:0;display:flex;align-items:center}
@@ -72,6 +75,7 @@ h2{font-size:clamp(3.2rem,1.8rem + 5.4vw,7.4rem)}
   .dos,.dudas-rejilla{grid-template-columns:1fr}
   .dos article{min-height:72svh}
 }
+@media (max-width:960px) and (max-height:740px) and (orientation:portrait){.nave:has(.portada.activa) .lienzo{transform:scale(.72)}}
 
 /* móvil en horizontal: texto a la izquierda y la pieza a la derecha */
 @media (max-width:960px) and (max-height:480px){
