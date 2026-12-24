@@ -90,11 +90,11 @@ h2{font-weight:400;font-size:clamp(4.4rem,2.6rem + 7.4vw,10rem);line-height:1.04
 @media (max-width:960px){
   .melena-texto{max-width:26rem}
   .melena-texto p{margin-top:8px}
-  .gigante{left:0;font-size:min(62svh,80vw);bottom:auto;top:min(11svh,96px)}
+  .gigante{left:0;font-size:min(38svh,80vw);bottom:auto;top:min(11svh,96px)}
   .melena{height:auto;min-height:0;max-height:none;overflow:hidden}
   .melena-pie{height:auto;padding-top:min(47svh,430px);padding-bottom:24px;gap:16px}
   .melena h1{font-size:1.7rem}
-  .melena .lienzo{inset:0 0 auto;height:min(74svh,640px)}
+  .melena .lienzo{inset:0 0 auto;height:min(56svh,515px)}      /* las puntas acaban donde empieza el titular: a 74svh lo tapaban */
   .mesa{width:100%;padding:12px;grid-template-columns:minmax(0,1fr);gap:12px}
   .ficha{flex-direction:row;justify-content:space-between;gap:12px;order:3}
   .mesa .btn{order:4}
