@@ -25,7 +25,8 @@ function dia() {
   const T = escenario(caja, {
     campo: 24, camara: [0, 4.4, 19], mira: [0, 2.5, 0], tono: 'neutro', exposicion: 1.02,
     luz: { base: '#c4c1bb', paneles: [[-7, 7, 6, 8, 7, 3.2], [7, 4, 6, 5, 9, 1.8, '#fff1dd'], [0, 9.6, 0, 14, 10, 3]] }, sol: { pos: [-6, 9, 10], fuerza: 1.6, alcance: 9, radio: 7, mapa: 2048 },
-    alMedida: (w, h, E) => { const a = w / h; ancho = a > 1.05; const d = ancho ? 20.6 * Math.max(1, 1.52 / a) : 8.7 / (2 * TAN * a), alto = 2 * d * TAN, medio = (alto * a) / 2; E.cam.position.set(0, ancho ? 4.4 : 9, d); E.cam.lookAt(0, ancho ? 2.6 : alto * -0.03, 0); mundo.position.x = ancho ? Math.min(2.65, medio - 4.3) : 0; bordes(ancho ? -4.7 : -4.25, ancho ? Math.max(4.4, medio - mundo.position.x) : 4.25); },
+    alMedida: (w, h, E) => { const a = w / h; ancho = a > 1.05; const bajo = ancho ? 0 : Math.min(1, Math.max(0, (a - 0.5) / 0.06));   /* pantallas bajas: el castillo, más pequeño y más arriba, para que el titular no lo pise */
+      const d = ancho ? 20.6 * Math.max(1, 1.52 / a) : (8.7 + 3 * bajo) / (2 * TAN * a), alto = 2 * d * TAN, medio = (alto * a) / 2; E.cam.position.set(0, ancho ? 4.4 : 9, d); E.cam.lookAt(0, ancho ? 2.6 : alto * (-0.03 - 0.07 * bajo), 0); mundo.position.x = ancho ? Math.min(2.65, medio - 4.3) : 0; bordes(ancho ? -4.7 : -4.25, ancho ? Math.max(4.4, medio - mundo.position.x) : 4.25); },
     alPintar: (dt, t, E) => { if (listo) pinta(dt, t, E); },
   });
   if (!T) return; T.escena.add(mundo); { const p = plano(120, 80, mPared), s = plano(120, 80, sPared), f = plano(120, 80, mSuelo), g = plano(120, 80, sSuelo); p.position.z = Z_PARED - 0.02; s.position.z = Z_PARED + 0.02; luz.position.set(0, 3, Z_PARED); for (const x of [f, g]) { x.rotation.x = -Math.PI / 2; } f.position.set(0, -0.01, 40 + Z_PARED); g.position.set(0, 0.004, 40 + Z_PARED); s.receiveShadow = g.receiveShadow = true; T.escena.add(p, luz, s, f, g); }

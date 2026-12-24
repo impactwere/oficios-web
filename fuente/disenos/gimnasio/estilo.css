@@ -87,7 +87,8 @@ h2{font-size:clamp(3.8rem,2rem + 6.4vw,9rem)}
 @media (max-width:960px){
   .paso{right:var(--lado)}
   .portada{top:auto;bottom:72px;display:block}
-  .portada h1{font-size:min(21vw,12.5svh,9rem)}
+  .portada h1{font-size:min(13.8vw,8.2svh,9rem)}   /* más grande, caía sobre el disco amarillo y no se leía */
+  .nave .lienzo{translate:0 -4.6svh}
   .portada p{margin:14px 0 16px;font-size:17px}
   .nave::after{inset:34% 0 0;background:linear-gradient(#0e0f1000,#0e0f10e6 70%)}
   .portada .acciones{gap:8px}
