@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" data-type="service" data-oficio="asesoria">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo · Asesoría Matriz · Autónomos, empresas y renta en Guadalajara</title>
+<meta name="description" content="Asesoría en Guadalajara: alta de autónomo, trimestres, renta, nóminas y empresas. Precios por escrito, primera consulta gratis y cita por WhatsApp.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#f7c3cf">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Demo · Asesoría Matriz · Guadalajara">
+<meta property="og:description" content="Asesoría en Guadalajara: alta de autónomo, trimestres, renta, nóminas y empresas. Precios por escrito, primera consulta gratis y cita por WhatsApp.">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/asesoria/portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fuentes-web/asesoria.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="chat.js"></script>
+</head>
+<body class="matriz">
+<!-- Plantilla «Asesoría» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/asesoria/,
+     textos en fuente/contenido/asesoria.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu asesoría, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+
+<header class="cab " id="cab">
+  <div class="wrap cab-fila">
+    <a class="marca" href="#principal"><span>Matriz</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#calendario">Qué toca y cuándo</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#visita">Dónde estamos</a>
+      <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la asesoría</a>
+    </nav>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero pedir cita">Pedir cita</button>
+    <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+
+<section class="monton" id="monton">
+  <div class="wrap monton-dice">
+    <h1>Tráenos la caja de zapatos</h1>
+    <div><p>Asesoría en Guadalajara para autónomos, empresas y la renta. Los tickets, como estén: ya los ordenamos nosotros.</p>
+    <div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir la primera consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir consulta gratis</span></button><button type="button" class="btn btn-2" id="ordena" aria-pressed="false" hidden><span data-rotulo>Ordénalos</span></button></div></div>
+  </div>
+  <div class="tickets lienzo" id="tickets"><picture><source media="(max-width: 760px)" srcset="reserva-tickets-m.webp"><img class="reserva" src="reserva-tickets.webp" alt="" fetchpriority="high" decoding="async"></picture>
+    <ol class="montones" aria-label="Los trimestres y su fecha límite"><li><b>Ene<i>ro</i> a mar<i>zo</i></b><span><i>hasta el </i>20 de abril</span></li><li><b>Abr<i>il</i> a jun<i>io</i></b><span><i>hasta el </i>20 de julio</span></li><li><b>Jul<i>io</i> a sep<i>tiembre</i></b><span><i>hasta el </i>20 de octubre</span></li><li><b>Oct<i>ubre</i> a dic<i>iembre</i></b><span><i>hasta el </i>30 de enero</span></li></ol>
+  </div>
+  <p class="wrap monton-pie" id="ordenaDice" role="status">Cógelos, muévelos. O dale al botón.</p>
+</section>
+
+<section class="fechas" id="calendario" data-de="a" aria-labelledby="t1">
+  <div class="wrap">
+    <div class="fechas-cab"><h2 id="t1">Qué te toca y cuándo</h2>
+    <div class="quien" role="group" aria-label="Quién eres"><button type="button" data-quien="a" aria-pressed="true">Autónomo</button><button type="button" data-quien="e" aria-pressed="false">Empresa</button><button type="button" data-quien="p" aria-pressed="false">Particular</button></div></div>
+    <ol class="meses"><li><h3>Enero</h3><p data-para="a"><b>30</b><span>IVA e IRPF del último trimestre, y el resumen del año</span></p><p data-para="e" hidden><b>30</b><span>IVA del último trimestre y su resumen anual</span></p></li><li><h3>Febrero</h3><p data-para="ae"><b>28</b><span>Operaciones con terceros de más de 3.005 €</span></p></li><li><h3>Marzo</h3></li><li><h3>Abril</h3><p data-para="pa"><b>8</b><span>Se abre la renta</span></p><p data-para="a"><b>20</b><span>IVA e IRPF del primer trimestre</span></p><p data-para="e" hidden><b>20</b><span>IVA y pago a cuenta de sociedades</span></p></li><li><h3>Mayo</h3></li><li><h3>Junio</h3><p data-para="pa"><b>30</b><span>Último día de la renta</span></p></li><li><h3>Julio</h3><p data-para="a"><b>20</b><span>IVA e IRPF del segundo trimestre</span></p><p data-para="e" hidden><b>20</b><span>IVA del segundo trimestre</span></p><p data-para="e" hidden><b>25</b><span>Impuesto de sociedades</span></p><p data-para="e" hidden><b>30</b><span>Cuentas anuales en el Registro</span></p></li><li><h3>Agosto</h3></li><li><h3>Septiembre</h3></li><li><h3>Octubre</h3><p data-para="a"><b>20</b><span>IVA e IRPF del tercer trimestre</span></p><p data-para="e" hidden><b>20</b><span>IVA y pago a cuenta de sociedades</span></p></li><li><h3>Noviembre</h3><p data-para="pa"><b>5</b><span>Segundo pago de la renta, si la partiste en dos</span></p></li><li><h3>Diciembre</h3><p data-para="e" hidden><b>20</b><span>Tercer pago a cuenta de sociedades</span></p></li></ol>
+    <p class="nota">Son las fechas habituales. Si una cae en festivo, pasa al siguiente día laborable, y cada caso puede tener las suyas: te las confirmamos.</p>
+  </div>
+</section>
+
+<section class="precios" id="precios" aria-labelledby="t2">
+  <div class="wrap precios-rejilla">
+    <div class="precios-dice"><h2 id="t2">El precio, por triplicado</h2><p>Antes de empezar te lo damos cerrado y por escrito. Una copia para ti, otra para nosotros y otra por si acaso.</p></div>
+    <div class="copias"><span class="copia rosa" aria-hidden="true"></span><span class="copia amarilla" aria-hidden="true"></span><div class="copia blanca"><p class="copia-cab"><b>Asesoría Matriz</b><span>Hoja de precios · ejemplar para ti</span></p><ul><li><button type="button" data-chat data-texto="Quiero cita para primera consulta"><b>Primera consulta</b><span>Nos cuentas tu caso y te decimos qué te toca y cuánto cuesta</span><i>Gratis</i></button></li><li><button type="button" data-chat data-texto="Quiero cita para alta de autónomo"><b>Alta de autónomo</b><span>Hacienda y Seguridad Social el mismo día, con la cuota que te corresponde</span><i>60 €</i></button></li><li><button type="button" data-chat data-texto="Quiero cita para trimestre de autónomo"><b>Trimestre de autónomo</b><span>IVA e IRPF del trimestre, con tus facturas y tickets ordenados</span><i>desde 55 €</i></button></li><li><button type="button" data-chat data-texto="Quiero cita para declaración de la renta"><b>Declaración de la renta</b><span>Revisamos el borrador y las deducciones antes de presentar</span><i>desde 45 €</i></button></li><li><button type="button" data-chat data-texto="Quiero cita para crear una empresa"><b>Crear una empresa</b><span>Qué forma te conviene, estatutos, notaría y alta</span><i>90 €</i></button></li><li><button type="button" data-chat data-texto="Quiero cita para nóminas y contratos"><b>Nóminas y contratos</b><span>Contratos, nóminas y seguros sociales de tu equipo</span><i>desde 18 €</i></button></li></ul></div></div>
+  </div>
+</section>
+
+<section class="mesa" id="equipo" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">Quién coge el teléfono</h2>
+    <ul class="gente"><li><button type="button" data-chat data-texto="Quiero cita con Nuria"><b>Nuria</b><span>Trimestres y renta. Lee las cartas de Hacienda para que no las leas tú.</span></button></li><li><button type="button" data-chat data-texto="Quiero cita con Sergio"><b>Sergio</b><span>Contratos, nóminas y altas. Lo que pasa cuando contratas a alguien.</span></button></li><li><button type="button" data-chat data-texto="Quiero cita con Paloma"><b>Paloma</b><span>Empresas: si te conviene montarla, cómo y cuánto cuesta mantenerla.</span></button></li></ul>
+  </div>
+</section>
+
+<section class="carta" aria-labelledby="t4">
+  <div class="wrap carta-rejilla"><h2 id="t4">¿Te ha llegado una carta de Hacienda?</h2><div><p>No la dejes en el cajón: tiene plazo. Dinos qué día la recibiste y una persona te contesta en horario de oficina.</p><button type="button" class="btn btn-rosa" data-chat data-texto="Me ha llegado una carta de Hacienda"><span data-rotulo>Tengo una carta</span></button></div></div>
+</section>
+
+<section class="dudas" id="preguntas" aria-labelledby="t5">
+  <div class="wrap dudas-rejilla"><h2 id="t5">Lo que nos preguntan antes de venir</h2><div class="faq"><details><summary>¿Puedo llevar los tickets sin ordenar?</summary><p>Tráelos como estén, o mándanos una foto de cada uno. Los ordenamos por trimestre y te decimos cuáles sirven y cuáles no.</p></details>
+<details><summary>¿Cuánto cuesta al mes?</summary><p>Para autónomos, desde 55 € al trimestre. Si tienes empleados o una sociedad, lo miramos en la primera consulta, que es gratis, y te damos el precio por escrito.</p></details>
+<details><summary>Estoy con otra asesoría, ¿es difícil cambiar?</summary><p>Nos encargamos nosotros: pedimos tus papeles a tu asesoría actual y no se pierde ningún plazo.</p></details>
+<details><summary>¿Qué papeles llevo el primer día?</summary><p>A la primera consulta, tu DNI y la última carta o declaración que tengas. Los tickets, como estén: ya los ordenamos nosotros.</p></details>
+<details><summary>¿Se puede hacer todo sin ir?</summary><p>Sí, casi todo se puede hacer sin venir. Si prefieres videollamada, ponlo en la nota de la cita.</p></details>
+<details><summary>¿Cuánto se paga de autónomo?</summary><p>La cuota depende de lo que preveas ganar, y hay una reducida para quien empieza. En la cita de alta te la calculamos con tus números.</p></details></div></div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t6">
+  <div class="wrap visita-rejilla"><h2 id="t6">Calle Francisco Cuesta</h2><div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>9:00 a 14:00 y 16:00 a 19:00</td></tr><tr><th scope="row">Sábados y domingos</th><td>Cerrado</td></tr></tbody></table><div class="acciones"><button type="button" class="btn" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir cita</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Francisco+Cuesta+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div></div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: la asesoría, los tickets, los precios, el equipo y los datos son inventados.  Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
+  </div>
+</footer>
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
+    <div class="chat-cab">
+      <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h13v15h-2.2V4.2H8zM3 7h13v15H3zm3 4v1.8h7V11zm0 4v1.8h7V15z"/></svg></span>
+      <span class="chat-quien"><b id="chatTitulo">Matriz</b><small id="chatEstado">asistente automático</small></span>
+      <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat-sug" id="chatSug"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Tu mensaje" maxlength="500">
+      <button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+    </form>
+    <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de la asesoría</a></p>
+  </div>
+</div>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la asesoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+
+<link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
+<script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
+</body>
+</html>

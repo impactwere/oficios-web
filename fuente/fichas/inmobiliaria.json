@@ -1,0 +1,443 @@
+{
+ "_nota": "Ficha de ejemplo. DATOS DE DEMOSTRACIÓN INVENTADOS: cambiar por los reales antes de usarlo con un negocio.",
+ "funciones": {
+  "respuestasAprendidas": true
+ },
+ "whatsappPersonal": "",
+ "oficio": "inmobiliaria",
+ "nombre": "Inmobiliaria Portal 9",
+ "marca": {
+  "icono": "<path d=\"M4 21V8l8-5 8 5v13h-6v-7h-4v7z\"/>",
+  "color": "#171611",
+  "color2": "#000000",
+  "acento": "#ffd400"
+ },
+ "direccion": "Calle Virgen del Amparo 21",
+ "ciudad": "Guadalajara",
+ "telefonoOficina": "949 000 313",
+ "apertura": [
+  "De lunes a viernes: 9:30 a 14:00 y 16:30 a 20:00",
+  "Sábados: 10:00 a 14:00",
+  "Domingos, cerrado"
+ ],
+ "horario": {
+  "1": [
+   [
+    "09:30",
+    "14:00"
+   ],
+   [
+    "16:30",
+    "20:00"
+   ]
+  ],
+  "2": [
+   [
+    "09:30",
+    "14:00"
+   ],
+   [
+    "16:30",
+    "20:00"
+   ]
+  ],
+  "3": [
+   [
+    "09:30",
+    "14:00"
+   ],
+   [
+    "16:30",
+    "20:00"
+   ]
+  ],
+  "4": [
+   [
+    "09:30",
+    "14:00"
+   ],
+   [
+    "16:30",
+    "20:00"
+   ]
+  ],
+  "5": [
+   [
+    "09:30",
+    "14:00"
+   ],
+   [
+    "16:30",
+    "20:00"
+   ]
+  ],
+  "6": [
+   [
+    "10:00",
+    "14:00"
+   ]
+  ]
+ },
+ "paso": 30,
+ "diasVista": 12,
+ "antelacionMinutos": 120,
+ "maxCitasActivas": 4,
+ "textos": {
+  "negocio": "la inmobiliaria",
+  "delNegocio": "de la inmobiliaria",
+  "emoji": "🔑",
+  "emojiEquipo": "🏠",
+  "despedida": "🔑",
+  "notaPregunta": "Escribe la nota para la inmobiliaria: qué buscas, para cuándo, si necesitas hipoteca o si quieres vender la tuya…",
+  "notaPrecios": "Las visitas y la valoración son gratis. El ático cuesta 189.000 €; el piso del Río, 164.000 €; la casa del Molino, 236.000 €; y el estudio se alquila por 480 € al mes.",
+  "notaAlergia": "",
+  "equipoPalabras": "agentes|agente|comerciales|comercial|quien me lo ensena",
+  "inglesQue": "estate agency",
+  "horaTardeHasta": 8
+ },
+ "servicios": [
+  {
+   "id": "atico",
+   "nombre": "Ático del Olmo",
+   "detalle": "Visita a un ático en venta por 189.000 €: 74 m², 2 dormitorios y terraza de 22 m²",
+   "duracion": 30,
+   "precio": 0,
+   "claves": [
+    "atico",
+    "atico del olmo",
+    "calle del olmo",
+    "el olmo",
+    "la terraza",
+    "piso con terraza",
+    "ver el atico"
+   ],
+   "nombreEn": "Viewing: penthouse",
+   "precioTexto": "189.000 €, visita gratis"
+  },
+  {
+   "id": "rio",
+   "nombre": "Piso del Río",
+   "detalle": "Visita a un piso en venta por 164.000 €: 96 m², 3 dormitorios y dos baños",
+   "duracion": 30,
+   "precio": 0,
+   "claves": [
+    "piso del rio",
+    "calle del rio",
+    "el rio",
+    "piso de tres dormitorios",
+    "piso de 3 dormitorios",
+    "tres habitaciones",
+    "3 habitaciones",
+    "ver el piso",
+    "ver un piso",
+    "visitar el piso",
+    "visitar un piso"
+   ],
+   "nombreEn": "Viewing: 3-bedroom flat",
+   "precioTexto": "164.000 €, visita gratis"
+  },
+  {
+   "id": "molino",
+   "nombre": "Casa del Molino",
+   "detalle": "Visita a una casa en venta por 236.000 €: 142 m², 4 dormitorios y patio",
+   "duracion": 45,
+   "precio": 0,
+   "claves": [
+    "casa del molino",
+    "casa con patio",
+    "el molino",
+    "calle del molino",
+    "la casa",
+    "chalet",
+    "ver la casa",
+    "patio"
+   ],
+   "nombreEn": "Viewing: house with patio",
+   "precioTexto": "236.000 €, visita gratis"
+  },
+  {
+   "id": "estudio",
+   "nombre": "Estudio del Teatro",
+   "detalle": "Visita a un estudio en alquiler por 480 € al mes: 38 m², amueblado",
+   "duracion": 30,
+   "precio": 0,
+   "claves": [
+    "estudio",
+    "estudio del teatro",
+    "calle del teatro",
+    "alquiler",
+    "alquilar un piso",
+    "piso de alquiler",
+    "busco alquiler",
+    "algo de alquiler",
+    "apartamento"
+   ],
+   "nombreEn": "Viewing: studio to rent",
+   "precioTexto": "480 € al mes, visita gratis"
+  },
+  {
+   "id": "valoracion",
+   "nombre": "Valoración de tu vivienda",
+   "detalle": "Vamos a verla, medimos y te decimos por cuánto se vende, por escrito",
+   "duracion": 45,
+   "precio": 0,
+   "claves": [
+    "valoracion",
+    "valorar mi piso",
+    "valorar mi casa",
+    "tasar",
+    "tasacion",
+    "cuanto vale mi piso",
+    "cuanto vale mi casa",
+    "vender mi piso",
+    "vender mi casa",
+    "quiero vender",
+    "vendo mi piso",
+    "vendo mi casa",
+    "vender un piso"
+   ],
+   "nombreEn": "Home valuation"
+  },
+  {
+   "id": "alquilar",
+   "nombre": "Poner tu piso en alquiler",
+   "detalle": "Repasamos precio, contrato, fianza y seguro de impago",
+   "duracion": 30,
+   "precio": 0,
+   "claves": [
+    "alquilar mi piso",
+    "alquilar mi casa",
+    "poner en alquiler",
+    "poner mi piso en alquiler",
+    "soy propietario",
+    "seguro de impago"
+   ],
+   "nombreEn": "Letting your home"
+  }
+ ],
+ "profesionales": [
+  {
+   "id": "elena",
+   "nombre": "Elena",
+   "rol": "ventas y valoraciones",
+   "servicios": [
+    "atico",
+    "rio",
+    "molino",
+    "valoracion"
+   ]
+  },
+  {
+   "id": "marcos",
+   "nombre": "Marcos",
+   "rol": "alquileres",
+   "servicios": [
+    "estudio",
+    "alquilar",
+    "rio"
+   ]
+  },
+  {
+   "id": "ines",
+   "nombre": "Inés",
+   "rol": "casas y herencias",
+   "servicios": [
+    "molino",
+    "atico",
+    "valoracion",
+    "alquilar"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "id": "honorarios",
+   "claves": [
+    "honorarios",
+    "comision",
+    "cuanto cobrais",
+    "que cobrais",
+    "vuestra comision",
+    "cuanto os llevais"
+   ],
+   "texto": "Al vender, cobramos el 3 % más IVA, y solo si se vende. En el alquiler de vivienda habitual, nuestros honorarios los paga el propietario, no el inquilino."
+  },
+  {
+   "id": "gastos",
+   "claves": [
+    "gastos de compra",
+    "gastos de comprar",
+    "que gastos hay",
+    "impuestos de compra",
+    "itp",
+    "notaria",
+    "cuanto se paga de impuestos"
+   ],
+   "texto": "En una vivienda de segunda mano, además del precio, cuenta con el impuesto de transmisiones, la notaría, el registro y la gestoría. Te damos la cuenta por escrito antes de firmar nada."
+  },
+  {
+   "id": "hipoteca",
+   "claves": [
+    "hipoteca",
+    "financiacion",
+    "banco",
+    "me dan hipoteca",
+    "cuanto me presta"
+   ],
+   "texto": "No somos un banco, pero te ayudamos a preparar los papeles y a comparar ofertas. Muchos bancos prestan hasta el 80 % del valor; depende de tus ingresos y de cada banco."
+  },
+  {
+   "id": "mascotas",
+   "claves": [
+    "mascota",
+    "mascotas",
+    "con perro",
+    "con gato",
+    "tengo perro",
+    "tengo un perro",
+    "tengo gato",
+    "tengo un gato",
+    "admiten perro",
+    "admiten perros",
+    "admiten gato",
+    "perro en el estudio",
+    "gato en el estudio",
+    "aceptan animales"
+   ],
+   "texto": "En el estudio del Teatro el propietario admite una mascota pequeña. Si buscas otro piso con animales, dínoslo y te avisamos cuando entre alguno."
+  },
+  {
+   "id": "fianza",
+   "claves": [
+    "fianza",
+    "aval",
+    "que piden para alquilar",
+    "requisitos para alquilar",
+    "nomina para alquilar",
+    "cuantos meses"
+   ],
+   "texto": "Para el estudio: un mes de fianza y tus dos últimas nóminas o justificante de ingresos. La fianza se deposita donde marca la ley y se devuelve al terminar."
+  },
+  {
+   "id": "certificado",
+   "claves": [
+    "certificado energetico",
+    "eficiencia energetica",
+    "calificacion energetica",
+    "letra energetica"
+   ],
+   "texto": "Todas las viviendas tienen su certificado energético: el ático es una D, el piso del Río una E, la casa del Molino una E y el estudio una D. Te lo enseñamos en la visita."
+  },
+  {
+   "id": "vender_papeles",
+   "claves": [
+    "papeles para vender",
+    "documentos para vender",
+    "que necesito para vender",
+    "que papeles"
+   ],
+   "texto": "Para vender: la escritura, el último recibo del IBI, el certificado de la comunidad y el certificado energético. Si te falta alguno, lo pedimos por ti."
+  },
+  {
+   "id": "disponible",
+   "claves": [
+    "sigue disponible",
+    "esta disponible",
+    "sigue libre",
+    "esta vendido",
+    "esta reservado"
+   ],
+   "texto": "Las cuatro viviendas de la web siguen disponibles. En cuanto una se reserva, la quitamos."
+  },
+  {
+   "id": "negociable",
+   "claves": [
+    "negociable",
+    "rebajar",
+    "bajar el precio",
+    "ultimo precio",
+    "menos precio"
+   ],
+   "texto": "El precio lo fija el propietario. Si después de la visita quieres hacer una oferta, se la pasamos por escrito y te contestamos."
+  },
+  {
+   "id": "pago",
+   "claves": [
+    "tarjeta",
+    "aceptais tarjeta",
+    "bizum",
+    "como se paga",
+    "formas de pago",
+    "factura",
+    "se paga antes",
+    "por adelantado",
+    "al final",
+    "se paga al final",
+    "cuando se paga"
+   ],
+   "texto": "Las visitas y la valoración son gratis. Lo demás se paga por transferencia o con tarjeta, siempre con factura y con lo pactado por escrito."
+  }
+ ],
+ "derivar": [
+  {
+   "patron": "\\b(quiero hacer una oferta|hacer una oferta|quiero ofrecer|ofrezco \\d+|quiero reservar (?:el|la) (?:piso|casa|atico|estudio)|dar una senal|contrato de arras|firmar las arras)\\b",
+   "texto": "Una oferta la lleva siempre una persona 🔑 Elena te contesta por aquí con los pasos y te lo deja por escrito.",
+   "ejemplos": [
+    "quiero hacer una oferta por el ático",
+    "quiero dar una señal"
+   ],
+   "nombre": "Oferta o reserva"
+  },
+  {
+   "patron": "\\b(se ha roto la caldera|no hay agua caliente|gotera|fuga de agua|inundacion|me he quedado sin llaves|se ha ido la luz)\\b",
+   "texto": "Una persona de la inmobiliaria te contesta por aquí en cuanto lo vea. Si hay una fuga, cierra la llave de paso; si huele a gas, sal de casa y llama al 112.",
+   "ejemplos": [
+    "se ha roto la caldera del piso",
+    "tengo una gotera"
+   ],
+   "nombre": "Avería en un alquiler"
+  }
+ ],
+ "sugerencias": [
+  "Quiero ver el ático el jueves por la tarde",
+  "¿Cuánto cuesta el piso del Río?",
+  "Quiero vender mi piso",
+  "¿Admiten mascotas en el estudio?",
+  "¿Qué comisión cobráis?",
+  "Mis citas"
+ ],
+ "frasesPrueba": [
+  "ver el atico el jueves",
+  "cuanto vale mi piso",
+  "busco alquiler",
+  "la casa con patio el sabado",
+  "que comision cobrais",
+  "quiero hacer una oferta"
+ ],
+ "demo": {
+  "anuncio": "Nueva en la web: casa con patio en la calle del Molino 🔑",
+  "cierre": "inventario",
+  "etiquetaHabitual": "Comprador activo"
+ },
+ "vocabulario": [
+  "atico",
+  "estudio",
+  "dormitorios",
+  "terraza",
+  "hipoteca",
+  "fianza",
+  "arras",
+  "tasacion",
+  "inmobiliaria",
+  "propietario",
+  "inquilino"
+ ],
+ "estadisticas": {
+  "persona": "interesado",
+  "personas": "interesados",
+  "reglas": [
+   "Oferta o reserva",
+   "Avería en un alquiler"
+  ]
+ }
+}

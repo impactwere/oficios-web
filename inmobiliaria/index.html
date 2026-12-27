@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" data-type="service" data-oficio="inmobiliaria">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo · Portal 9 · Inmobiliaria en Guadalajara, visitas por WhatsApp</title>
+<meta name="description" content="Inmobiliaria en Guadalajara: casas en venta y alquiler que se ven por dentro antes de ir, con el sol de cada hora. Pide la visita por WhatsApp.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#ffd400">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Demo · Inmobiliaria Portal 9 · Guadalajara">
+<meta property="og:description" content="Inmobiliaria en Guadalajara: casas en venta y alquiler que se ven por dentro antes de ir, con el sol de cada hora. Pide la visita por WhatsApp.">
+<meta property="og:image" content="https://impactwere.github.io/oficios-web/inmobiliaria/portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fuentes-web/inmobiliaria.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="chat.js"></script>
+</head>
+<body class="portal">
+<!-- Plantilla «Inmobiliaria» de ImpactWere. Generada por fuente/generar.mjs: no editar aquí. Diseño en fuente/disenos/inmobiliaria/,
+     textos en fuente/contenido/inmobiliaria.mjs, y servicios, equipo y horario en el negocio.json del bot. Datos de demostración inventados. -->
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="aviso-demo" role="note"><b>Web de demostración de ImpactWere</b><span class="aviso-largo"> · Así puede ser la web de tu inmobiliaria, con tus precios y tu asistente de WhatsApp.</span> <a href="https://impactwere.com/plantillas.html" target="_blank" rel="noopener">Ver todas las plantillas</a></div>
+
+<header class="cab " id="cab">
+  <div class="wrap cab-fila">
+    <a class="marca" href="#principal"><b>9</b><span>Portal 9</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#casas">Casas</a>
+      <a href="#vender">Vender la tuya</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#visita">La oficina</a>
+      <a class="menu-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel de la inmobiliaria</a>
+    </nav>
+    <button type="button" class="btn cab-cita" data-chat data-texto="Quiero ver una casa">Pedir visita</button>
+    <a class="cab-panel" href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</a>
+    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+
+<section class="cartel" id="cartel" aria-label="Las casas en venta y alquiler, en maqueta">
+  <div class="wrap cartel-rejilla">
+    <h1 id="titular">Se vende ático con terraza</h1>
+    <div class="maqueta lienzo" id="maqueta"><picture><source media="(max-width: 760px)" srcset="reserva-maqueta-m.webp"><img class="reserva" src="reserva-maqueta.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
+    <div class="mandos">
+      <div class="cuales" role="group" aria-label="Elige una casa"><button type="button" data-piso="atico" aria-pressed="true">Ático</button><button type="button" data-piso="rio" aria-pressed="false">Piso</button><button type="button" data-piso="molino" aria-pressed="false">Casa</button><button type="button" data-piso="estudio" aria-pressed="false">Estudio</button></div>
+      <p class="ficha"><b id="fPrecio">189.000 €</b><span id="fDatos">74 m² en la calle del Olmo. 2 dormitorios, un baño y 22 m² de terraza al sur.</span></p>
+      <div class="hora"><label for="hora">El sol a las <output id="fHora" for="hora">17:00</output></label><input type="range" id="hora" min="7" max="21" step="0.25" value="17"><p id="fSol" aria-live="polite">Mueve la hora y mira por dónde entra.</p></div>
+      <button id="verlo" type="button" class="btn" data-chat data-texto="Quiero ver el ático del Olmo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Quiero verlo</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="casas" id="casas" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">Cuatro casas. Las hemos medido todas.</h2>
+    <ul class="lista-casas">
+      <li><button type="button" class="ver-plano" data-ir="atico" aria-label="Ver la maqueta: ático de la calle del Olmo"><svg class="plano" viewBox="-0.5 -0.5 11 11.55" role="img" aria-label="Plano de la vivienda: dormitorio, baño, dormitorio pequeño, salón, cocina, terraza"><path class="pl-puerta" d="M2.48 3.4L2.48 2.55A0.85 0.85 0 0 1 3.32 3.4M4.45 3.4L4.45 2.6A0.8 0.8 0 0 1 5.25 3.4M6.1 3.4L6.1 2.6A0.8 0.8 0 0 1 6.9 3.4"/><path class="pl-pretil" d="M0 7.4L0 10.55M7 7.4L7 10.55M0 10.55L7 10.55"/><path class="pl-tabique" d="M0 3.4L2.48 3.4M3.32 3.4L4.45 3.4M5.25 3.4L6.1 3.4M6.9 3.4L10 3.4M3.7 0L3.7 3.4M6 0L6 3.4M7 3.4L7 4.6M7 6.2L7 7.4"/><path class="pl-vidrio" d="M1.1 0L2.5 0M4.5 0L5.2 0M7.3 0L8.7 0M0 4.4L0 6.4M10 1L10 2.2M1.9 7.4L5.1 7.4M7.85 7.4L9.35 7.4"/><path class="pl-fachada" d="M0 0L1.1 0M2.5 0L4.5 0M5.2 0L7.3 0M8.7 0L10 0M0 0L0 4.4M0 6.4L0 7.4M10 0L10 1M10 2.2L10 5.1M10 6.1L10 7.4M0 7.4L1.9 7.4M5.1 7.4L7.85 7.4M9.35 7.4L10 7.4"/></svg></button><div class="casa-dice"><h3>Ático, calle del Olmo</h3><p class="casa-precio">189.000 €</p><p>74 m². 2 dormitorios, un baño y 22 m² de terraza al sur. Certificado energético: D.</p><button type="button" class="enlace" data-chat data-texto="Quiero ver el ático del Olmo"><span data-rotulo>Pedir visita</span></button></div></li>
+      <li><button type="button" class="ver-plano" data-ir="rio" aria-label="Ver la maqueta: piso de la calle del Río"><svg class="plano" viewBox="-0.5 -0.5 13 9" role="img" aria-label="Plano de la vivienda: dormitorio, dormitorio, baño, dormitorio, pasillo, salón, cocina, baño"><path class="pl-puerta" d="M2.4 3.6L2.4 2.8A0.8 0.8 0 0 1 3.2 3.6M5.8 3.6L5.8 2.8A0.8 0.8 0 0 1 6.6 3.6M7.7 3.6L7.7 2.8A0.8 0.8 0 0 1 8.5 3.6M9.6 3.6L9.6 2.8A0.8 0.8 0 0 1 10.4 3.6M7.17 4.7L7.17 3.85A0.85 0.85 0 0 1 8.03 4.7M10.2 4.7L10.2 3.9A0.8 0.8 0 0 1 11 4.7"/><path class="pl-pretil" d=""/><path class="pl-tabique" d="M0 3.6L2.4 3.6M3.2 3.6L5.8 3.6M6.6 3.6L7.7 3.6M8.5 3.6L9.6 3.6M10.4 3.6L12 3.6M3.6 0L3.6 3.6M7 0L7 3.6M9.2 0L9.2 3.6M0 4.7L2.25 4.7M3.75 4.7L7.17 4.7M8.03 4.7L10.2 4.7M11 4.7L12 4.7M6 4.7L6 8M9.4 4.7L9.4 8"/><path class="pl-vidrio" d="M1.1 0L2.5 0M4.6 0L6 0M7.75 0L8.45 0M9.95 0L11.25 0M0 5.6L0 7.2M1.7 8L4.3 8M7 8L8.4 8M10.45 8L11.15 8"/><path class="pl-fachada" d="M0 0L1.1 0M2.5 0L4.6 0M6 0L7.75 0M8.45 0L9.95 0M11.25 0L12 0M0 0L0 5.6M0 7.2L0 8M12 0L12 3.7M12 4.6L12 8M0 8L1.7 8M4.3 8L7 8M8.4 8L10.45 8M11.15 8L12 8"/></svg></button><div class="casa-dice"><h3>Piso, calle del Río</h3><p class="casa-precio">164.000 €</p><p>96 m². 3 dormitorios, dos baños y salón al sur. Certificado energético: E.</p><button type="button" class="enlace" data-chat data-texto="Quiero ver el piso del Río"><span data-rotulo>Pedir visita</span></button></div></li>
+      <li><button type="button" class="ver-plano" data-ir="molino" aria-label="Ver la maqueta: casa de la calle del Molino"><svg class="plano" viewBox="-0.5 -0.5 14 13" role="img" aria-label="Plano de la vivienda: dormitorio, dormitorio, dormitorio, pasillo, cocina, patio, dormitorio, salón, baño, entrada"><path class="pl-puerta" d="M2.78 4L2.78 3.15A0.85 0.85 0 0 1 3.63 4M5.88 4L5.88 3.15A0.85 0.85 0 0 1 6.72 4M9.17 4L9.17 3.15A0.85 0.85 0 0 1 10.03 4M8.4 10.2L7.6 10.2A0.8 0.8 0 0 0 8.4 11M1.75 5.2L1.75 4.3A0.9 0.9 0 0 1 2.65 5.2M9.17 5.2L9.17 4.35A0.85 0.85 0 0 1 10.03 5.2M11.57 8.6L11.57 7.75A0.85 0.85 0 0 1 12.43 8.6M10.8 10.2L10 10.2A0.8 0.8 0 0 0 10.8 11"/><path class="pl-pretil" d=""/><path class="pl-tabique" d="M0 4L2.78 4M3.63 4L5.88 4M6.72 4L9.17 4M10.03 4L13 4M4.2 0L4.2 4M8.4 0L8.4 4M8.4 8.6L8.4 10.2M8.4 11L8.4 12M0 5.2L1.75 5.2M2.65 5.2L4.4 5.2M8.4 5.2L9.17 5.2M10.03 5.2L13 5.2M0 8.6L1.7 8.6M3.1 8.6L4.4 8.6M8.4 8.6L11.57 8.6M12.43 8.6L13 8.6M10.8 8.6L10.8 10.2M10.8 11L10.8 12"/><path class="pl-vidrio" d="M1.35 0L2.85 0M5.55 0L7.05 0M9.95 0L11.45 0M0 6.25L0 7.55M0 9.6L0 11M13 6.25L13 7.75M5.2 5.2L7.6 5.2M5.1 8.6L7.7 8.6M4.4 6.2L4.4 7.6M2.1 12L4.3 12M6.1 12L7.5 12"/><path class="pl-fachada" d="M0 0L1.35 0M2.85 0L5.55 0M7.05 0L9.95 0M11.45 0L13 0M0 0L0 6.25M0 7.55L0 9.6M0 11L0 12M8.4 5.2L8.4 8.6M13 0L13 6.25M13 7.75L13 12M4.4 5.2L5.2 5.2M7.6 5.2L8.4 5.2M4.4 8.6L5.1 8.6M7.7 8.6L8.4 8.6M4.4 5.2L4.4 6.2M4.4 7.6L4.4 8.6M0 12L2.1 12M4.3 12L6.1 12M7.5 12L11.4 12M12.4 12L13 12"/></svg></button><div class="casa-dice"><h3>Casa, calle del Molino</h3><p class="casa-precio">236.000 €</p><p>142 m². 4 dormitorios alrededor de un patio, en una sola planta. Certificado energético: E.</p><button type="button" class="enlace" data-chat data-texto="Quiero ver la casa del Molino"><span data-rotulo>Pedir visita</span></button></div></li>
+      <li><button type="button" class="ver-plano" data-ir="estudio" aria-label="Ver la maqueta: estudio de la calle del Teatro"><svg class="plano" viewBox="-0.5 -0.5 8.6 6" role="img" aria-label="Plano de la vivienda: baño, cocina, habitación"><path class="pl-puerta" d="M0.93 2.3L0.93 1.55A0.75 0.75 0 0 1 1.68 2.3M2.6 3.45L1.7 3.45A0.9 0.9 0 0 0 2.6 4.35"/><path class="pl-pretil" d=""/><path class="pl-tabique" d="M0 2.3L0.93 2.3M1.68 2.3L2.6 2.3M2.6 0L2.6 3.45M2.6 4.35L2.6 5"/><path class="pl-vidrio" d="M0 0.8L0 1.4M4.4 5L6 5M7.6 0.75L7.6 2.25M7.6 2.85L7.6 4.35"/><path class="pl-fachada" d="M0 0L7.6 0M0 0L0 0.8M0 1.4L0 3.55M0 4.45L0 5M0 5L4.4 5M6 5L7.6 5M7.6 0L7.6 0.75M7.6 2.25L7.6 2.85M7.6 4.35L7.6 5"/></svg></button><div class="casa-dice"><h3>Estudio, calle del Teatro</h3><p class="casa-precio">480 €/mes</p><p>38 m². Una habitación, cocina aparte y amueblado. Certificado energético: D.</p><button type="button" class="enlace" data-chat data-texto="Quiero ver el estudio del Teatro"><span data-rotulo>Pedir visita</span></button></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="vender" id="vender" aria-labelledby="t2">
+  <div class="wrap vender-rejilla">
+    <h2 id="t2">¿Cuánto vale la tuya?</h2>
+    <div>
+      <p class="grande">Vamos, medimos y te decimos por cuánto se vende de verdad en tu calle. Por escrito, gratis y sin compromiso.</p>
+      <ol class="pasos"><li><b>La vemos</b><span>Tres cuartos de hora. Medimos y miramos la luz, la finca y los papeles.</span></li><li><b>La enseñamos</b><span>Con su maqueta, para que solo venga quien ya sabe que le encaja.</span></li><li><b>La vendes</b><span>Cobramos el 3 % más IVA, y solo si se vende.</span></li></ol>
+      <button type="button" class="btn btn-neg" data-chat data-texto="Quiero cita para valorar mi piso"><span data-rotulo>Pedir la valoración</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="gente" id="equipo" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">Quién te abre la puerta</h2>
+    <ul class="llaves"><li><button type="button" data-chat data-texto="Quiero cita con Elena"><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M24 4a20 20 0 1 0 19 26h31l6-6 6 6 6-6 6 6h10l8-8-8-8H43A20 20 0 0 0 24 4zm-6 14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><b>Elena</b><span>Vende pisos y los valora. El ático y el piso del Río los lleva ella.</span></button></li><li><button type="button" data-chat data-texto="Quiero cita con Marcos"><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M24 4a20 20 0 1 0 19 26h31l6-6 6 6 6-6 6 6h10l8-8-8-8H43A20 20 0 0 0 24 4zm-6 14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><b>Marcos</b><span>Alquileres: contrato, fianza y que todo funcione el primer día.</span></button></li><li><button type="button" data-chat data-texto="Quiero cita con Inés"><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M24 4a20 20 0 1 0 19 26h31l6-6 6 6 6-6 6 6h10l8-8-8-8H43A20 20 0 0 0 24 4zm-6 14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><b>Inés</b><span>Casas con patio, herencias y papeles que llevan años en un cajón.</span></button></li></ul>
+  </div>
+</section>
+
+<section class="dudas" id="preguntas" aria-labelledby="t4">
+  <div class="wrap dudas-rejilla"><h2 id="t4">Antes de firmar nada</h2><div class="faq"><details><summary>¿Qué comisión cobráis?</summary><p>Al vender, cobramos el 3 % más IVA, y solo si se vende. En el alquiler de vivienda habitual, nuestros honorarios los paga el propietario, no el inquilino.</p></details>
+<details><summary>¿Qué gastos hay además del precio?</summary><p>En una vivienda de segunda mano, además del precio, cuenta con el impuesto de transmisiones, la notaría, el registro y la gestoría. Te damos la cuenta por escrito antes de firmar nada.</p></details>
+<details><summary>¿Qué piden para alquilar?</summary><p>Para el estudio: un mes de fianza y tus dos últimas nóminas o justificante de ingresos. La fianza se deposita donde marca la ley y se devuelve al terminar.</p></details>
+<details><summary>¿Qué papeles necesito para vender?</summary><p>Para vender: la escritura, el último recibo del IBI, el certificado de la comunidad y el certificado energético. Si te falta alguno, lo pedimos por ti.</p></details>
+<details><summary>¿Se puede negociar?</summary><p>El precio lo fija el propietario. Si después de la visita quieres hacer una oferta, se la pasamos por escrito y te contestamos.</p></details>
+<details><summary>¿Ayudáis con la hipoteca?</summary><p>No somos un banco, pero te ayudamos a preparar los papeles y a comparar ofertas. Muchos bancos prestan hasta el 80 % del valor; depende de tus ingresos y de cada banco.</p></details></div></div>
+</section>
+
+<section class="oficina" id="visita" aria-labelledby="t5">
+  <div class="wrap oficina-rejilla">
+    <h2 id="t5">Calle Virgen del Amparo, en la esquina</h2>
+    <div><table class="horario"><caption class="oculto">Horario</caption><tbody><tr><th scope="row">De lunes a viernes</th><td>9:30 a 14:00 y 16:30 a 20:00</td></tr><tr><th scope="row">Sábados</th><td>10:00 a 14:00</td></tr><tr><th scope="row">Domingos</th><td>Cerrado</td></tr></tbody></table><div class="acciones"><button type="button" class="btn btn-neg" data-chat data-texto="Quiero pedir cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-rotulo>Pedir una visita</span></button><a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Virgen+del+Amparo+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+
+    <nav aria-label="Legal y equipo"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#almacenamiento">Almacenamiento</a><a href="panel/">Acceso del equipo</a></nav>
+    <p class="pie-legal">Web de demostración: la inmobiliaria, las viviendas, los precios, el equipo y los datos son inventados.  Más ejemplos: <a href="../">webs de los oficios</a>. Web y asistente de WhatsApp: <a href="https://impactwere.com/" target="_blank" rel="noopener">ImpactWere</a>.</p>
+  </div>
+</footer>
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
+    <div class="chat-cab">
+      <span class="charla-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-1 13.9L9 22h4.5c3.3-2.6 5.5-6.8 5.5-13A7 7 0 0 0 12 2zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></span>
+      <span class="chat-quien"><b id="chatTitulo">Portal 9</b><small id="chatEstado">asistente automático</small></span>
+      <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat-sug" id="chatSug"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Tu mensaje" maxlength="500">
+      <button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+    </form>
+    <p class="chat-nota">Asistente automático de prueba. Usa datos inventados. Se guardan en este navegador. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="panel/">panel de la inmobiliaria</a></p>
+  </div>
+</div>
+<button type="button" class="chat-flotante" id="chatFlotante" data-chat aria-label="Abrir el chat de WhatsApp de la inmobiliaria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></button>
+
+<link rel="prefetch" href="bot.js"><!-- el bot se carga al ir a usar el chat (js/sitio.js): la página pinta antes -->
+<script src="../js/sitio.js" defer></script>
+<script src="escena.js" defer></script>
+</body>
+</html>

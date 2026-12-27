@@ -1,0 +1,399 @@
+{
+ "_nota": "Ficha de ejemplo. DATOS DE DEMOSTRACIÓN INVENTADOS: cambiar por los reales antes de usarlo con un negocio.",
+ "funciones": {
+  "respuestasAprendidas": true
+ },
+ "whatsappPersonal": "",
+ "oficio": "asesoria",
+ "nombre": "Asesoría Matriz",
+ "marca": {
+  "icono": "<path d=\"M5 2h11l4 4v13H5zM3 6v16h13v-1.6H4.6V6z\"/>",
+  "color": "#1f35b5",
+  "color2": "#142380",
+  "acento": "#f7c3cf"
+ },
+ "direccion": "Calle Francisco Cuesta 8",
+ "ciudad": "Guadalajara",
+ "telefonoOficina": "949 000 314",
+ "apertura": [
+  "De lunes a viernes: 9:00 a 14:00 y 16:00 a 19:00",
+  "Sábados y domingos, cerrado"
+ ],
+ "horario": {
+  "1": [
+   [
+    "09:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "19:00"
+   ]
+  ],
+  "2": [
+   [
+    "09:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "19:00"
+   ]
+  ],
+  "3": [
+   [
+    "09:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "19:00"
+   ]
+  ],
+  "4": [
+   [
+    "09:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "19:00"
+   ]
+  ],
+  "5": [
+   [
+    "09:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "19:00"
+   ]
+  ]
+ },
+ "paso": 15,
+ "diasVista": 12,
+ "antelacionMinutos": 120,
+ "maxCitasActivas": 4,
+ "textos": {
+  "negocio": "la asesoría",
+  "delNegocio": "de la asesoría",
+  "emoji": "🧾",
+  "emojiEquipo": "🗂️",
+  "despedida": "🧾",
+  "notaPregunta": "Escribe la nota para la asesoría: si eres autónomo, empresa o particular, y qué necesitas. Mejor sin datos bancarios ni contraseñas…",
+  "notaPrecios": "La primera consulta es gratis. Antes de empezar te damos el precio cerrado y por escrito.",
+  "notaAlergia": "",
+  "equipoPalabras": "asesores|asesor|asesora|gestores|gestor|gestora",
+  "inglesQue": "tax and accounting office",
+  "horaTardeHasta": 7
+ },
+ "servicios": [
+  {
+   "id": "consulta",
+   "nombre": "Primera consulta",
+   "detalle": "Nos cuentas tu caso y te decimos qué te toca y cuánto cuesta",
+   "duracion": 30,
+   "precio": 0,
+   "claves": [
+    "primera consulta",
+    "consulta",
+    "consulta gratis",
+    "informacion",
+    "cambiar de asesoria",
+    "cambiar de gestoria",
+    "tengo una duda",
+    "asesoramiento"
+   ],
+   "nombreEn": "First meeting"
+  },
+  {
+   "id": "alta",
+   "nombre": "Alta de autónomo",
+   "detalle": "Hacienda y Seguridad Social el mismo día, con la cuota que te corresponde",
+   "duracion": 45,
+   "precio": 60,
+   "claves": [
+    "alta de autonomo",
+    "darme de alta",
+    "hacerme autonomo",
+    "hacerme autonoma",
+    "alta autonomo",
+    "tarifa plana",
+    "ser autonomo",
+    "baja de autonomo"
+   ],
+   "nombreEn": "Self-employed registration"
+  },
+  {
+   "id": "trimestre",
+   "nombre": "Trimestre de autónomo",
+   "detalle": "IVA e IRPF del trimestre, con tus facturas y tickets ordenados",
+   "duracion": 30,
+   "precio": 55,
+   "claves": [
+    "trimestre",
+    "iva",
+    "declaracion trimestral",
+    "modelo 303",
+    "modelo 130",
+    "irpf trimestral",
+    "presentar el iva",
+    "las facturas",
+    "los tickets"
+   ],
+   "desde": true,
+   "nombreEn": "Quarterly taxes"
+  },
+  {
+   "id": "renta",
+   "nombre": "Declaración de la renta",
+   "detalle": "Revisamos el borrador y las deducciones antes de presentar",
+   "duracion": 30,
+   "precio": 45,
+   "claves": [
+    "renta",
+    "declaracion de la renta",
+    "borrador",
+    "hacer la renta",
+    "la declaracion",
+    "irpf",
+    "me sale a pagar",
+    "me sale a devolver"
+   ],
+   "desde": true,
+   "nombreEn": "Income tax return"
+  },
+  {
+   "id": "empresa",
+   "nombre": "Crear una empresa",
+   "detalle": "Qué forma te conviene, estatutos, notaría y alta",
+   "duracion": 60,
+   "precio": 90,
+   "claves": [
+    "crear una empresa",
+    "montar una empresa",
+    "sociedad limitada",
+    "sl",
+    "constituir una sociedad",
+    "montar un negocio",
+    "abrir un negocio"
+   ],
+   "nombreEn": "Setting up a company"
+  },
+  {
+   "id": "nominas",
+   "nombre": "Nóminas y contratos",
+   "detalle": "Contratos, nóminas y seguros sociales de tu equipo",
+   "duracion": 30,
+   "precio": 18,
+   "claves": [
+    "nominas",
+    "nomina",
+    "contratar a alguien",
+    "contratar un empleado",
+    "contrato",
+    "seguros sociales",
+    "laboral",
+    "empleada de hogar"
+   ],
+   "desde": true,
+   "nombreEn": "Payroll"
+  }
+ ],
+ "profesionales": [
+  {
+   "id": "nuria",
+   "nombre": "Nuria",
+   "rol": "impuestos y renta",
+   "servicios": [
+    "consulta",
+    "trimestre",
+    "renta",
+    "alta"
+   ]
+  },
+  {
+   "id": "sergio",
+   "nombre": "Sergio",
+   "rol": "contratos y nóminas",
+   "servicios": [
+    "consulta",
+    "nominas",
+    "alta"
+   ]
+  },
+  {
+   "id": "paloma",
+   "nombre": "Paloma",
+   "rol": "empresas",
+   "servicios": [
+    "consulta",
+    "empresa",
+    "trimestre",
+    "renta"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "id": "pago",
+   "claves": [
+    "tarjeta",
+    "efectivo",
+    "bizum",
+    "como se paga",
+    "formas de pago",
+    "factura",
+    "se paga antes",
+    "por adelantado",
+    "al final",
+    "se paga al final",
+    "cuando se paga",
+    "pagar antes",
+    "pagar con"
+   ],
+   "texto": "Con tarjeta, transferencia o Bizum al terminar, siempre con factura. Pedir cita no cuesta nada."
+  },
+  {
+   "id": "que_llevar",
+   "claves": [
+    "que llevo",
+    "que tengo que llevar",
+    "que papeles",
+    "documentacion",
+    "que documentos"
+   ],
+   "texto": "A la primera consulta, tu DNI y la última carta o declaración que tengas. Los tickets, como estén: ya los ordenamos nosotros."
+  },
+  {
+   "id": "plazos",
+   "claves": [
+    "plazo",
+    "plazos",
+    "hasta cuando",
+    "cuando se presenta",
+    "fecha limite",
+    "cuando acaba",
+    "cuando hay que presentar"
+   ],
+   "texto": "El IVA y el IRPF de autónomos se presentan hasta el 20 de abril, el 20 de julio, el 20 de octubre y el 30 de enero. La renta, de abril al 30 de junio. Si pides cita con dos semanas, vamos sobrados."
+  },
+  {
+   "id": "cuota",
+   "claves": [
+    "cuota de autonomo",
+    "cuanto se paga de autonomo",
+    "cuanto pago de autonomos",
+    "cuota"
+   ],
+   "texto": "La cuota depende de lo que preveas ganar, y hay una reducida para quien empieza. En la cita de alta te la calculamos con tus números."
+  },
+  {
+   "id": "tickets",
+   "claves": [
+    "ticket",
+    "tickets",
+    "caja de zapatos",
+    "sin ordenar",
+    "desordenado",
+    "fotos de las facturas",
+    "mando las facturas"
+   ],
+   "texto": "Tráelos como estén, o mándanos una foto de cada uno. Los ordenamos por trimestre y te decimos cuáles sirven y cuáles no."
+  },
+  {
+   "id": "cambiar",
+   "claves": [
+    "cambiar de gestor",
+    "cambiar de asesor",
+    "estoy con otra asesoria",
+    "venir de otra gestoria"
+   ],
+   "texto": "Nos encargamos nosotros: pedimos tus papeles a tu asesoría actual y no se pierde ningún plazo."
+  },
+  {
+   "id": "online",
+   "claves": [
+    "online",
+    "a distancia",
+    "videollamada",
+    "sin ir",
+    "por correo",
+    "desde casa"
+   ],
+   "texto": "Sí, casi todo se puede hacer sin venir. Si prefieres videollamada, ponlo en la nota de la cita."
+  },
+  {
+   "id": "mensual",
+   "claves": [
+    "cuota mensual",
+    "al mes",
+    "tarifa mensual",
+    "cuanto cobrais al mes"
+   ],
+   "texto": "Para autónomos, desde 55 € al trimestre. Si tienes empleados o una sociedad, lo miramos en la primera consulta, que es gratis, y te damos el precio por escrito."
+  }
+ ],
+ "derivar": [
+  {
+   "patron": "\\b(carta de hacienda|notificacion de hacienda|requerimiento|me han embargado|embargo|inspeccion|sancion de hacienda|multa de hacienda|recargo|carta de la seguridad social)\\b",
+   "texto": "Las cartas de Hacienda tienen plazo, así que no la dejes en un cajón 🧾 Nuria te contesta por aquí en horario de oficina. Ten a mano la fecha en que la recibiste.",
+   "ejemplos": [
+    "me ha llegado una carta de hacienda",
+    "tengo un requerimiento"
+   ],
+   "nombre": "Carta de Hacienda"
+  },
+  {
+   "patron": "\\b(me han despedido|despido|me quieren despedir|carta de despido|finiquito|accidente laboral)\\b",
+   "texto": "Eso lo ve una persona cuanto antes: para reclamar un despido hay 20 días hábiles. Sergio te contesta por aquí. No firmes nada con lo que no estés de acuerdo sin que lo veamos.",
+   "ejemplos": [
+    "me han despedido hoy",
+    "no entiendo mi finiquito"
+   ],
+   "nombre": "Despido o accidente"
+  }
+ ],
+ "sugerencias": [
+  "Quiero hacerme autónomo",
+  "¿Hasta cuándo se presenta el IVA?",
+  "Cita para la renta con Nuria",
+  "¿Puedo llevar los tickets sin ordenar?",
+  "Me ha llegado una carta de Hacienda",
+  "Mis citas"
+ ],
+ "frasesPrueba": [
+  "la renta el jueves",
+  "alta de autonomo con sergio",
+  "cuanto cuesta el trimestre",
+  "me ha llegado una carta de hacienda",
+  "que papeles llevo"
+ ],
+ "demo": {
+  "anuncio": "El trimestre se presenta hasta el 20: mándanos tus facturas esta semana 🧾",
+  "cierre": "inventario",
+  "etiquetaHabitual": "Cliente de la casa"
+ },
+ "vocabulario": [
+  "autonomo",
+  "trimestre",
+  "renta",
+  "borrador",
+  "deducciones",
+  "nominas",
+  "sociedad",
+  "requerimiento",
+  "finiquito",
+  "iva",
+  "irpf"
+ ],
+ "estadisticas": {
+  "persona": "cliente",
+  "personas": "clientes",
+  "reglas": [
+   "Carta de Hacienda",
+   "Despido o accidente"
+  ]
+ }
+}
