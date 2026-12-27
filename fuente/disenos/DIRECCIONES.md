@@ -27,7 +27,9 @@ Lo común (chat, franja de demostración, legal, foco, movimiento reducido) vive
 | Restaurante Casa Encina | El mantel de cuadros | cuadros verde encina | Caprasimo · Figtree | Mantel de tela que se arruga al tocarlo, con los platos encima; mesa que se pone según cuántos sois |
 | Gimnasio Atalaya | La barra y los discos | suelo de goma con motas + colores de discos | Sofia Sans Extra Condensed | Cargas la barra según lo que quieres y sale tu cuota |
 | Dental Sonrisa Alcarria | Cerámica | coral + blanco | Red Hat Display | Arcada de 14 piezas de cerámica: tocas un diente y dice qué se le hace |
-| Galería (`galeria.css`) | Un muestrario | el color de cada web | Figtree | Trece tiras de color que se abren al pasar por encima, solo con CSS |
+| Inmobiliaria Portal 9 | El cartel de «Se vende» | amarillo cartel + negro | Anybody · Albert Sans | La casa en maqueta y sin techo: eliges una y mueves la hora para ver por dónde entra el sol (calculado para Guadalajara) |
+| Asesoría Matriz | El papel autocopiativo | rosa, amarillo y blanco + tinta azul | Schibsted Grotesk · Martian Mono | Una caja de tickets que se cogen y se revuelven, y se ordenan solos por trimestres |
+| Galería (`galeria.css`) | Un muestrario | el color de cada web | Figtree | Quince tiras de color que se abren al pasar por encima, solo con CSS |
 | Autoescuela Rotonda | La carretera | azul de señal + asfalto | Overpass | Rotonda 3D donde conduces; la carretera recorre la página |
 
 ## Reglas que valen para todas

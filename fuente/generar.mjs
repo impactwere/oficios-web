@@ -17,7 +17,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
 const PLANTILLAS = process.env.PLANTILLAS || path.resolve(RAIZ, '..'); // la variable, para generar desde una copia de trabajo (git worktree)
 const ADAPT = path.join(AQUI, 'adaptadores');
-const ORDEN = ['peluqueria', 'estetica', 'fisioterapia', 'veterinaria', 'clinica', 'academia', 'optica', 'taller', 'escuela-infantil', 'restaurante', 'gimnasio'];
+const ORDEN = ['peluqueria', 'estetica', 'fisioterapia', 'veterinaria', 'clinica', 'academia', 'optica', 'taller', 'escuela-infantil', 'restaurante', 'gimnasio', 'inmobiliaria', 'asesoria'];
 // la ficha del negocio: la del bot (negocio.json) o, si el contenido trae «ficha», una inventada que vive en fuente/fichas/
 const rutaFicha = (c, BOT) => (c.ficha ? path.join(AQUI, 'fichas', c.ficha) : path.join(BOT, 'negocio.json'));
 const pedidos = process.argv.slice(2);
@@ -368,6 +368,8 @@ const MUESTRAS = [
   ['fisioterapia', 'fisioterapia/', 'Fisioterapia', 'Henares', '#2aa5df', '#04202e', 70, 'Señalas dónde te duele y la venda se pega ahí.'],
   ['autoescuela', '/autoescuela-web/', 'Autoescuela', 'Rotonda', '#0a4da2', '#ffffff', 63, 'Una rotonda en la que cada salida es un carnet, con su precio.'],
   ['clinica', 'clinica/', 'Clínica', 'Alcarria', '#f3efe8', '#16181a', 80, 'Una sola línea que dibuja, sin levantar el lápiz, cada especialidad.'],
+  ['inmobiliaria', 'inmobiliaria/', 'Inmobiliaria', 'Portal 9', '#ffd400', '#171611', 62, 'La casa en maqueta y sin techo: mueves la hora y ves por dónde entra el sol.'],
+  ['asesoria', 'asesoria/', 'Asesoría', 'Matriz', '#f7c3cf', '#17205c', 58, 'Una caja de tickets revueltos que se ordena sola por trimestres.'],
   ['gimnasio', 'gimnasio/', 'Gimnasio', 'Atalaya', '#17191a', '#ffffff', 76, 'Cargas la barra según lo que buscas y te sale tu cuota.'],
 ];
 function portada() {
@@ -402,7 +404,7 @@ ${MUESTRAS.map(([k, url, oficio, nombre, , , , dice]) => `<li class="m-${k}"><a 
 </main>
 <footer class="wrap galeria-pie">
 <p>¿Vendes por internet? Mira también las <a href="/tiendas/">cuatro tiendas de ejemplo</a>, con su panel.</p>
-<p class="galeria-accion"><a class="btn" href="/contratar.html">Quiero una para mi negocio</a></p>
+<p class="galeria-accion"><a class="btn" href="/nosotros.html#contacto">Quiero una para mi negocio</a></p>
 <nav aria-label="Más de ImpactWere"><a href="/">ImpactWere</a><a href="/plantillas.html">Ver cada una en vídeo</a><a href="https://impactwere.com/diseno-web-guadalajara.html">Diseño web en Guadalajara</a><a href="https://impactwere.com/asistente-whatsapp.html">Reservas por WhatsApp</a><a href="legal.html">Aviso legal, privacidad y créditos</a></nav>
 </footer>
 </body>

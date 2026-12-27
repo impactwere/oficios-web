@@ -1,0 +1,112 @@
+/* Inmobiliaria Portal 9: el cartel de «Se vende». Amarillo, negro y una letra ancha; lo demás es la maqueta. */
+:root{
+  --amarillo:#ffd400;--negro:#171611;--cal:#f4f1ea;
+  --fondo:var(--cal);--tinta:var(--negro);--gris:#57534a;--linea:#17161130;--acento:var(--negro);--sobre-acento:#fff;
+  --f-tit:"Anybody",Impact,sans-serif;--f-txt:"Albert Sans",system-ui,sans-serif;--menu-fondo:var(--amarillo);
+}
+h1,h2{font-weight:900;font-stretch:112%;letter-spacing:-.035em;line-height:.92}
+h2{font-size:clamp(2.3rem,1.3rem + 3.6vw,4.8rem)}
+h3{font-weight:800;font-stretch:104%;letter-spacing:-.02em;font-size:1.5rem;line-height:1.1}
+.portal .cab{position:absolute;left:0;right:0}
+.portal .marca{font-weight:800;font-stretch:108%;letter-spacing:-.02em}
+.marca b{display:grid;place-items:center;width:38px;height:38px;background:var(--negro);color:var(--amarillo);font-weight:900;font-size:1.5rem}
+.portal .cab-cita{background:var(--negro);color:#fff;min-height:46px}
+.btn{border-radius:2px}
+.btn:hover{background:#3a372c}
+.btn-2:hover{background:#17161114}
+
+/* 1 · el cartel, con la maqueta delante */
+.cartel{background:var(--amarillo);min-height:min(calc(100svh - 36px),960px);display:grid;overflow:hidden}
+.cartel-rejilla{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 24px;padding-top:88px;padding-bottom:28px}
+.cartel h1{grid-column:1/-1;font-size:clamp(3.4rem,min(7.6vw,13.4svh),8.6rem);line-height:.84;letter-spacing:-.05em;max-width:9.5em;min-height:1.68em;position:relative;z-index:1;pointer-events:none}
+.maqueta{grid-column:2;grid-row:2;min-height:420px;margin:0 -3vw -24px -1vw;cursor:grab}
+.maqueta:active{cursor:grabbing}
+.maqueta .reserva{object-fit:contain}
+.mandos{grid-column:1;grid-row:2;align-self:end;position:relative;z-index:1;display:grid;gap:clamp(8px,2.2svh,22px);margin-top:12px}
+.cuales{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--negro)}
+.cuales button{min-height:48px;text-align:center;font-weight:600;border-right:2px solid var(--negro);transition:background-color .15s}
+.cuales button:last-child{border-right:0}
+.cuales button:hover{background:#17161118}
+.cuales [aria-pressed=true]{background:var(--negro);color:var(--amarillo)}
+.ficha b{display:block;font:900 2.5rem/1 var(--f-tit);font-stretch:108%;letter-spacing:-.03em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.hora label{font-weight:600;font-size:1.15rem}
+.hora output{font-variant-numeric:tabular-nums}
+.hora input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+.hora input::-webkit-slider-runnable-track{height:4px;background:var(--negro)}
+.hora input::-moz-range-track{height:4px;background:var(--negro)}
+.hora input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15px;border-radius:50%;background:#fff;border:4px solid var(--negro)}
+.hora input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--negro)}
+.hora p{min-height:1.6em}
+
+/* 2 · las casas, con su plano */
+.casas{padding-block:clamp(80px,13vh,150px)}
+.casas h2{max-width:11em}
+.lista-casas{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:72px clamp(32px,6vw,104px)}
+.lista-casas li{display:grid;grid-template-rows:auto 1fr;gap:24px}
+.ver-plano{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);height:clamp(230px,24vw,340px);background:#fff;padding:24px;transition:background-color .2s}
+.ver-plano:hover{background:var(--amarillo)}
+.plano{width:100%;height:100%;overflow:visible}
+.plano path{fill:none;stroke:var(--negro);stroke-linecap:square}
+.pl-fachada{stroke-width:.26}.pl-tabique{stroke-width:.1}.pl-pretil{stroke-width:.05}
+.plano .pl-puerta{stroke-width:.035;stroke-linecap:butt}
+.plano .pl-vidrio{stroke-width:.08;stroke-linecap:butt}
+.casa-dice p{max-width:34em}
+.casa-dice .casa-precio{font:800 1.5rem/1.2 var(--f-tit);font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.enlace{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.enlace:hover{text-decoration-thickness:4px}
+
+/* 3 · vender */
+.vender{background:var(--negro);color:#fff;padding-block:clamp(88px,15vh,170px);--foco:#fff}
+.vender-rejilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,140px)}
+.vender h2{color:var(--amarillo);font-size:clamp(3rem,1.3rem + 6.4vw,7.8rem);line-height:.86}
+.grande{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);line-height:1.4}
+.pasos{margin:40px 0;border-top:1px solid #ffffff40}
+.pasos li{display:grid;grid-template-columns:9rem 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #ffffff40}
+.pasos b{font-weight:600}
+.btn-neg{background:var(--amarillo);color:var(--negro)}
+.btn-neg:hover{background:#fff}
+
+/* 4 · el equipo: tres llaves */
+.gente{padding-block:clamp(80px,13vh,150px)}
+.llaves{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(24px,4vw,64px)}
+.llaves button{display:grid;gap:10px;width:100%;align-content:start}
+.llaves svg{width:150px;fill:var(--negro);transform-origin:20% 50%;transition:rotate .45s var(--curva)}
+.llaves button:hover svg{rotate:-14deg}
+.llaves b{font:900 clamp(2rem,1.4rem + 1.8vw,3.2rem)/1 var(--f-tit);font-stretch:110%;letter-spacing:-.03em;margin-top:10px}
+.llaves span{color:var(--gris);max-width:22em}
+
+/* 5 y 6 */
+.dudas{background:#fff;padding-block:clamp(80px,13vh,150px)}
+.dudas-rejilla,.oficina-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,7vw,120px);align-items:start}
+.oficina{background:var(--amarillo);padding-block:clamp(72px,12vh,136px) 56px}
+.oficina .acciones{margin-top:28px}
+.oficina .btn-neg{background:var(--negro);color:#fff}
+.oficina .btn-neg:hover{background:#3a372c}
+.pie{background:var(--amarillo)}
+
+@media (max-width:960px){
+  .cartel{min-height:0}
+  .cartel-rejilla{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:80px;padding-bottom:28px;gap:0}
+  .cartel h1{font-size:clamp(2rem,min(10.6vw,6.8svh),5.2rem);min-height:1.72em;line-height:.86;max-width:none}
+  .maqueta{grid-column:1;grid-row:auto;min-height:0;height:clamp(190px,calc(100svh - 440px),96vw);margin:0 calc(-1*var(--lado))}
+  .mandos{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+  .hora{grid-column:1/-1;order:-2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}
+  .hora label{font-size:1rem}
+  .hora p{grid-column:1/-1;min-height:0;font-size:16px;line-height:1.35}
+  .cuales{grid-column:1/-1;order:-1}
+  .ficha{display:contents}
+  .ficha b{font-size:clamp(1.35rem,6.4vw,2.2rem);margin:0;white-space:nowrap}
+  .ficha span{grid-column:1/-1;order:3}
+  .mandos .btn{padding-inline:20px}
+  .lista-casas,.vender-rejilla,.llaves,.dudas-rejilla,.oficina-rejilla{grid-template-columns:1fr}
+  .lista-casas{gap:56px;margin-top:40px}
+  .ver-plano{height:62vw;padding:16px}
+  .pasos li{grid-template-columns:1fr;gap:4px}
+  .llaves svg{width:120px}
+}
+@media (max-width:960px) and (max-height:480px){
+  .cartel-rejilla{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:20px}
+  .cartel h1{grid-column:1;font-size:2.1rem;min-height:0;margin-bottom:12px}
+  .maqueta{grid-column:2;grid-row:1/3;height:calc(100svh - 90px);margin:0 -20px 0 0}
+  .mandos{grid-column:1}
+}
