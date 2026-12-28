@@ -152,7 +152,7 @@ ${CSP_WEB}
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Demo · ${esc(n.nombre)} · ${esc(n.ciudad)}">
 <meta property="og:description" content="${esc(c.descripcion)}">
-<meta property="og:image" content="https://impactwere.github.io/oficios-web/${o}/portada.webp">
+<meta property="og:image" content="https://impactwere.com/oficios-web/${o}/portada.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fuentes-web/${c.clave}.css">

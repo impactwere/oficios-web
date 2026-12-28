@@ -4,7 +4,7 @@ Trece webs de demostración: las nueve de los bots de citas, la de restaurante, 
 funcionando en el navegador (chat de la web) y su **panel** en `/<oficio>/panel/`. Los negocios, personas y precios
 son inventados (los del `negocio.json` de cada bot).
 
-Publicadas en https://impactwere.github.io/oficios-web/ :
+Publicadas en https://impactwere.com/oficios-web/ :
 
 | Oficio | Carpeta | Bot del que sale |
 |---|---|---|
